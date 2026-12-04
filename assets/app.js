@@ -106,6 +106,34 @@
       </div>`;
   }
 
+  // ---------- 推算持倉（帶單員隱藏倉位時）----------
+  function inferredHtml() {
+    const I = D.inferred, foot = `<div class="note" style="margin-top:10px">🔒 帶單員已隱藏倉位，<b>精確的即時持倉只有跟單者看得到</b>。以上為本站用幣安公開的「成交紀錄（order-history）」與「倉位歷史（部分平倉狀態）」推算，每 2 小時更新並保存快照；標記價格取自幣安合約公開行情。推算時間 ${esc(D.generatedAtText)} (UTC+8)。</div>`;
+    if (!I || I.state === 'error' || I.state === 'unknown') return `<span class="hidden-badge">🔍 無法推算</span><div class="note" style="margin-top:10px">這次無法取得足夠的公開成交資料來推算持倉${I && I.error ? `（${esc(I.error)}）` : ''}；不代表沒有持倉。</div>${foot}`;
+    const P = I.positions || [], Sm = I.summary || {}, win = I.windowStart ? fmtD(I.windowStart) : '—';
+    const CONF = { '高': 'conf-h', '中高': 'conf-mh', '中': 'conf-m' };
+    const dp = v => v >= 100 ? 2 : v >= 1 ? 4 : 6;
+    let head;
+    if (I.state === 'flat_proven') head = `<span class="empty-badge">⏸ 推算：目前無持倉</span><div class="note" style="margin-top:10px">依據：帶單帳戶權益（marginBalance）為 0，且成交紀錄與倉位歷史都沒有任何未平倉的跡象。</div>`;
+    else if (I.state === 'none_detected') head = `<span class="hidden-badge">🔍 推算：未偵測到持倉</span><div class="note" style="margin-top:10px">${win} 以來的成交紀錄與倉位歷史都看不到未平倉部位；但帳戶權益仍有 $${num(Sm.marginBalance, 0)}，若有更早開倉且之後完全沒動過的舊倉，公開資料看不到，所以<b>不能斷定空手</b>。</div>`;
+    else {
+      const sz = Sm.sizedCount, unk = Sm.count - sz;
+      head = `<div class="inf-sum">
+        <div><div class="l">推算持倉數</div><div class="v">${Sm.count}</div></div>
+        <div><div class="l">推算名目價值</div><div class="v">${sz ? '$' + num(Sm.notional, 0) : '—'}</div></div>
+        <div><div class="l">推算未實現盈虧</div><div class="v ${cls(Sm.upnl)}">${sz ? sMoney(Sm.upnl, 0) : '—'}</div></div>
+        <div><div class="l">推算佔用保證金</div><div class="v">${sz && Sm.margin ? '$' + num(Sm.margin, 0) : '—'}</div></div>
+        <div><div class="l">帳戶權益 / 有效槓桿</div><div class="v">$${num(Sm.marginBalance, 0)}${Sm.effLev != null ? ` · ${num(Sm.effLev, 2)}x` : ''}</div></div>
+      </div>${unk ? `<div class="note" style="margin:8px 0 0">其中 ${unk} 筆開倉早於可取得的成交紀錄，只能確認「仍持倉」與開倉均價、槓桿，剩餘數量無法推算，未計入名目與盈虧合計。</div>` : ''}`;
+    }
+    const rows = P.map(p => `<tr><td><b>${sym(p.symbol)}</b></td><td><span class="tag ${p.side === 'Long' ? 'long' : 'short'}">${p.side === 'Long' ? '多' : '空'}</span></td><td>${p.leverage ? p.leverage + 'x' : '—'}${p.levBasis && p.levBasis !== 'position-history' ? '<sup title="' + esc(p.levBasis) + '">*</sup>' : ''}</td><td class="r">${p.qty != null ? (p.qtyIsLowerBound ? '≥ ' : '') + num(p.qty, p.qty >= 100 ? 2 : 4) : '<span class="muted">無法推算</span>'}</td><td class="r">${num(p.entry, dp(p.entry))}</td><td class="r">${p.mark ? num(p.mark, dp(p.mark)) : '—'}</td><td class="r ${cls(p.upnl ?? p.chgPct)}">${p.upnl != null ? sMoney(p.upnl) : '—'}${p.roePct != null ? `<br><span class="muted">${pct(p.roePct)} ROE</span>` : ''}</td><td class="dt">${p.opened ? fmtDT(p.opened) : '—'}</td><td><span class="tag ${CONF[p.confidence] || ''}" title="${esc(p.basis)}">${esc(p.confidence)}</span></td></tr>`).join('');
+    const ch = I.changes && (I.changes.opened.length || I.changes.closed.length) ? `<div class="note" style="margin-top:8px">與上次推算（${fmtDT(I.changes.since)}）相比：${I.changes.opened.length ? '新增 ' + I.changes.opened.map(k => sym(k[0]) + (k[1] === 'Long' ? '多' : '空')).join('、') : ''}${I.changes.opened.length && I.changes.closed.length ? '；' : ''}${I.changes.closed.length ? '已不在推算清單 ' + I.changes.closed.map(k => sym(k[0]) + (k[1] === 'Long' ? '多' : '空')).join('、') : ''}</div>` : '';
+    return `<div class="inf-badge">🧮 推算持倉 <span class="muted" style="font-weight:600">（非官方即時資料）</span></div>${head}
+      ${P.length ? `<div class="tbl-wrap" style="margin-top:10px"><table class="inf-tbl"><thead><tr><th>幣種</th><th>方向</th><th>槓桿</th><th class="r">推算數量</th><th class="r">開倉均價</th><th class="r">標記價格</th><th class="r">推算未實現</th><th>開倉時間</th><th>信心</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="note" style="margin-top:8px"><b>信心說明：</b><span class="tag conf-h">高</span> 從確定空倉的時點重播所有成交，數量與均價可精確重建（Eth孫滿倉 12/2–12/3 實測與跟單者看到的持倉幣種、方向一致，開倉均價誤差約 0.1%）；<span class="tag conf-mh">中高</span> 確定有持倉，數量是下限；<span class="tag conf-m">中</span> 幣安標示「部分平倉」確定仍持倉，但開倉早於成交紀錄視窗，數量無法推算。槓桿標 * 為同幣種最近一次使用的槓桿（推測）。成交紀錄自 ${win} 起（每次更新都會累積保存，視窗會越來越長）。</div>` : ''}
+      ${ch}${foot}`;
+  }
+
   // ---------- overview ----------
   function overview() {
     const L0 = D.lead, de = L0.detail, pf = L0.performance;
@@ -157,9 +185,9 @@
         <tr><td>自我介紹</td><td style="white-space:normal;line-height:1.7;min-width:260px">${esc(de.descTranslate || de.description || '—')}</td></tr>
       </tbody></table></div></div>
 
-      <div class="section-title">即時持倉狀態</div>
+      <div class="section-title">${D.positionShow === false ? '持倉狀態（推算）' : '即時持倉狀態'}</div>
       <div class="card">${D.openPositions.length ? `<div class="tbl-wrap"><table><thead><tr><th>幣種</th><th>方向</th><th>數量</th><th>開倉均價</th><th>標記價格</th><th>未實現盈虧</th><th>槓桿</th></tr></thead><tbody>${D.openPositions.map(p => { const amt = +p.positionAmount; const side = p.positionSide === 'BOTH' ? (amt > 0 ? 'Long' : 'Short') : (p.positionSide === 'LONG' ? 'Long' : 'Short'); return `<tr><td><b>${sym(p.symbol)}</b></td><td><span class="tag ${side.toLowerCase()}">${side === 'Long' ? '多' : '空'}</span></td><td>${num(Math.abs(amt), 4)}</td><td>${num(+p.entryPrice, 4)}</td><td>${num(+p.markPrice, 4)}</td><td class="${cls(+p.unrealizedProfit)}">${sMoney(+p.unrealizedProfit)}</td><td>${p.leverage}x</td></tr>`; }).join('')}</tbody></table></div>`
-        : D.positionShow === false || (D.positionShow == null && D.lead.detail.positionShow === false) ? `<span class="hidden-badge">🔒 持倉已隱藏（僅跟單可見）</span><div class="note" style="margin-top:10px">帶單員已開啟隱藏倉位，幣安公開介面無法讀取未平倉明細；實際可能有持倉，跟單後才看得到。資料時間 ${esc(D.generatedAtText)}</div>`
+        : D.positionShow === false || (D.positionShow == null && D.lead.detail.positionShow === false) ? inferredHtml()
         : `<span class="empty-badge">⏸ 目前無持倉</span><span style="margin-left:10px;color:var(--sub);font-size:12px">資料時間 ${esc(D.generatedAtText)}</span>`}</div>
 
       <div class="section-title">績效走勢</div>

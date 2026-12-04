@@ -43,3 +43,13 @@ table.hubcmp td a{font-weight:700;text-decoration:none}
 .rv-sec li{font-size:12.8px;line-height:1.7;margin:3px 0}
 .rv-foot{margin-top:10px;font-size:11px;color:var(--sub)}
 @media(max-width:900px){.rv-grid{grid-template-columns:1fr}.rv-sum{font-size:14px}}
+.inf-badge{font-weight:800;font-size:14px;margin-bottom:10px}
+.inf-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.inf-sum>div{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.inf-sum .l{font-size:10.5px;color:var(--sub);font-weight:600}
+.inf-sum .v{font-size:15px;font-weight:800}
+.tag.conf-h{background:var(--success-light);color:var(--success)}
+.tag.conf-mh{background:var(--primary-light);color:var(--primary)}
+.tag.conf-m{background:var(--warning-light);color:#92400e}
+.inf-tbl td,.inf-tbl th{white-space:nowrap}
+@media(max-width:900px){.inf-sum{grid-template-columns:repeat(2,1fr)}.inf-sum>div:last-child{grid-column:1/-1}}

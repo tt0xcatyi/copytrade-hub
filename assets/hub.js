@@ -10,6 +10,7 @@
   const cls = v => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
   const av = t => t.avatarUrl ? `<img src="${esc(t.avatarUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="av"></span>';
   const P = (t, r, k) => ((t.perf || {})[r] || {})[k];
+  const posTxt = t => t.positionShow !== false ? '持倉公開' : t.inferredState === 'open' ? `🧮 推算持倉 ${t.inferredCount} 筆` : t.inferredState === 'flat_proven' ? '🧮 推算無持倉' : t.inferredState === 'none_detected' ? '🧮 未偵測到持倉' : '🔒 隱藏・無法推算';
 
   // ---- which trader? ?t=slug (preferred) or #slug ----
   const qs = new URLSearchParams(location.search);
@@ -62,7 +63,7 @@
         <div><div class="l">平倉盈虧</div><div class="v ${cls(t.pnl)}">${t.pnl == null ? '—' : sMoney(t.pnl)}</div></div>
         <div><div class="l">平倉筆數</div><div class="v">${t.trades ?? '—'}</div></div>
       </div>
-      <div class="tcard-f">${t.positionShow === false ? '<span class="chip">🔒 持倉已隱藏</span>' : '<span class="chip">持倉公開</span>'}${t.closeLeadCount ? `<span class="chip warn">已關閉專案 ${t.closeLeadCount} 次</span>` : ''}${(t.privates || []).length ? `<span class="chip">私域專案 ${t.privates.length}</span>` : ''}${t.ok ? '' : '<span class="chip err">本次更新失敗，顯示上次資料</span>'}</div>
+      <div class="tcard-f"><span class="chip">${posTxt(t)}</span>${t.closeLeadCount ? `<span class="chip warn">已關閉專案 ${t.closeLeadCount} 次</span>` : ''}${(t.privates || []).length ? `<span class="chip">私域專案 ${t.privates.length}</span>` : ''}${t.ok ? '' : '<span class="chip err">本次更新失敗，顯示上次資料</span>'}</div>
     </a>`;
   const COLS = [
     ['帶單員', t => t.name, t => `<a href="${href(t.slug)}">${esc(t.name)}</a>`],
@@ -80,7 +81,7 @@
     ['分潤', t => +t.profitSharingRate, t => num(t.profitSharingRate, 0) + '%'],
     ['AUM', t => +t.aumAmount, t => '$' + num(t.aumAmount, 0)],
     ['關閉專案', t => t.closeLeadCount, t => t.closeLeadCount ?? '—'],
-    ['持倉', t => t.positionShow ? 1 : 0, t => t.positionShow === false ? '🔒 隱藏' : '公開'],
+    ['持倉', t => t.positionShow ? 1 : 0, t => posTxt(t)],
   ];
   let sortI = 1, sortDir = -1;
   function table() {

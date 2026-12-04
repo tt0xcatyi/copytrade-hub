@@ -16,6 +16,9 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import infer_positions  # noqa: E402
+
 DATASETS = {  # dataset key -> included sources (alt* = extra accounts' history, added per trader)
     "all": ["current", "partial", "history"],
     "current": ["current", "partial"],
@@ -372,6 +375,12 @@ def run_trader(t):
         "datasets": datasets,
         "trades": all_trades,
     }
+    if not det.get("positionShow"):
+        try:  # 推算持倉：失敗不影響主流程
+            data["inferred"] = infer_positions.infer(slug, PID, os.path.join(ROOT, "data", slug), HEADERS, raw, det, data["generatedAt"])
+        except Exception as e:  # noqa
+            print(f"[{slug}] inferred positions skipped: {type(e).__name__}: {e}", file=sys.stderr)
+            data["inferred"] = {"state": "error", "error": f"{type(e).__name__}: {e}", "positions": []}
     save_archive(archive, apath)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     write_atomic(os.path.join(ROOT, "data", slug, "data.json"), js)
@@ -393,6 +402,7 @@ def summarize(t, data, err=None):
         "currentCopyCount": de.get("currentCopyCount"), "maxCopyCount": de.get("maxCopyCount"),
         "aumAmount": de.get("aumAmount"), "marginBalance": de.get("marginBalance"), "copierPnl": de.get("copierPnl"),
         "closeLeadCount": de.get("closeLeadCount"), "positionShow": data.get("positionShow"), "startTime": de.get("startTime"),
+        "inferredState": (data.get("inferred") or {}).get("state"), "inferredCount": len((data.get("inferred") or {}).get("positions") or []),
         "perf": {k: {x: (pf.get(k) or {}).get(x) for x in ("roi", "pnl", "mdd", "winRate", "sharpRatio")} for k in RANGES},
         "trades": sm["count"], "winRate": sm["winRate"], "pnl": sm["pnl"], "retPct": sm["retPct"],
         "firstOpen": sm["firstOpen"], "lastClose": sm["lastClose"],
