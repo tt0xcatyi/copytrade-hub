@@ -1,0 +1,15 @@
+{
+  "_doc": "新增帶單員：在 traders 陣列加一筆（slug 唯一、只用小寫英數與 -），推上 GitHub 後手動跑一次 workflow 或等下一次排程即可。詳見 README.md。",
+  "traders": [
+    {"slug": "shuangfantian", "pid": "5170016259600335617", "name": "爽翻天", "privateIds": ["5305676723349594113"], "legacySite": "https://tt0xcatyi.github.io/shuangfantian-stats/"},
+    {"slug": "btcstar", "pid": "4751838302089254401", "name": "Btc星辰", "privateIds": ["4794150057005208320"], "legacySite": "https://tt0xcatyi.github.io/btcstar-stats/"},
+    {"slug": "liuyuan", "pid": "5108371059752839168", "name": "鎏渊", "privateIds": ["5289608959515124481"], "legacySite": "https://tt0xcatyi.github.io/liuyuan-stats/"},
+    {"slug": "zhineng", "pid": "4892870556182209281", "name": "智能操作星1号", "privateIds": ["5086488055220053761"], "legacySite": "https://tt0xcatyi.github.io/zhineng-stats/"},
+    {"slug": "sky", "pid": "4532994172262753536", "name": "Sky株式会社", "privateIds": ["4901105015915415040"], "legacySite": "https://tt0xcatyi.github.io/sky-stats/"},
+    {"slug": "aoying", "pid": "5075281354358777856", "name": "熬鹰资本", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/aoying-stats/"},
+    {"slug": "tony", "pid": "5298756035999092224", "name": "Tony梭哈小号", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/tony-stats/"},
+    {"slug": "fashao", "pid": "5271501457743196416", "name": "发烧好了呢", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/fashao-stats/"},
+    {"slug": "eth-sun", "pid": "5221328836951983617", "name": "Eth孫滿倉", "privateIds": ["5300659356434760449"],
+     "extraHistory": [{"pid": "5309139702588308225", "label": "小號 Btc止损迟到・歷史專案"}], "legacySite": "https://tt0xcatyi.github.io/eth-sun-stats/"}
+  ]
+}

@@ -1,0 +1,34 @@
+.hlogo{text-decoration:none}
+.trader-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:13px;margin:1px 0}
+.trader-item:hover{background:#f3f4f6}
+.trader-item.active{background:var(--primary-light);color:var(--primary);font-weight:700}
+.trader-item img,.av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#e5e7eb}
+.trader-item .tn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trader-item .nb{flex-shrink:0}
+.sidebar-sep{height:1px;background:var(--border);margin:8px 14px}
+.tbar{display:none}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tcard{text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,border-color .15s}
+.tcard:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(26,86,219,.12)}
+.tcard-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tcard-h img,.tcard-h .av{width:38px;height:38px}
+.tcard-n{font-weight:800;font-size:15px}
+.tcard-s{font-size:11px;color:var(--sub)}
+.tcard-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.tcard-g .l{font-size:10.5px;color:var(--sub);font-weight:600}
+.tcard-g .v{font-size:14px;font-weight:800}
+.tcard-f{margin-top:10px;font-size:11px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#f3f4f6;border-radius:10px;padding:2px 8px;font-size:10.5px;font-weight:600;color:#4b5563}
+.chip.warn{background:var(--warning-light);color:#92400e}
+.chip.err{background:var(--danger-light);color:var(--danger)}
+table.hubcmp td,table.hubcmp th{white-space:nowrap}
+table.hubcmp th.sortable{cursor:pointer;user-select:none}
+table.hubcmp th.sortable:after{content:" ⇅";color:#c0c4cc}
+table.hubcmp td a{font-weight:700;text-decoration:none}
+@media(max-width:900px){
+  .tbar{display:flex;align-items:center;gap:10px;position:sticky;top:60px;z-index:150;background:#fff;border-bottom:1px solid var(--border);padding:8px 14px}
+  .tbar label{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .tbar select{flex:1;min-width:0;font-size:16px;padding:6px 10px}
+  .sidebar{top:110px;height:calc(100vh - 110px)}
+  .tcard-g .v{font-size:13px}
+}

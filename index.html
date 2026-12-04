@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟單帶單員績效總站</title>
+<meta name="description" content="幣安帶單員跟單績效統計總站：一站切換所有帶單員，月度報告與跟單試算">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/hub.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/hub.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="hb">
+    <button class="menu-btn" id="menuBtn" aria-label="選單">☰</button>
+    <a class="hlogo" href="./" title="全部帶單員"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8v4h2V4h-8v2h4l-6 6-4-4-7 7z"/></svg></a>
+    <div class="htext">
+      <div class="htitle" id="hTitle">跟單帶單員績效總站</div>
+      <div class="hsub" id="hSub">Binance Copy Trading · 公開資料統計</div>
+    </div>
+    <span class="hbadge" id="rangeBadge">—</span>
+  </div>
+  <div class="hright">
+    <span class="pill" id="updatedPill"><span class="dot"></span>最後更新：—</span>
+    <a class="bn-btn" id="bnBtn" target="_blank" rel="noopener" href="https://www.binance.com/zh-TC/copy-trading" style="display:none">幣安帶單頁 ↗</a>
+  </div>
+</header>
+<div class="tbar" id="tbar"><label for="tSel">帶單員</label><select id="tSel"></select></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-group" id="traderNav"></div>
+    <div id="traderPages" style="display:none">
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">報告</span>
+        <div class="nav-item" data-route="overview"><span class="nav-item-label">📊 總覽</span></div>
+        <div class="nav-item" data-route="sim"><span class="nav-item-label">🧮 跟單試算</span></div>
+      </div>
+      <div id="monthNav"></div>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<script src="assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+(function () {
+  'use strict';
+  const H = window.HUB_DATA || { traders: [] };
+  const T = H.traders || [];
+  const main = document.getElementById('main');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (v, dp = 2) => Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const pct = (v, dp = 2) => v == null || v === '' ? '—' : (v > 0 ? '+' : '') + num(v, dp) + '%';
+  const sMoney = (v, dp = 0) => (v > 0 ? '+' : v < 0 ? '-' : '') + '$' + num(Math.abs(v || 0), dp);
+  const cls = v => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
+  const av = t => t.avatarUrl ? `<img src="${esc(t.avatarUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="av"></span>';
+  const P = (t, r, k) => ((t.perf || {})[r] || {})[k];
+
+  // ---- which trader? ?t=slug (preferred) or #slug ----
+  const qs = new URLSearchParams(location.search);
+  let slug = qs.get('t');
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  if (!slug && h && T.some(t => t.slug === h)) { slug = h; history.replaceState(null, '', `?t=${encodeURIComponent(h)}`); }
+  const cur = T.find(t => t.slug === slug) || null;
+  if (slug && !cur) slug = null;
+  const href = s => s ? `?t=${encodeURIComponent(s)}` : './';
+
+  // ---- trader switcher: sidebar list (desktop) + top dropdown (mobile) ----
+  document.getElementById('traderNav').innerHTML =
+    `<span class="sidebar-group-label">帶單員（${T.length}）</span>` +
+    `<a class="trader-item ${cur ? '' : 'active'}" href="./"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🏠</span><span class="tn">全部帶單員總覽</span></a>` +
+    T.map(t => { const r = P(t, '30D', 'roi'); return `<a class="trader-item ${cur && cur.slug === t.slug ? 'active' : ''}" href="${href(t.slug)}" title="${esc(t.name)} · 30D ROI ${pct(r)}">${av(t)}<span class="tn">${esc(t.name)}</span>${r == null ? '' : `<span class="nb ${cls(r)}">${r > 0 ? '+' : ''}${num(r, 0)}%</span>`}</a>`; }).join('') +
+    `<div class="sidebar-sep"></div>`;
+  const sel = document.getElementById('tSel');
+  sel.innerHTML = `<option value="">🏠 全部帶單員總覽</option>` + T.map(t => `<option value="${esc(t.slug)}" ${cur && cur.slug === t.slug ? 'selected' : ''}>${esc(t.name)}（30D ${pct(P(t, '30D', 'roi'), 0)}）</option>`).join('');
+  sel.onchange = () => { location.href = href(sel.value); };
+
+  if (cur) {
+    document.title = `${cur.name} 交易績效報告 · 跟單總站`;
+    document.getElementById('hTitle').textContent = `${cur.name} 交易績效報告`;
+    document.getElementById('hSub').textContent = `Binance Copy Trading · ${cur.portfolioType === 'SIGNAL' ? '訊號帶單' : cur.portfolioType === 'PRIVATE' ? '私域帶單' : '公開帶單'} · 跟單總站`;
+    const bn = document.getElementById('bnBtn');
+    bn.href = `https://www.binance.com/zh-TC/copy-trading/lead-details/${cur.pid}`; bn.style.display = '';
+    document.getElementById('traderPages').style.display = '';
+    main.innerHTML = '<div class="card">載入中…</div>';
+    const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => { main.innerHTML = `<div class="card">資料載入失敗（${esc(src)}），請稍後再試。</div>`; }; document.body.appendChild(s); };
+    load(`data/${encodeURIComponent(cur.slug)}/data.js?v=${cur.generatedAt || H.generatedAt || ''}`, () => load('assets/app.js?v=' + (H.generatedAt || ''), () => {}));
+    return;
+  }
+
+  // ---- hub overview ----
+  const sidebar = document.getElementById('sidebar'), backdrop = document.getElementById('backdrop');
+  document.getElementById('menuBtn').onclick = () => { sidebar.classList.toggle('open'); backdrop.classList.toggle('show'); };
+  backdrop.onclick = () => { sidebar.classList.remove('open'); backdrop.classList.remove('show'); };
+  document.getElementById('updatedPill').innerHTML = `<span class="dot"></span><span class="lbl">最後更新：</span>${esc(H.generatedAtText || '—')} (UTC+8)`;
+  document.getElementById('rangeBadge').textContent = `共 ${T.length} 位帶單員`;
+  const failed = T.filter(t => !t.ok);
+  const card = t => `<a class="card tcard" href="${href(t.slug)}">
+      <div class="tcard-h">${av(t)}<div style="min-width:0"><div class="tcard-n">${esc(t.name)}</div><div class="tcard-s">${t.portfolioType === 'SIGNAL' ? '訊號帶單' : '公開帶單'} · 分潤 ${num(t.profitSharingRate, 0)}% · 跟單 ${t.currentCopyCount ?? '—'}/${t.maxCopyCount ?? '—'}</div></div></div>
+      <div class="tcard-g">
+        <div><div class="l">30D ROI</div><div class="v ${cls(P(t, '30D', 'roi'))}">${pct(P(t, '30D', 'roi'), 1)}</div></div>
+        <div><div class="l">90D ROI</div><div class="v ${cls(P(t, '90D', 'roi'))}">${pct(P(t, '90D', 'roi'), 1)}</div></div>
+        <div><div class="l">90D MDD</div><div class="v neg">${P(t, '90D', 'mdd') == null ? '—' : num(P(t, '90D', 'mdd'), 1) + '%'}</div></div>
+        <div><div class="l">平倉勝率</div><div class="v">${t.winRate == null ? '—' : num(t.winRate, 1) + '%'}</div></div>
+        <div><div class="l">平倉盈虧</div><div class="v ${cls(t.pnl)}">${t.pnl == null ? '—' : sMoney(t.pnl)}</div></div>
+        <div><div class="l">平倉筆數</div><div class="v">${t.trades ?? '—'}</div></div>
+      </div>
+      <div class="tcard-f">${t.positionShow === false ? '<span class="chip">🔒 持倉已隱藏</span>' : '<span class="chip">持倉公開</span>'}${t.closeLeadCount ? `<span class="chip warn">已關閉專案 ${t.closeLeadCount} 次</span>` : ''}${(t.privates || []).length ? `<span class="chip">私域專案 ${t.privates.length}</span>` : ''}${t.ok ? '' : '<span class="chip err">本次更新失敗，顯示上次資料</span>'}</div>
+    </a>`;
+  const COLS = [
+    ['帶單員', t => t.name, t => `<a href="${href(t.slug)}">${esc(t.name)}</a>`],
+    ['30D ROI', t => P(t, '30D', 'roi'), t => `<span class="${cls(P(t, '30D', 'roi'))}">${pct(P(t, '30D', 'roi'))}</span>`],
+    ['90D ROI', t => P(t, '90D', 'roi'), t => `<span class="${cls(P(t, '90D', 'roi'))}">${pct(P(t, '90D', 'roi'))}</span>`],
+    ['180D ROI', t => P(t, '180D', 'roi'), t => `<span class="${cls(P(t, '180D', 'roi'))}">${pct(P(t, '180D', 'roi'))}</span>`],
+    ['365D ROI', t => P(t, '365D', 'roi'), t => `<span class="${cls(P(t, '365D', 'roi'))}">${pct(P(t, '365D', 'roi'))}</span>`],
+    ['30D MDD', t => P(t, '30D', 'mdd'), t => `<span class="neg">${P(t, '30D', 'mdd') == null ? '—' : num(P(t, '30D', 'mdd')) + '%'}</span>`],
+    ['90D MDD', t => P(t, '90D', 'mdd'), t => `<span class="neg">${P(t, '90D', 'mdd') == null ? '—' : num(P(t, '90D', 'mdd')) + '%'}</span>`],
+    ['平倉勝率', t => t.winRate, t => t.winRate == null ? '—' : num(t.winRate, 1) + '%'],
+    ['平倉盈虧', t => t.pnl, t => `<span class="${cls(t.pnl)}">${t.pnl == null ? '—' : sMoney(t.pnl)}</span>`],
+    ['筆數', t => t.trades, t => t.trades ?? '—'],
+    ['跟單者盈虧', t => +t.copierPnl, t => `<span class="${cls(+t.copierPnl)}">${t.copierPnl == null ? '—' : sMoney(+t.copierPnl)}</span>`],
+    ['跟單人數', t => t.currentCopyCount, t => `${t.currentCopyCount ?? '—'} / ${t.maxCopyCount ?? '—'}`],
+    ['分潤', t => +t.profitSharingRate, t => num(t.profitSharingRate, 0) + '%'],
+    ['AUM', t => +t.aumAmount, t => '$' + num(t.aumAmount, 0)],
+    ['關閉專案', t => t.closeLeadCount, t => t.closeLeadCount ?? '—'],
+    ['持倉', t => t.positionShow ? 1 : 0, t => t.positionShow === false ? '🔒 隱藏' : '公開'],
+  ];
+  let sortI = 1, sortDir = -1;
+  function table() {
+    const rows = T.slice().sort((a, b) => { const x = COLS[sortI][1](a), y = COLS[sortI][1](b); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortDir; });
+    document.getElementById('hubTbl').innerHTML = `<thead><tr>${COLS.map((c, i) => `<th class="sortable ${i ? 'r' : ''}" data-i="${i}">${c[0]}${i === sortI ? (sortDir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(t => `<tr>${COLS.map((c, i) => `<td class="${i ? 'r' : ''}">${c[2](t)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  }
+  main.innerHTML = `
+    <div class="page-title">全部帶單員總覽</div>
+    <div class="page-sub">共 ${T.length} 位帶單員 · 每 2 小時自動更新 · ROI / MDD 為幣安官方數據，勝率與盈虧為本站永久歸檔的平倉明細（含歷史專案）· 點任一位進入完整報告</div>
+    ${failed.length ? `<div class="warn" style="margin:0 0 14px">⚠️ 本次更新失敗：${failed.map(t => esc(t.name)).join('、')}（顯示上次成功的資料）</div>` : ''}
+    <div class="tcards">${T.map(card).join('')}</div>
+    <div class="section-title">績效對照表</div>
+    <div class="card"><div class="tbl-wrap"><table class="hubcmp" id="hubTbl"></table></div>
+    <div class="note">點欄位標題可排序。平倉勝率／盈虧 = 本站歸檔的全部平倉紀錄（含 <code>history: true</code> 歷史專案、部分平倉的已實現部分）。歷史績效不代表未來報酬，不構成投資建議。</div></div>`;
+  table();
+  document.getElementById('hubTbl').addEventListener('click', e => { const th = e.target.closest('th[data-i]'); if (!th) return; const i = +th.dataset.i; if (i === sortI) sortDir = -sortDir; else { sortI = i; sortDir = i === 0 ? 1 : -1; } table(); });
+})();
