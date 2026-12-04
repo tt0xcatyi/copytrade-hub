@@ -19,21 +19,21 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1796426796725,
+   "lastFetched": 1796427069021,
    "lastApiCount": 1
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1796426796725,
+   "lastFetched": 1796427069021,
    "lastApiCount": 98
   },
   "5309139702588308225:history": {
    "nickname": "Btc止损迟到",
    "source": "history",
    "closeLeadCount": 8,
-   "lastFetched": 1796426796725,
+   "lastFetched": 1796427069021,
    "lastApiCount": 44
   }
  },
