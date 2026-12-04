@@ -24,6 +24,27 @@
 3. Commit + push，到 Actions → **Update data** → *Run workflow*（或等下一次每 2 小時排程）。完成後網站自動出現這位帶單員，不必改任何前端程式。
    本機也可：`python3 scripts/fetch_all.py newguy`（只抓指定 slug）。
 
+## 評價（每位帶單員頁面的「📝 評價」區塊）
+
+- 檔案：`reviews/<slug>.md`（檔名 = traders.json 的 slug）。沒有檔案就不顯示該區塊，不影響其他功能。
+- 格式（繁體中文）：
+
+```markdown
+---
+date: 2026-12-05
+summary: 一句話總評
+---
+## 優點
+- ...
+## 風險
+- ...
+## 適合誰／跟單建議
+- ...
+```
+
+- 規則：只評這位帶單員自己，不和其他帶單員比較、不排名、不提其他帳號。頁面會自動加上「評價日期」與「不構成投資建議」。
+- 新增帶單員時，順手加一個 `reviews/<slug>.md` 即可，無需改程式；數據變化大時更新內容與 `date`。
+
 ## 資料與自動更新
 
 - `scripts/fetch_all.py`：依 `traders.json` 逐一抓幣安公開 Copy Trading API（僅 Python 標準庫、無需金鑰），輸出：

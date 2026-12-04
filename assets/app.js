@@ -88,6 +88,24 @@
   main.addEventListener('click', e => { const b = e.target.closest('#segDs button'); if (!b || b.dataset.ds === dsKey) return; setDataset(b.dataset.ds); route(true); });
   setDataset(dsKey);
 
+  // ---------- 評價（reviews/<slug>.md）----------
+  function reviewHtml() {
+    const md = window.TRADER_REVIEW; if (!md) return '';
+    let meta = {}, body = md;
+    const fm = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+    if (fm) { fm[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }); body = md.slice(fm[0].length); }
+    const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const ICON = { '優點': '✅', '風險': '⚠️', '適合誰／跟單建議': '🎯' };
+    const secs = []; let cur = null;
+    body.split('\n').forEach(l => { const h = l.match(/^##\s+(.+)/); if (h) { cur = { t: h[1].trim(), items: [] }; secs.push(cur); } else if (/^\s*[-*]\s+/.test(l) && cur) cur.items.push(l.replace(/^\s*[-*]\s+/, '')); else if (l.trim() && cur) cur.items.push(l.trim()); });
+    return `<div class="section-title">📝 評價</div>
+      <div class="card review">
+        ${meta.summary ? `<div class="rv-sum"><span class="rv-k">總評</span>${inl(meta.summary)}</div>` : ''}
+        <div class="rv-grid">${secs.map(s => `<div class="rv-sec rv-${s.t === '優點' ? 'pro' : s.t === '風險' ? 'risk' : 'fit'}"><div class="rv-h">${ICON[s.t] || '•'} ${esc(s.t)}</div><ul>${s.items.map(i => `<li>${inl(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="rv-foot">評價日期：${esc(meta.date || '—')}（依當日公開資料撰寫，數據之後會變動）· 僅為個人觀點，不構成投資建議。</div>
+      </div>`;
+  }
+
   // ---------- overview ----------
   function overview() {
     const L0 = D.lead, de = L0.detail, pf = L0.performance;
@@ -110,6 +128,7 @@
         ${kpi('跟單者累計盈虧', sMoney(+de.copierPnl, 0), `約為跟單資金的 ${num(copyRoi, 1)}%（粗估）`, cls(+de.copierPnl))}
       </div>
 
+      ${reviewHtml()}
       <div class="section-title">多週期績效對照（幣安官方）</div>
       <div class="card"><div class="tbl-wrap"><table class="cmp">
         <thead><tr><th>指標</th>${RNG.map(t => `<th>${t}</th>`).join('')}</tr></thead>

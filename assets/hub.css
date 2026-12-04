@@ -32,3 +32,14 @@ table.hubcmp td a{font-weight:700;text-decoration:none}
   .sidebar{top:110px;height:calc(100vh - 110px)}
   .tcard-g .v{font-size:13px}
 }
+.review{padding:16px 18px}
+.rv-sum{font-size:14.5px;font-weight:700;line-height:1.7;margin-bottom:12px;padding:10px 12px;background:var(--primary-light);border-radius:8px;color:#1e3a8a}
+.rv-k{display:inline-block;background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;margin-right:8px;vertical-align:1px}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rv-sec{border:1px solid var(--border);border-radius:10px;padding:10px 12px;border-top-width:3px}
+.rv-pro{border-top-color:var(--success)}.rv-risk{border-top-color:var(--danger)}.rv-fit{border-top-color:var(--primary)}
+.rv-h{font-weight:800;font-size:13px;margin-bottom:6px}
+.rv-sec ul{margin:0;padding-left:18px}
+.rv-sec li{font-size:12.8px;line-height:1.7;margin:3px 0}
+.rv-foot{margin-top:10px;font-size:11px;color:var(--sub)}
+@media(max-width:900px){.rv-grid{grid-template-columns:1fr}.rv-sum{font-size:14px}}

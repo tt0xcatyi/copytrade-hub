@@ -39,7 +39,9 @@
     document.getElementById('traderPages').style.display = '';
     main.innerHTML = '<div class="card">載入中…</div>';
     const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => { main.innerHTML = `<div class="card">資料載入失敗（${esc(src)}），請稍後再試。</div>`; }; document.body.appendChild(s); };
-    load(`data/${encodeURIComponent(cur.slug)}/data.js?v=${cur.generatedAt || H.generatedAt || ''}`, () => load('assets/app.js?v=' + (H.generatedAt || ''), () => {}));
+    const go = () => load(`data/${encodeURIComponent(cur.slug)}/data.js?v=${cur.generatedAt || H.generatedAt || ''}`, () => load('assets/app.js?v=' + (H.generatedAt || ''), () => {}));
+    // 評價：reviews/<slug>.md（沒有檔案就不顯示）
+    fetch(`reviews/${encodeURIComponent(cur.slug)}.md?v=${H.generatedAt || ''}`).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.TRADER_REVIEW = t; go(); });
     return;
   }
 
