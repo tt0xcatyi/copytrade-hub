@@ -37,7 +37,8 @@ def _post(url, body, headers):
     raise last
 
 
-def fetch_orders(pid, headers, max_pages=40):
+def fetch_orders(pid, headers, known=(), max_pages=40):
+    """Newest first. Stops early once a whole page is already archived (incremental, avoids rate limits)."""
     rows, page, total = [], 1, None
     while page <= max_pages:
         d = _post(ORDER_URL, {"portfolioId": pid, "pageNumber": page, "pageSize": 50}, headers)
@@ -46,8 +47,10 @@ def fetch_orders(pid, headers, max_pages=40):
         rows += lst
         if not lst or len(lst) < 50 or (total is not None and len(rows) >= total):
             break
+        if known and all(okey(o) in known for o in lst):
+            break
         page += 1
-        time.sleep(0.3)
+        time.sleep(1.0)
     return rows, total
 
 
@@ -123,8 +126,20 @@ def replay(fills):
 
 def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms):
     """Returns the `inferred` dict for data.json (and appends a snapshot)."""
-    live, total = fetch_orders(pid, headers)
-    arch, added = merge_orders(os.path.join(data_dir, "orders_archive.json"), live)
+    apath = os.path.join(data_dir, "orders_archive.json")
+    known = set()
+    if os.path.exists(apath):
+        with open(apath, encoding="utf-8") as fh:
+            known = set(json.load(fh).get("orders", {}).keys())
+    stale = None
+    try:
+        live, total = fetch_orders(pid, headers, known)
+    except Exception as e:  # 抓不到最新成交時，用已保存的成交紀錄推算並標示
+        if not known:
+            raise
+        live, total, stale = [], None, f"{type(e).__name__}: {e}"
+        print(f"[{slug}] order-history fetch failed, using archive: {stale}")
+    arch, added = merge_orders(apath, live)
     fills = [{"sym": v[0], "ps": v[2], "t": v[3], "q": v[4], "px": v[5], "open": (v[1] == "BUY") == (v[2] == "LONG")}
              for v in arch["orders"].values()]
     W = min((f["t"] for f in fills), default=now_ms)
@@ -208,7 +223,7 @@ def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms):
     else:
         state = "unknown"
     inferred = {"generatedAt": now_ms, "windowStart": W, "ordersArchived": len(arch["orders"]), "ordersAddedThisRun": added,
-                "apiOrderTotal": total, "state": state, "positions": out, "summary": summary,
+                "apiOrderTotal": total, "ordersStale": stale, "state": state, "positions": out, "summary": summary,
                 "lastTradeTime": detail.get("lastTradeTime")}
     # snapshot archive (merge-only, capped) so changes can be tracked over time
     sp = os.path.join(data_dir, "positions_snapshots.json")
