@@ -5,14 +5,14 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796444060281,
+   "lastFetched": 1796449916277,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796444060281,
+   "lastFetched": 1796449916277,
    "lastApiCount": 207
   }
  },
@@ -4846,6 +4846,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1796431721507
+  },
+  "5152672783936404993:1181440506132971520": {
+   "id": 1796442166765,
+   "positionId": "1181440506132971520",
+   "index": "0",
+   "symbol": "EVAAUSDT",
+   "type": "UM",
+   "opened": 1796442166765,
+   "closed": null,
+   "avgCost": 0.90122025,
+   "avgClosePrice": 0.599097,
+   "closingPnl": 1399.81196317,
+   "maxOpenInterest": 5547.7,
+   "closedVolume": 4617.4,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "Partially Closed",
+   "updateTime": 1796446912130,
+   "leverage": "5",
+   "roi": "1.66925294",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796449916277
   }
  }
 }
