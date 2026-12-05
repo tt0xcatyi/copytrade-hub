@@ -216,7 +216,7 @@
       { label: '模擬淨值 (USDT)', data: [], borderColor: BLUE, backgroundColor: 'rgba(26,86,219,.08)', fill: true, tension: .25, pointRadius: 0, borderWidth: 2 },
       { label: '投入本金', data: [], borderColor: '#9ca3af', borderDash: [5, 5], pointRadius: 0, borderWidth: 1 }] },
       options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => `${c.dataset.label}：${money(c.raw)}` } } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { grid: { color: '#f1f2f4' } } } } });
-    const netGain = g => g > 0 ? g * (1 - simState.slip / 100) * (1 - simState.share / 100) : g * (1 + simState.slip / 100);
+    const netGain = g => g > 0 ? g * (1 - simState.slip / 100) * (1 - simState.share / 100) : Math.max(-simState.capital, g * (1 + simState.slip / 100)); // 虧損最多賠光本金
     const path = (n, base) => { let v = base; return twr(n).map(x => { v *= 1 + x.r; return { t: x.t, v }; }); };
     const calc = () => {
       simState.capital = Math.max(0, +document.getElementById('iCap').value || 0);
@@ -236,7 +236,7 @@
       document.getElementById('simWarn').innerHTML = `⚠️ ${esc(de.nickname)}曾在 ${esc((B.wipeout || {}).date || '—')} 權益推算歸零（−100%）；近 30 天推算最大回撤 ${num(mdd)}%：以 ${money(simState.capital, 0)} × ${simState.mult}x 計算，中途可能浮虧約 <b>${money(ddAmt, 0)}</b>。官方 MDD ${num(pf['7D'].mdd, 2)}% 不涵蓋這些，請勿單看。`;
       const p = path(RNGN[simState.range], base), cap = simState.capital;
       sim.data.labels = p.map(x => fmtMD(Date.UTC(+String(x.t).slice(0, 4), +String(x.t).slice(4, 6) - 1, +String(x.t).slice(6, 8))));
-      sim.data.datasets[0].data = p.map(x => +(cap + netGain(x.v - base)).toFixed(2));
+      sim.data.datasets[0].data = p.map(x => +Math.max(0, cap + netGain(x.v - base)).toFixed(2));
       sim.data.datasets[1].data = p.map(() => cap);
       sim.update();
       document.getElementById('simTitle').textContent = `模擬淨值曲線（${simState.range === 'ALL' ? '全部' : simState.range} · 本金 ${money(cap, 0)}）`;
