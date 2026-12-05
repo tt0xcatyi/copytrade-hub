@@ -33,7 +33,7 @@ def _post(url, body, headers):
             return p.get("data") or {}
         except Exception as e:  # noqa
             last = e
-            time.sleep(2 * (a + 1))
+            time.sleep((15 if "90801003" in str(e) else 2) * (a + 1))  # 90801003 = 幣安限流
     raise last
 
 

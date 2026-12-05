@@ -41,7 +41,7 @@ class FetchError(Exception):
     pass
 
 
-def request(url, body=None, retries=3):
+def request(url, body=None, retries=4):
     data = json.dumps(body).encode() if body is not None else None
     last = None
     for attempt in range(retries):
@@ -59,6 +59,9 @@ def request(url, body=None, retries=3):
                 break  # geo-block / forbidden: retrying will not help
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, FetchError) as e:
             last = e if isinstance(e, FetchError) else FetchError(f"{type(e).__name__}: {e} ({url})")
+            if "90801003" in str(e):  # 幣安限流（請求次數過多）：退避久一點再試
+                time.sleep(15 * (attempt + 1))
+                continue
         time.sleep(2 * (attempt + 1))
     raise last
 
