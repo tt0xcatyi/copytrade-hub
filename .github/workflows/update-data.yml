@@ -23,8 +23,10 @@ jobs:
           python-version: '3.12'
       - name: Fetch all traders (per-trader failures are tolerated)
         run: python3 scripts/fetch_all.py
+      - name: Build 避坑指南 metrics (scripts/kangdan.py; local data only)
+        run: python3 scripts/kangdan.py || echo "kangdan failed; keeping previous guide data"
       - name: Validate data files
-        run: for f in data/hub.js data/*/data.js; do node --check "$f"; done
+        run: for f in data/hub.js data/guide.js data/*/data.js; do node --check "$f"; done
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

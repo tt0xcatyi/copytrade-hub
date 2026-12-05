@@ -88,6 +88,12 @@
   main.addEventListener('click', e => { const b = e.target.closest('#segDs button'); if (!b || b.dataset.ds === dsKey) return; setDataset(b.dataset.ds); route(true); });
   setDataset(dsKey);
 
+  function guideBadge() {
+    const g = window.TRADER_GUIDE; if (!g || !g.verdict) return '';
+    const L = { high: 'lv-high', mid: 'lv-mid', low: 'lv-low' }[g.level] || 'lv-na';
+    return `<a class="guide-badge ${L}" href="?page=guide#${D.slug === 'sky' ? 'sky' : 't-' + esc(D.slug || '')}">🧭 扛單檢查：<b>${esc(g.verdict.verdict.split('（')[0])}</b><span>看依據與避坑指南 →</span></a>`;
+  }
+
   // ---------- 評價（reviews/<slug>.md）----------
   function reviewHtml() {
     const md = window.TRADER_REVIEW; if (!md) return '';
@@ -157,6 +163,7 @@
         ${kpi('跟單者累計盈虧', sMoney(+de.copierPnl, 0), `約為跟單資金的 ${num(copyRoi, 1)}%（粗估）`, cls(+de.copierPnl))}
       </div>
 
+      ${guideBadge()}
       ${reviewHtml()}
       <div class="section-title">多週期績效對照（幣安官方）</div>
       <div class="card"><div class="tbl-wrap"><table class="cmp">

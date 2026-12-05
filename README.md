@@ -78,3 +78,11 @@ summary: 一句話總評
 舊的單一帶單員網站（`*-stats`）仍保留運作。
 
 > 僅為歷史績效統計，不構成投資建議。
+
+
+## 避坑指南（扛單辨識）
+
+- 頁面：`?page=guide`（可直接連到 `?page=guide#sky` 或 `?page=guide#t-<slug>`），首頁橫幅與側欄都有入口；各帶單員頁面頂端有「🧭 扛單檢查」徽章連回對應段落。
+- 指標由 `scripts/kangdan.py` 於每 2 小時流程中計算（只讀本地 `data/<slug>/data.json` 與 `orders_archive.json`，不呼叫網路）→ `data/guide.json` / `data/guide.js`。所有數字來自實際資料；標「推算」的來自成交紀錄重播。
+- 人工判定文字放在 `guide/verdicts.json`：`traders.<slug> = {level: high|mid|low|na, verdict, note}`，並更新頂層 `date`。**新增帶單員時請同步新增一筆判定**（與 `reviews/<slug>.md`）；沒有判定時頁面會顯示「尚未人工判定」並仍列出自動訊號。
+- Sky 案例（B 段）的文字由資料即時組成，其餘判定語意請在 verdicts 中維護。僅為資料整理，不構成投資建議。

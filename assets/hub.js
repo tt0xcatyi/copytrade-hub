@@ -17,19 +17,37 @@
   let slug = qs.get('t');
   const h = decodeURIComponent((location.hash || '').slice(1));
   if (!slug && h && T.some(t => t.slug === h)) { slug = h; history.replaceState(null, '', `?t=${encodeURIComponent(h)}`); }
+  const page = qs.get('page');
   const cur = T.find(t => t.slug === slug) || null;
   if (slug && !cur) slug = null;
   const href = s => s ? `?t=${encodeURIComponent(s)}` : './';
+  const GUIDE_HREF = '?page=guide';
 
   // ---- trader switcher: sidebar list (desktop) + top dropdown (mobile) ----
   document.getElementById('traderNav').innerHTML =
     `<span class="sidebar-group-label">帶單員（${T.length}）</span>` +
-    `<a class="trader-item ${cur ? '' : 'active'}" href="./"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🏠</span><span class="tn">全部帶單員總覽</span></a>` +
+    `<a class="trader-item guide-link ${page === 'guide' ? 'active' : ''}" href="${GUIDE_HREF}"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🧭</span><span class="tn">避坑指南：辨識扛單</span><span class="nb neg">NEW</span></a>` +
+    `<a class="trader-item ${cur || page === 'guide' ? '' : 'active'}" href="./"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🏠</span><span class="tn">全部帶單員總覽</span></a>` +
     T.map(t => { const r = P(t, '30D', 'roi'); return `<a class="trader-item ${cur && cur.slug === t.slug ? 'active' : ''}" href="${href(t.slug)}" title="${esc(t.name)} · 30D ROI ${pct(r)}">${av(t)}<span class="tn">${esc(t.name)}</span>${r == null ? '' : `<span class="nb ${cls(r)}">${r > 0 ? '+' : ''}${num(r, 0)}%</span>`}</a>`; }).join('') +
     `<div class="sidebar-sep"></div>`;
   const sel = document.getElementById('tSel');
-  sel.innerHTML = `<option value="">🏠 全部帶單員總覽</option>` + T.map(t => `<option value="${esc(t.slug)}" ${cur && cur.slug === t.slug ? 'selected' : ''}>${esc(t.name)}（30D ${pct(P(t, '30D', 'roi'), 0)}）</option>`).join('');
-  sel.onchange = () => { location.href = href(sel.value); };
+  sel.innerHTML = `<option value="">🏠 全部帶單員總覽</option><option value="__guide" ${page === 'guide' ? 'selected' : ''}>🧭 避坑指南：辨識扛單</option>` + T.map(t => `<option value="${esc(t.slug)}" ${cur && cur.slug === t.slug ? 'selected' : ''}>${esc(t.name)}（30D ${pct(P(t, '30D', 'roi'), 0)}）</option>`).join('');
+  sel.onchange = () => { location.href = sel.value === '__guide' ? GUIDE_HREF : href(sel.value); };
+
+  if (page === 'guide') {
+    document.title = '避坑指南：如何辨識帶單員扛單 · 跟單總站';
+    document.getElementById('hTitle').textContent = '避坑指南：如何辨識帶單員扛單';
+    document.getElementById('hSub').textContent = '只用幣安公開資料 · 跟單總站';
+    document.getElementById('rangeBadge').style.display = 'none';
+    document.getElementById('updatedPill').innerHTML = `<span class="dot"></span><span class="lbl">資料：</span>${esc(H.generatedAtText || '—')} (UTC+8)`;
+    const sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
+    document.getElementById('menuBtn').onclick = () => { sb.classList.toggle('open'); bd.classList.toggle('show'); };
+    bd.onclick = () => { sb.classList.remove('open'); bd.classList.remove('show'); };
+    main.innerHTML = '<div class="card">載入中…</div>';
+    const ld = (src, cb) => { const sc = document.createElement('script'); sc.src = src; sc.onload = cb; sc.onerror = () => { main.innerHTML = `<div class="card">資料載入失敗（${esc(src)}）。</div>`; }; document.body.appendChild(sc); };
+    fetch('guide/verdicts.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : { traders: {} }).catch(() => ({ traders: {} })).then(v => { window.GUIDE_VERDICTS = v; ld('data/guide.js?v=' + (H.generatedAt || ''), () => ld('assets/guide.js?v=' + (H.generatedAt || ''), () => {})); });
+    return;
+  }
 
   if (cur) {
     document.title = `${cur.name} 交易績效報告 · 跟單總站`;
@@ -42,7 +60,8 @@
     const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => { main.innerHTML = `<div class="card">資料載入失敗（${esc(src)}），請稍後再試。</div>`; }; document.body.appendChild(s); };
     const go = () => load(`data/${encodeURIComponent(cur.slug)}/data.js?v=${cur.generatedAt || H.generatedAt || ''}`, () => load('assets/app.js?v=' + (H.generatedAt || ''), () => {}));
     // 評價：reviews/<slug>.md（沒有檔案就不顯示）
-    fetch(`reviews/${encodeURIComponent(cur.slug)}.md?v=${H.generatedAt || ''}`).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.TRADER_REVIEW = t; go(); });
+    const guideP = Promise.all([fetch('guide/verdicts.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null), fetch('data/guide.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([v, g]) => { const vt = v && v.traders && v.traders[cur.slug], gt = g && g.traders && g.traders[cur.slug]; window.TRADER_GUIDE = { verdict: vt || null, level: vt ? vt.level : null, flags: gt && gt.flags ? gt.flags.length : 0 }; });
+    fetch(`reviews/${encodeURIComponent(cur.slug)}.md?v=${H.generatedAt || ''}`).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.TRADER_REVIEW = t; guideP.then(go); });
     return;
   }
 
@@ -92,6 +111,7 @@
     <div class="page-title">全部帶單員總覽</div>
     <div class="page-sub">共 ${T.length} 位帶單員 · 每 2 小時自動更新 · ROI / MDD 為幣安官方數據，勝率與盈虧為本站永久歸檔的平倉明細（含歷史專案）· 點任一位進入完整報告</div>
     ${failed.length ? `<div class="warn" style="margin:0 0 14px">⚠️ 本次更新失敗：${failed.map(t => esc(t.name)).join('、')}（顯示上次成功的資料）</div>` : ''}
+    <a class="guide-banner" href="${GUIDE_HREF}"><span class="gb-i">🧭</span><span class="gb-t"><b>避坑指南：如何辨識帶單員「扛單」</b><br><span>虧損單不砍、長期扛著，會讓勝率與績效被美化。教你用公開資料看出來，並附 Sky 案例與全部帶單員的逐一檢查。</span></span><span class="gb-go">查看 →</span></a>
     <div class="tcards">${T.map(card).join('')}</div>
     <div class="section-title">績效對照表</div>
     <div class="card"><div class="tbl-wrap"><table class="hubcmp" id="hubTbl"></table></div>
