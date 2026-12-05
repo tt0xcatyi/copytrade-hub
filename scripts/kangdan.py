@@ -171,6 +171,15 @@ def analyse(slug, name, now):
     out["risk"] = {"mdd30": f(pf["30D"].get("mdd")), "mdd90": f(pf["90D"].get("mdd")), "mdd180": f(pf["180D"].get("mdd")), "mdd365": f(pf["365D"].get("mdd")),
                    "roi7": f(pf["7D"].get("roi")), "roi30": f(pf["30D"].get("roi")), "equity": round(equity, 2), "copierPnl": round(f(de.get("copierPnl")), 0),
                    "copyAum": round(f(de.get("copyAum")), 0), "positionShow": d.get("positionShow")}
+    fp = os.path.join(ROOT, "data", slug, "flows.json")
+    if os.path.exists(fp):  # 公開轉帳紀錄（scripts/flows.py）
+        try:
+            fj = json.load(open(fp, encoding="utf-8"))
+            tt = (fj.get("transfers") or {}).get("totals") or {}
+            out["flows"] = {"d30": tt.get("d30"), "d120": tt.get("d120"), "archived": (fj.get("transfers") or {}).get("archived"),
+                            "recent": [{"t": e["t"], "kind": e["kind"], "amount": e["amount"], "coin": e.get("coin")} for e in ((fj.get("transfers") or {}).get("events") or []) if e["kind"] in ("deposit", "withdraw")][:5]}
+        except Exception:  # noqa
+            pass
     out["flags"] = flags(out)
     return out
 
@@ -225,6 +234,14 @@ def flags(o):
         F.append({"k": "effLev", "lv": 1, "t": f"推算持倉名目約為權益的 {op['effLev']}x"})
     if r["equity"] == 0 and (op["state"] in ("flat_proven",)):
         F.append({"k": "zeroeq", "lv": 2, "t": "帶單帳戶權益為 0（已被打光或提光），推算目前無持倉"})
+    fl_ = o.get("flows") or {}
+    d120 = fl_.get("d120") or {}
+    if d120.get("depN", 0) >= 3 and (o.get("open") or {}).get("floatLossSum", 0) < 0:
+        F.append({"k": "topups", "lv": 1, "t": f"公開轉帳紀錄：近 120 天注資 {d120['depN']} 次、合計 {d120['dep']:,.0f}U（出金 {d120['wdN']} 次、{d120['wd']:,.0f}U），且目前帳上有浮虧持倉；反覆注資可能是補保證金／攤平，需對照浮虧自行判斷"})
+    d30 = fl_.get("d30") or {}
+    eq_ = (o.get("risk") or {}).get("equity") or 0
+    if d30.get("wd", 0) > 0 and eq_ > 0 and d30["wd"] >= 0.25 * (eq_ + d30["wd"]):
+        F.append({"k": "withdraw", "lv": 1, "t": f"公開轉帳紀錄：近 30 天出金 {d30['wdN']} 次、合計 {d30['wd']:,.0f}U，約佔目前權益加出金額的 {d30['wd'] / (eq_ + d30['wd']) * 100:.0f}%（帶單本金被提走）"})
     return F
 
 

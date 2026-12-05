@@ -33,6 +33,7 @@
       ${chip('「部分平倉」仍持倉', `${o.partial.n} 筆${o.partial.over30d ? ` · ≥30 天 ${o.partial.over30d} 筆` : ''}`)}
       ${chip(op.source === 'real' ? '目前持倉浮動盈虧（公開）' : '目前持倉浮動盈虧（推算）', op.n ? (op.sized ? `<span class="${cls(op.upnl)}">${sm(op.upnl)}</span>${op.unsizedN ? `<span class="muted">（另 ${op.unsizedN} 筆數量未知）</span>` : ''}` : '數量未知') : (op.state === 'flat_proven' ? '推算無持倉' : '未偵測到持倉'))}
       ${chip('槓桿 範圍／中位數', `${lv.min ?? '—'}–${lv.max ?? '—'}x ／ ${lv.median ?? '—'}x`)}
+      ${o.flows && o.flows.d120 ? chip('近 120 天 注資／出金（公開轉帳紀錄）', `+${num(o.flows.d120.dep, 0)}U（${o.flows.d120.depN} 次）／−${num(o.flows.d120.wd, 0)}U（${o.flows.d120.wdN} 次）`) : ''}
       ${chip('已關閉專案', `${o.projects.closeLeadCount ?? '—'} 次`)}
       ${chip('勝率：現存紀錄 vs 官方 180D', `${num(w.survivor, 1)}% vs ${w.official180 == null ? '—' : num(w.official180, 1) + '%'}`)}
       ${chip('官方 MDD 30D／90D／180D', `${num(r.mdd30, 1)}% ／ ${num(r.mdd90, 1)}% ／ ${num(r.mdd180, 1)}%`)}
@@ -81,6 +82,7 @@
         <li><b>空單對沖與獲利了結在緩衝。</b> 較早開的空單多為「部分平倉」＝仍持倉（共 ${shortsP.length} 筆空單列、最久已 ${days(Math.max(0, ...shortsP.map(p => p.ageDays)))}），${btcP ? `例如 BTC 空單開倉均價 ${num(btcP.avgCost, 0)}，已實現 <span class="pos">${sm(btcP.realized)}</span>${btcS && btcS.roe != null ? `，剩餘部位依標記價推算約 ROE ${num(btcS.roe, 0)}%（數量未知，推算）` : ''}` : ''}。目前同幣種同時有多單與空單的有：${hs.symbols.length ? esc(hs.symbols.join('、')) : '無'}。空單的獲利可以抵掉多單的浮虧，面板上看起來就很平穩。</li>
         <li><b>槓桿低、回撤小，但不代表沒有浮虧。</b> 槓桿範圍 ${o.leverage.min}–${o.leverage.max}x（中位數 ${o.leverage.median}x），官方 30D 最大回撤只有 ${num(o.risk.mdd30, 1)}%；推算持倉名目約為權益的 ${o.open.effLev ?? '—'}x（僅計算數量已知的部位）。低槓桿讓這些浮虧不會被強平，是「慢性套牢」而不是「爆倉風險」。</li>
         ${o.fills ? `<li><b>平倉成交幾乎都在獲利時。</b> 成交紀錄中 ${o.fills.n} 筆有意義的平倉成交（≥1U）全部是${o.fills.loss === 0 ? '獲利' : `獲利 ${o.fills.profit} 筆、虧損 ${o.fills.loss} 筆`}，虧損的倉位沒有被砍，而是留著；這正是扛單的典型痕跡。</li>` : ''}
+        ${o.flows && o.flows.d120 ? `<li><b>帶單本金的進出（公開轉帳紀錄）。</b> 近 120 天注資 ${o.flows.d120.depN} 次、合計 ${num(o.flows.d120.dep, 0)}U；出金 ${o.flows.d120.wdN} 次、合計 ${num(o.flows.d120.wd, 0)}U（淨 ${sm(o.flows.d120.net, 0)}）。${(o.flows.recent || [])[0] ? `最近一筆是 ${dd(o.flows.recent[0].t)} ${o.flows.recent[0].kind === 'withdraw' ? '出金' : '注資'} ${num(o.flows.recent[0].amount, 0)}U。` : ''}注資是否用於補保證金或攤平，公開資料無法確認，但反覆注資同時帳上有長期浮虧，是扛單的旁證。</li>` : ''}
         <li><b>跟單者要注意：</b>① 你的跟單帳戶一樣會持有這些多單浮虧，而且不會自動補保證金；② 跟單比例／規模不同時，空單對沖不一定能按同樣比例複製，你可能只吃到多單的浮虧；③ 剩餘空單的數量公開資料推不出來（信心「中」），無法確認對沖到底還剩多少；④ 官方 180D 勝率只有 ${num(o.winRates.official180, 1)}%，現存紀錄勝率 ${num(o.winRates.survivor, 1)}% 是被幣安 120 天保留期美化的。</li>
       </ol>
       <div class="gsec">依據（自動計算）</div>${stats(o)}${flagsHtml(o)}${details(o)}

@@ -73,6 +73,13 @@ def marks(headers):
     return _marks
 
 
+def refresh_marks(headers):
+    """Drop the per-run cache and fetch fresh mark prices (used right after the lead detail so equity and marks share a timestamp)."""
+    global _marks
+    _marks = None
+    return marks(headers)
+
+
 def okey(o):
     return f"{o['symbol']}|{o['side']}|{o['positionSide']}|{o['orderUpdateTime']}|{o['executedQty']}|{o['avgPrice']}"
 
@@ -124,7 +131,7 @@ def replay(fills):
     return qty, cost / qty, first, deficit
 
 
-def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms):
+def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms, eq_ms=None):
     """Returns the `inferred` dict for data.json (and appends a snapshot)."""
     apath = os.path.join(data_dir, "orders_archive.json")
     known = set()
@@ -231,7 +238,10 @@ def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms):
     if os.path.exists(sp):
         with open(sp, encoding="utf-8") as fh:
             snaps = json.load(fh)
-    snaps["snapshots"].append({"t": now_ms, "state": state, "marginBalance": mb,
+    snaps["snapshots"].append({"t": now_ms, "te": eq_ms or now_ms, "state": state, "marginBalance": mb, "ltt": detail.get("lastTradeTime"),
+                               "stale": bool(stale),
+                               "mk": {r["symbol"]: r["mark"] for r in out if r.get("mark")},
+                               "ub": {f'{r["symbol"]}|{r["side"]}': r.get("maxOpenInterest") for r in out if not r.get("qty") and r.get("maxOpenInterest")},
                                "pos": [[r["symbol"], r["side"], r.get("qty"), round(r["entry"], 8) if r.get("entry") else None, r["confidence"], r.get("upnl")] for r in out]})
     snaps["snapshots"] = snaps["snapshots"][-SNAP_KEEP:]
     with open(sp + ".tmp", "w", encoding="utf-8") as fh:
@@ -244,3 +254,45 @@ def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms):
         inferred["changes"] = {"since": snaps["snapshots"][-2]["t"], "opened": sorted(cur - prev), "closed": sorted(prev - cur)}
     print(f"[{slug}] inferred state={state} positions={len(out)} orders_arch={len(arch['orders'])} (+{added}) window_from={W}")
     return inferred
+
+
+def snapshot_real(slug, pid, data_dir, headers, detail, opens, now_ms, eq_ms=None):
+    """Snapshot for traders whose positions ARE public (positionShow=true): real positions + equity, plus the fill archive
+    (needed for realized PnL when reconciling equity changes in scripts/flows.py). Never raises into the main flow."""
+    apath = os.path.join(data_dir, "orders_archive.json")
+    known = set()
+    if os.path.exists(apath):
+        with open(apath, encoding="utf-8") as fh:
+            known = set(json.load(fh).get("orders", {}).keys())
+    stale = None
+    try:
+        live, _ = fetch_orders(pid, headers, known)
+    except Exception as e:  # noqa
+        live, stale = [], f"{type(e).__name__}: {e}"
+    merge_orders(apath, live)
+    M = marks(headers)
+    pos = []
+    mk = {}
+    for p in opens or []:
+        try:
+            q = abs(float(p.get("positionAmount") or 0))
+            ps = p.get("positionSide")
+            side = "Long" if (ps == "LONG" or (ps == "BOTH" and float(p.get("positionAmount")) > 0)) else "Short"
+            pos.append([p["symbol"], side, q, float(p.get("entryPrice") or 0), "高", round(float(p.get("unrealizedProfit") or 0), 2)])
+            if M.get(p["symbol"]):
+                mk[p["symbol"]] = M[p["symbol"]]
+        except (TypeError, ValueError, KeyError):
+            continue
+    mb = float(detail.get("marginBalance") or 0)
+    sp = os.path.join(data_dir, "positions_snapshots.json")
+    snaps = {"note": "2-hourly snapshots (equity + open positions).", "snapshots": []}
+    if os.path.exists(sp):
+        with open(sp, encoding="utf-8") as fh:
+            snaps = json.load(fh)
+    snaps["snapshots"].append({"t": now_ms, "te": eq_ms or now_ms, "state": "real" if pos else "real_flat", "marginBalance": mb,
+                               "ltt": detail.get("lastTradeTime"), "stale": bool(stale), "mk": mk, "ub": {}, "pos": pos})
+    snaps["snapshots"] = snaps["snapshots"][-SNAP_KEEP:]
+    with open(sp + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(snaps, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(sp + ".tmp", sp)
+    print(f"[{slug}] snapshot(real) equity={mb:.0f} positions={len(pos)} orders_stale={bool(stale)}")

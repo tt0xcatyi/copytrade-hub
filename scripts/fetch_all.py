@@ -280,6 +280,11 @@ def run_trader(t):
     datasets_def["all"] += [tag for _, tag, _ in extra]
 
     det = detail(PID)
+    eq_ms = int(time.time() * 1000)  # 權益（marginBalance）的取得時間；標記價緊接著取，兩者時間對齊
+    try:
+        infer_positions.refresh_marks(HEADERS)
+    except Exception:  # noqa
+        pass
     perf = performance(PID)
     chart = charts(PID)
     raw, total = position_history(PID)
@@ -377,10 +382,15 @@ def run_trader(t):
     }
     if not det.get("positionShow"):
         try:  # 推算持倉：失敗不影響主流程
-            data["inferred"] = infer_positions.infer(slug, PID, os.path.join(ROOT, "data", slug), HEADERS, raw, det, data["generatedAt"])
+            data["inferred"] = infer_positions.infer(slug, PID, os.path.join(ROOT, "data", slug), HEADERS, raw, det, data["generatedAt"], eq_ms=eq_ms)
         except Exception as e:  # noqa
             print(f"[{slug}] inferred positions skipped: {type(e).__name__}: {e}", file=sys.stderr)
             data["inferred"] = {"state": "error", "error": f"{type(e).__name__}: {e}", "positions": []}
+    else:
+        try:  # 公開持倉的帶單員也留權益＋持倉快照（供疑似注資／出金偵測）；失敗不影響主流程
+            infer_positions.snapshot_real(slug, PID, os.path.join(ROOT, "data", slug), HEADERS, det, opens, data["generatedAt"], eq_ms=eq_ms)
+        except Exception as e:  # noqa
+            print(f"[{slug}] snapshot skipped: {type(e).__name__}: {e}", file=sys.stderr)
     save_archive(archive, apath)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     write_atomic(os.path.join(ROOT, "data", slug, "data.json"), js)

@@ -1,0 +1,1 @@
+{"note":"Merge-only archive of public transfer-history rows (API keeps ~500).","rows":{"5298756035999092224|1793788871301|LEAD_INVEST|USDT|1000.0":{"time":1793788871301,"coin":"USDT","amount":1000.0,"transType":"LEAD_INVEST","acct":"5298756035999092224","from":"Fiat and Spot","to":"Lead Trading Account"}},"fetchedAt":1796432067298}

@@ -94,6 +94,52 @@
     return `<a class="guide-badge ${L}" href="?page=guide#${D.slug === 'sky' ? 'sky' : 't-' + esc(D.slug || '')}">🧭 扛單檢查：<b>${esc(g.verdict.verdict.split('（')[0])}</b><span>看依據與避坑指南 →</span></a>`;
   }
 
+  // ---------- 資金流入／流出：官方轉帳紀錄 + 疑似注資／出金偵測（data/<slug>/flows.json）----------
+  function flowsHtml() {
+    const F = window.TRADER_FLOWS;
+    if (!F) return '';
+    const T = F.transfers || {}, R = F.residual || {}, tot = T.totals || {};
+    const lab = e => e.kind === 'deposit' ? '<span class="tag long">' + esc(e.label) + '</span>' : e.kind === 'withdraw' ? '<span class="tag short">' + esc(e.label) + '</span>' : '<span class="tag">' + esc(e.label) + '</span>';
+    const ctx = e => {
+      const a = [];
+      if (e.pct != null) a.push(e.pctBasis === 'now' ? `約為目前權益的 ${num(e.pct, 1)}%（當時權益無快照）` : `約佔事件前權益 ${num(e.pct, 1)}%`); else if (e.kind === 'deposit' && e.eqBefore === 0) a.push('帳戶權益由 0 起算');
+      if (e.floatLossPct > 0) a.push(`當時帳上浮虧約佔權益 ${num(e.floatLossPct, 1)}%（${e.floatLossBasis === '公開持倉' ? '公開持倉' : '推算'}）`);
+      if (e.topUpRisk) a.push('<b class="neg">⚠ 浮虧偏大時注資：可能是補保證金／攤平</b>');
+      if (e.coin && e.coin !== 'USDT' && e.usd == null) a.push(`${esc(e.coin)} 計價，不計入 U 合計`);
+      return a.join('；') || '—';
+    };
+    const w = k => { const x = tot[k] || {}; return `${x.depN || 0} 次 +${num(x.dep, 0)}U／${x.wdN || 0} 次 −${num(x.wd, 0)}U／淨 ${sMoney(x.net || 0, 0)}`; };
+    const evs = (T.events || []).slice(0, 15);
+    const flags = (R.flags || []).slice().reverse();
+    const recent = (F.recentDays || 7) * 86400000;
+    const recNow = (T.events || []).filter(e => (e.kind === 'deposit' || e.kind === 'withdraw') && e.t >= F.generatedAt - recent);
+    const head = recNow.length || flags.some(f => f.t1 >= F.generatedAt - recent)
+      ? `<div class="flow-alert">⚠ 近 ${F.recentDays || 7} 天有資金進出：${recNow.map(e => `${fmtDT(e.t)} ${esc(e.label)} ${num(e.amount, 0)}U`).join('、') || '（僅殘差偵測）'}</div>` : '';
+    const resTxt = R.state === 'accumulating'
+      ? `<div class="note">殘差偵測：資料累積中（目前 ${R.snapshots || 0} 份快照，需至少 2 份且相隔 ≥1 分鐘；每 2 小時新增一份）。</div>`
+      : `<div class="note">殘差偵測（從本站開始存快照起）：已檢查 ${R.intervals} 個區間，${R.matchedTransfers} 個區間含官方轉帳（已扣除並對上），未解釋的殘差 ${flags.length} 筆${R.suppressed ? `，另有 ${R.suppressed} 筆落在雜訊／漏損範圍內已排除` : ''}${R.validation && R.validation.n ? `；驗證：${R.validation.sameSign}/${R.validation.n} 個區間「權益變動」與「推算浮盈虧變動」同方向` : ''}。</div>`;
+    return `<div class="section-title">資金進出（注資／出金）</div>
+      <div class="card">${head}
+        <div class="tbl-wrap"><table class="cmp"><tbody>
+          <tr><td>近 7 天</td><td>${w('d7')}</td></tr><tr><td>近 30 天</td><td>${w('d30')}</td></tr><tr><td>近 120 天</td><td>${w('d120')}</td></tr>
+        </tbody></table></div>
+        <div class="note" style="margin:6px 0 10px">來源：幣安公開「轉帳紀錄」（帶單帳戶 ⇄ 現貨），共 ${T.archived || 0} 筆已存檔${T.last ? `，最近一筆 ${fmtDT(T.last)}` : ''}${T.error ? `；本次抓取失敗（${esc(T.error)}），顯示已存檔資料` : ''}。「注資」＝錢進入帶單帳戶（可能用來補保證金、攤平或擴大倉位）；「出金」＝錢被提走。</div>
+        ${evs.length ? `<div class="tbl-wrap"><table><thead><tr><th>時間 (UTC+8)</th><th>類型</th><th class="r">金額</th><th>背景</th></tr></thead><tbody>${evs.map(e => `<tr><td>${fmtDT(e.t)}</td><td>${lab(e)}</td><td class="r"><b>${num(e.amount, 0)} ${esc(e.coin || '')}</b></td><td style="white-space:normal;min-width:240px;font-size:12px;line-height:1.6">${ctx(e)}</td></tr>`).join('')}</tbody></table></div>` : '<span class="empty-badge">公開紀錄中沒有注資／出金</span>'}
+        <div class="section-sub" style="margin:14px 0 6px;font-weight:700;font-size:13px">疑似注資／出金（殘差偵測，抓「紀錄以外」的資金進出）</div>
+        ${flags.length ? `<div class="tbl-wrap"><table><thead><tr><th>區間 (UTC+8)</th><th>判定</th><th class="r">殘差</th><th class="r">佔權益</th><th>信心</th><th>狀態</th><th>說明</th></tr></thead><tbody>${flags.map(f => `<tr><td>${fmtDT(f.t0)} → ${fmtDT(f.t1)}</td><td>${f.kind === 'deposit' ? '<span class="tag long">疑似注資</span>' : '<span class="tag short">疑似出金</span>'}${f.topUpRisk ? ' <b class="neg">⚠補保證金？</b>' : ''}</td><td class="r"><b class="${f.residual > 0 ? 'pos' : 'neg'}">${sMoney(f.residual, 0)}</b></td><td class="r">${f.pctEq == null ? '—' : num(f.pctEq, 1) + '%'}</td><td>${esc(f.conf)}</td><td>${esc(f.status)}</td><td style="white-space:normal;min-width:260px;font-size:12px;line-height:1.6">${esc(f.ctx)}。信心依據：${esc(f.confWhy)}（門檻 ${num(f.thr, 0)}U）。${f.floatLossPct ? `區間末帳上浮虧約佔權益 ${num(f.floatLossPct, 1)}%。` : ''}</td></tr>`).join('')}</tbody></table></div>`
+        : (R.state === 'accumulating' ? '' : '<span class="empty-badge">目前沒有未解釋的殘差</span>')}
+        ${resTxt}
+        <details class="flow-how"><summary>偵測方法與限制</summary><div class="note" style="line-height:1.85">
+          <b>① 官方轉帳紀錄：</b>幣安公開 API 會回傳帶單帳戶與現貨之間的轉帳（時間、金額、方向），本站每 2 小時合併保存；幣安只保留約 500 筆，所以本站存檔會比 API 更完整。<br>
+          <b>② 殘差偵測（交叉檢查）：</b>每 2 小時存一份「帶單本金 marginBalance＋持倉＋標記價」快照；對相鄰兩份快照計算<br>
+          <code>殘差 ＝ 權益變動 − 區間已實現盈虧（公開成交紀錄）− 推算浮盈虧變動 − 已知轉帳</code>。經驗證 marginBalance <b>包含未實現盈虧</b>，但它是有延遲的快取（數分鐘不更新）。<br>
+          <b>③ 門檻：</b>|殘差| 必須同時大於 ${num((F.params || {}).floorU, 0)}U、前一份權益的 ${num(((F.params || {}).pctEq || 0) * 100, 0)}%、與「雜訊」的 2 倍（雜訊＝手續費 ${num(((F.params || {}).feeRate || 0) * 100, 2)}%×成交額＋資金費＋${num(((F.params || {}).kLag || 0) * 100, 1)}%×持倉名目，用來涵蓋權益快取延遲）。數量未知（信心「中」）的持倉，其浮動盈虧會漏進殘差：能估出漏損上限（最大持倉量×標記價變動）就先扣除，估不出就把信心降為「低」；成交紀錄可能未同步時也降為「低」。信心「高」＝所有持倉皆為高信心且殘差遠大於門檻。<br>
+          <b>④ 狀態：</b>最新一個區間標「待確認」（權益延遲可能在下一區間反向回補）；下一區間若出現反向且 ≥50% 的殘差就視為延遲並排除。<br>
+          <b>⑤ 限制：</b>精度只有 2 小時；只能從本站開始存快照之後偵測；帳外的跨倉保證金無法看見；公開 API 沒有手續費／資金費明細；未偵測到不代表沒有發生。只有「官方轉帳紀錄」是確定的事實，殘差偵測只是線索。
+        </div></details>
+      </div>`;
+  }
+
   // ---------- 評價（reviews/<slug>.md）----------
   function reviewHtml() {
     const md = window.TRADER_REVIEW; if (!md) return '';
@@ -198,6 +244,7 @@
         : D.positionShow === false || (D.positionShow == null && D.lead.detail.positionShow === false) ? inferredHtml()
         : `<span class="empty-badge">⏸ 目前無持倉</span><span style="margin-left:10px;color:var(--sub);font-size:12px">資料時間 ${esc(D.generatedAtText)}</span>`}</div>
 
+      ${flowsHtml()}
       <div class="section-title">績效走勢</div>
       <div class="card"><div class="card-h"><span class="card-t">累計 ROI / 盈虧走勢（幣安官方）</span>
         <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="seg" id="segType"><button data-v="ROI" class="on">ROI %</button><button data-v="PNL">盈虧 USDT</button></span><span class="seg" id="segRange"><button data-v="30D">30D</button><button data-v="90D" class="on">90D</button><button data-v="180D">180D</button><button data-v="365D">365D</button></span></span></div>

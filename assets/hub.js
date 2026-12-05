@@ -60,8 +60,8 @@
     const load = (src, cb) => { const s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = () => { main.innerHTML = `<div class="card">資料載入失敗（${esc(src)}），請稍後再試。</div>`; }; document.body.appendChild(s); };
     const go = () => load(`data/${encodeURIComponent(cur.slug)}/data.js?v=${cur.generatedAt || H.generatedAt || ''}`, () => load('assets/app.js?v=' + (H.generatedAt || ''), () => {}));
     // 評價：reviews/<slug>.md（沒有檔案就不顯示）
-    const guideP = Promise.all([fetch('guide/verdicts.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null), fetch('data/guide.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([v, g]) => { const vt = v && v.traders && v.traders[cur.slug], gt = g && g.traders && g.traders[cur.slug]; window.TRADER_GUIDE = { verdict: vt || null, level: vt ? vt.level : null, flags: gt && gt.flags ? gt.flags.length : 0 }; });
-    fetch(`reviews/${encodeURIComponent(cur.slug)}.md?v=${H.generatedAt || ''}`).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.TRADER_REVIEW = t; guideP.then(go); });
+    const guideP = Promise.all([fetch('guide/verdicts.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null), fetch('data/guide.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([v, g]) => { const vt = v && v.traders && v.traders[cur.slug], gt = g && g.traders && g.traders[cur.slug]; window.TRADER_GUIDE = { verdict: vt || null, level: vt ? vt.level : null, flags: gt && gt.flags ? gt.flags.length : 0 }; }); const flowsP = fetch(`data/${encodeURIComponent(cur.slug)}/flows.json?v=` + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null).then(f => { window.TRADER_FLOWS = f; });
+    fetch(`reviews/${encodeURIComponent(cur.slug)}.md?v=${H.generatedAt || ''}`).then(r => r.ok ? r.text() : null).catch(() => null).then(t => { window.TRADER_REVIEW = t; Promise.all([guideP, flowsP]).then(go); });
     return;
   }
 
@@ -116,6 +116,17 @@
     <div class="section-title">績效對照表</div>
     <div class="card"><div class="tbl-wrap"><table class="hubcmp" id="hubTbl"></table></div>
     <div class="note">點欄位標題可排序。平倉勝率／盈虧 = 本站歸檔的全部平倉紀錄（含 <code>history: true</code> 歷史專案、部分平倉的已實現部分）。歷史績效不代表未來報酬，不構成投資建議。</div></div>`;
+  // 近 7 天有注資／出金（或殘差偵測旗標）的帶單員加徽章（資料：data/flows.json）
+  fetch('data/flows.json?v=' + (H.generatedAt || '')).then(r => r.ok ? r.json() : null).catch(() => null).then(F => {
+    if (!F || !F.traders) return;
+    document.querySelectorAll('.tcard').forEach(a => {
+      const sl = decodeURIComponent((a.getAttribute('href') || '').split('t=')[1] || ''), f = F.traders[sl];
+      if (!f || !(f.recent || f.recentFlags)) return;
+      const up = f.topUp || f.net7 < 0;
+      const txt = f.last && f.recent ? `${f.last.kind === 'deposit' ? '💰 近7天注資' : '💸 近7天出金'}${f.dep7 && f.wd7 ? '／進出' : ''} ${Math.round(f.last.amount).toLocaleString('en-US')}U${f.topUp ? ' ⚠' : ''}` : '⚠ 疑似資金進出';
+      const n = a.querySelector('.tcard-n'); if (n) n.insertAdjacentHTML('beforeend', `<span class="fbadge ${up ? 'up' : ''}" title="公開轉帳紀錄／殘差偵測；詳見該帶單員頁面「資金進出」">${txt}</span>`);
+    });
+  });
   table();
   document.getElementById('hubTbl').addEventListener('click', e => { const th = e.target.closest('th[data-i]'); if (!th) return; const i = +th.dataset.i; if (i === sortI) sortDir = -sortDir; else { sortI = i; sortDir = i === 0 ? 1 : -1; } table(); });
 })();
