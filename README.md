@@ -100,3 +100,12 @@ summary: 一句話總評
    - **權益延遲**：最新區間標「待確認」；下一區間若出現反向且 ≥50% 的殘差視為延遲回補並排除。官方轉帳以 15 分鐘延遲對進區間後先扣除。
    - 殘差為正＝疑似注資，為負＝疑似出金；正殘差且區間末推算浮虧 ≥10% 權益加註「⚠ 可能補保證金」。
    - 快照少於 2 份顯示「資料累積中」；從本站開始存快照之後才偵測、精度 2 小時、帳外跨倉保證金看不到、公開 API 沒有手續費／資金費明細。
+
+## 幣安推薦榜前 20（group: "top20"）
+
+- 來源：幣安合約跟單網頁預設「推薦」分頁，`POST bapi/futures/v1/friendly/future/copy-trade/home-page/query-list`，
+  body `{"portfolioType":"RECOMMENDED","useAiRecommended":true,"timeRange":"30D","dataType":"PNL","order":"DESC","pageSize":20}`（= 網頁預設排序：30 天盈虧由高到低）。
+- 2026-12-05 08:41 (UTC+8) 抓取，榜上共 154 位；已在追蹤名單的（第 1 鎏渊、2 熬鹰资本、3 Btc星辰、7 Sky株式会社、16 爽翻天、23 Tony梭哈小号）略過，往下遞補到第 26 名，共 20 位新帶單員。
+- traders.json 每筆加 `group: "top20"`、`rank`（抓取當下名次）、`listCapturedAt`；側欄／首頁分成「我們追蹤的帶單員」與「幣安推薦榜 前 20」。名次不會自動更新（榜單變動時需重新抓取）。
+- 每位帶單員頁面新增「資產偏好」：幣安官方 `lead-portfolio/performance/coin`（7D/30D/90D 交易量占比）＋本站平倉紀錄最常交易幣種。
+- 評價 `reviews/<slug>.md` 多一段 `## 扛單檢查`（持倉時間、部分平倉留場、推算浮虧、最大虧損單、對沖、槓桿、重開專案、勝率），判定同步寫進 `guide/verdicts.json`。

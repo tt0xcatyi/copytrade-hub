@@ -133,6 +133,7 @@ def replay(fills):
 
 def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms, eq_ms=None):
     """Returns the `inferred` dict for data.json (and appends a snapshot)."""
+    os.makedirs(data_dir, exist_ok=True)  # 新帶單員第一次執行時資料夾還不存在
     apath = os.path.join(data_dir, "orders_archive.json")
     known = set()
     if os.path.exists(apath):

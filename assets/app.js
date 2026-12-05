@@ -147,18 +147,37 @@
     const fm = md.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
     if (fm) { fm[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }); body = md.slice(fm[0].length); }
     const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    const ICON = { '優點': '✅', '風險': '⚠️', '適合誰／跟單建議': '🎯' };
+    const ICON = { '優點': '✅', '風險': '⚠️', '扛單檢查': '🧭', '適合誰／跟單建議': '🎯' };
     const secs = []; let cur = null;
     body.split('\n').forEach(l => { const h = l.match(/^##\s+(.+)/); if (h) { cur = { t: h[1].trim(), items: [] }; secs.push(cur); } else if (/^\s*[-*]\s+/.test(l) && cur) cur.items.push(l.replace(/^\s*[-*]\s+/, '')); else if (l.trim() && cur) cur.items.push(l.trim()); });
     return `<div class="section-title">📝 評價</div>
       <div class="card review">
         ${meta.summary ? `<div class="rv-sum"><span class="rv-k">總評</span>${inl(meta.summary)}</div>` : ''}
-        <div class="rv-grid">${secs.map(s => `<div class="rv-sec rv-${s.t === '優點' ? 'pro' : s.t === '風險' ? 'risk' : 'fit'}"><div class="rv-h">${ICON[s.t] || '•'} ${esc(s.t)}</div><ul>${s.items.map(i => `<li>${inl(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="rv-grid">${secs.map(s => `<div class="rv-sec rv-${s.t === '優點' ? 'pro' : s.t === '風險' ? 'risk' : s.t === '扛單檢查' ? 'kd' : 'fit'}"><div class="rv-h">${ICON[s.t] || '•'} ${esc(s.t)}</div><ul>${s.items.map(i => `<li>${inl(i)}</li>`).join('')}</ul></div>`).join('')}</div>
         <div class="rv-foot">評價日期：${esc(meta.date || '—')}（依當日公開資料撰寫，數據之後會變動）· 僅為個人觀點，不構成投資建議。</div>
       </div>`;
   }
 
   // ---------- 推算持倉（帶單員隱藏倉位時）----------
+  // ---------- 資產偏好（幣安官方交易量占比 + 本站平倉紀錄最常交易幣種）----------
+  function assetPrefHtml() {
+    const CP = D.lead.coinPref || {};
+    const bars = (arr) => !arr || !arr.length ? '<div class="note">幣安未提供此區間資料</div>' : `<div class="ap-bars">${arr.map(x => `<div class="ap-row"><span class="ap-s">${esc(x.asset === 'OTHER' ? '其他' : x.asset)}</span><span class="ap-b"><i style="width:${Math.max(1, Math.min(100, +x.volume || 0))}%"></i></span><span class="ap-v">${num(x.volume, 1)}%</span></div>`).join('')}</div>`;
+    const rng = ['7D', '30D', '90D'].filter(r => CP[r]);
+    const cnt = X.trades.length || 1;
+    const top = X.symbols.slice().sort((a, b) => b.count - a.count || b.pnl - a.pnl).slice(0, 8);
+    return `<div class="section-title">資產偏好</div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><span class="card-t">幣種交易量占比（幣安官方）</span></div>
+          ${rng.length ? `<div class="ap-cols">${rng.map(r => `<div><div class="ap-h">${r}</div>${bars(CP[r].data)}</div>`).join('')}</div>` : '<div class="note">本次未取得幣安資產偏好資料（下次更新會再試）。</div>'}
+          <div class="note">幣安帶單頁「資產偏好」：各幣種占該期間交易量的百分比。</div></div>
+        <div class="card"><div class="card-h"><span class="card-t">最常交易幣種（本站平倉紀錄 · ${DS_LABELS[dsKey]}）</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>幣種</th><th>筆數</th><th>占比</th><th>勝率</th><th>盈虧</th></tr></thead><tbody>
+          ${top.map(s => `<tr><td><b>${sym(s.symbol)}</b></td><td>${s.count}</td><td>${num(s.count / cnt * 100, 1)}%</td><td>${num(s.winRate, 1)}%</td><td class="${cls(s.pnl)}">${sMoney(s.pnl)}</td></tr>`).join('') || '<tr><td colspan="5">—</td></tr>'}
+          </tbody></table></div></div>
+      </div>`;
+  }
+
   function inferredHtml() {
     const I = D.inferred, foot = `<div class="note" style="margin-top:10px">🔒 帶單員已隱藏倉位，<b>精確的即時持倉只有跟單者看得到</b>。以上為本站用幣安公開的「成交紀錄（order-history）」與「倉位歷史（部分平倉狀態）」推算，每 2 小時更新並保存快照；標記價格取自幣安合約公開行情。推算時間 ${esc(D.generatedAtText)} (UTC+8)。</div>`;
     if (!I || I.state === 'error' || I.state === 'unknown') return `<span class="hidden-badge">🔍 無法推算</span><div class="note" style="margin-top:10px">這次無法取得足夠的公開成交資料來推算持倉${I && I.error ? `（${esc(I.error)}）` : ''}；不代表沒有持倉。</div>${foot}`;
@@ -195,6 +214,7 @@
     main.innerHTML = `
       <div class="page-title">總覽</div>
       <div class="page-sub">${DS_LABELS[dsKey]} · 平倉明細 ${S.count} 筆（${fmtD(S.firstOpen)} — ${fmtD(S.lastClose)}，時間皆為 UTC+8）</div>
+      <div class="src-note">資料來源：幣安公開帶單頁面，每 2 小時更新${D.meta && D.meta.group === 'top20' ? ` · 🏅 幣安「推薦」榜第 ${D.meta.rank} 名（${esc(D.meta.listCapturedAt || '')} UTC+8 抓取，依 30 天盈虧排序）` : ''}</div>
       ${dsBar()}${histNotice()}
       <div class="grid kpis">
         ${RNG.map(t => kpi(`${t} ROI`, pct(pf[t].roi), `盈虧 ${sMoney(pf[t].pnl, 0)}`, cls(pf[t].roi))).join('')}
@@ -239,6 +259,7 @@
         <tr><td>自我介紹</td><td style="white-space:normal;line-height:1.7;min-width:260px">${esc(de.descTranslate || de.description || '—')}</td></tr>
       </tbody></table></div></div>
 
+      ${assetPrefHtml()}
       <div class="section-title">${D.positionShow === false ? '持倉狀態（推算）' : '即時持倉狀態'}</div>
       <div class="card">${D.openPositions.length ? `<div class="tbl-wrap"><table><thead><tr><th>幣種</th><th>方向</th><th>數量</th><th>開倉均價</th><th>標記價格</th><th>未實現盈虧</th><th>槓桿</th></tr></thead><tbody>${D.openPositions.map(p => { const amt = +p.positionAmount; const side = p.positionSide === 'BOTH' ? (amt > 0 ? 'Long' : 'Short') : (p.positionSide === 'LONG' ? 'Long' : 'Short'); return `<tr><td><b>${sym(p.symbol)}</b></td><td><span class="tag ${side.toLowerCase()}">${side === 'Long' ? '多' : '空'}</span></td><td>${num(Math.abs(amt), 4)}</td><td>${num(+p.entryPrice, 4)}</td><td>${num(+p.markPrice, 4)}</td><td class="${cls(+p.unrealizedProfit)}">${sMoney(+p.unrealizedProfit)}</td><td>${p.leverage}x</td></tr>`; }).join('')}</tbody></table></div>`
         : D.positionShow === false || (D.positionShow == null && D.lead.detail.positionShow === false) ? inferredHtml()

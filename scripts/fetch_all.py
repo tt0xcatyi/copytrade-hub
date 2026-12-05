@@ -46,6 +46,7 @@ def request(url, body=None, retries=3):
     last = None
     for attempt in range(retries):
         try:
+            time.sleep(0.15)  # 29+ 位帶單員：輕微節流避免限流
             req = urllib.request.Request(url, data=data, headers=HEADERS, method="POST" if data else "GET")
             with urllib.request.urlopen(req, timeout=30) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
@@ -287,6 +288,13 @@ def run_trader(t):
         pass
     perf = performance(PID)
     chart = charts(PID)
+    coin_pref = {}
+    for tr in ("7D", "30D", "90D"):
+        try:  # 資產偏好（幣安官方：各幣種交易量占比 %）；失敗不影響主流程
+            cp = request(f"{BASE}/public/future/copy-trade/lead-portfolio/performance/coin?portfolioId={PID}&timeRange={tr}") or {}
+            coin_pref[tr] = {"updateTime": cp.get("updateTime"), "data": [{"asset": x.get("asset"), "volume": f(x.get("volume"))} for x in (cp.get("data") or [])]}
+        except FetchError as e:
+            print(f"[{slug}] coin preference {tr} skipped: {e}", file=sys.stderr)
     raw, total = position_history(PID)
     if not raw:
         raise FetchError("position-history returned no closed positions")
@@ -368,7 +376,8 @@ def run_trader(t):
         "generatedAt": int(now.timestamp() * 1000),
         "generatedAtText": now.strftime("%Y/%m/%d %H:%M"),
         "timezone": "UTC+8",
-        "lead": {"id": PID, "detail": det, "performance": perf, "charts": chart},
+        "lead": {"id": PID, "detail": det, "performance": perf, "charts": chart, "coinPref": coin_pref},
+        "meta": {k: t.get(k) for k in ("group", "rank", "listCapturedAt")},
         "privateLead": privates[0] if privates else None,
         "privateLeads": privates,
         "positionShow": det.get("positionShow"),  # False = 帶單員隱藏即時持倉（公開 API 讀不到），不可當成空倉
@@ -401,7 +410,8 @@ def run_trader(t):
 
 
 def summarize(t, data, err=None):
-    row = {"slug": t["slug"], "pid": str(t["pid"]), "name": t.get("name"), "legacySite": t.get("legacySite"), "ok": err is None, "error": err}
+    row = {"slug": t["slug"], "pid": str(t["pid"]), "name": t.get("name"), "legacySite": t.get("legacySite"), "ok": err is None, "error": err,
+           "group": t.get("group"), "rank": t.get("rank"), "listCapturedAt": t.get("listCapturedAt")}
     if not data:
         return row
     de, pf = data["lead"]["detail"], data["lead"]["performance"]
@@ -414,6 +424,7 @@ def summarize(t, data, err=None):
         "closeLeadCount": de.get("closeLeadCount"), "positionShow": data.get("positionShow"), "startTime": de.get("startTime"),
         "inferredState": (data.get("inferred") or {}).get("state"), "inferredCount": len((data.get("inferred") or {}).get("positions") or []),
         "perf": {k: {x: (pf.get(k) or {}).get(x) for x in ("roi", "pnl", "mdd", "winRate", "sharpRatio")} for k in RANGES},
+        "coinTop": [[x["asset"], x["volume"]] for x in (((data["lead"].get("coinPref") or {}).get("30D") or {}).get("data") or [])[:3]],
         "trades": sm["count"], "winRate": sm["winRate"], "pnl": sm["pnl"], "retPct": sm["retPct"],
         "firstOpen": sm["firstOpen"], "lastClose": sm["lastClose"],
         "privates": [{"id": p["id"], "share": p["detail"].get("profitSharingRate"), "type": p["detail"].get("portfolioType")} for p in data.get("privateLeads") or []],
