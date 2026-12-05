@@ -12,7 +12,7 @@
    "16": "shuangfantian",
    "23": "tony"
   },
-  "note": "榜單會變動；名次為抓取當下。已在總站的帶單員略過，往下遞補。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧為正或為 0 的推薦榜帶單員，不再自動補位。",
+  "note": "榜單會變動；名次為抓取當下。已在總站的帶單員略過，往下遞補。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧為正或為 0 的推薦榜帶單員；同日 14:47 依 Tim 要求再刪除 one more a（帶單過短）與 1001u致富（跟單者盈虧為 0、帶單過短）。不再自動補位。",
   "filter": {
    "rule": "僅保留跟單者累計盈虧（copierPnl，全部期間）≥ 0 的推薦榜帶單員；為負者已剔除。跟單者盈虧為 0 視為非負，予以保留。我們追蹤的 9 位帶單員不套用此規則。",
    "appliedAt": "2026-12-05 11:40 (UTC+8)",
@@ -50,11 +50,26 @@
     "damorne",
     "alpha-hunter-2026",
     "imperial-trade",
-    "1001u-zhifu",
     "xingchen-yiqin",
-    "dayanzi",
-    "one-more-a"
-   ]
+    "dayanzi"
+   ],
+   "removedByRequest": {
+    "appliedAt": "2026-12-05 14:47 (UTC+8)",
+    "dataAsOf": "2026/12/05 13:52–13:53 UTC+8",
+    "note": "Tim 要求再刪除兩位：one more a（帶單僅約 2 天，跟單者累計 +116.21U）、1001u致富（帶單僅約 5 天，跟單者累計盈虧為 0）。不再自動補位。",
+    "removed": {
+     "1001u-zhifu": {
+      "name": "1001u致富",
+      "copierPnl": 0.0,
+      "days": 5
+     },
+     "one-more-a": {
+      "name": "one more a",
+      "copierPnl": 116.21216605,
+      "days": 2
+     }
+    }
+   }
   }
  },
  "traders": [
@@ -72,9 +87,7 @@
   {"slug": "damorne", "pid": "5219911688676500225", "name": "DAmorné", "privateIds": [], "group": "top20", "rank": 13, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "alpha-hunter-2026", "pid": "5152672783936404993", "name": "Alpha猎手2026", "privateIds": ["5338592008967471873"], "group": "top20", "rank": 14, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "imperial-trade", "pid": "5230099962881911809", "name": "IMPERIAL TRADE", "privateIds": [], "group": "top20", "rank": 15, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "1001u-zhifu", "pid": "5335903378303624960", "name": "1001u致富", "privateIds": [], "group": "top20", "rank": 17, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "xingchen-yiqin", "pid": "4788776444236355328", "name": "星辰社区-意钦", "privateIds": [], "group": "top20", "rank": 21, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "dayanzi", "pid": "5307107724779341056", "name": "嘻嘻哈哈大燕子", "privateIds": [], "group": "top20", "rank": 24, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "one-more-a", "pid": "5340086923071419649", "name": "one more a", "privateIds": [], "group": "top20", "rank": 26, "listCapturedAt": "2026-12-05 08:41"}
+  {"slug": "dayanzi", "pid": "5307107724779341056", "name": "嘻嘻哈哈大燕子", "privateIds": [], "group": "top20", "rank": 24, "listCapturedAt": "2026-12-05 08:41"}
  ]
 }

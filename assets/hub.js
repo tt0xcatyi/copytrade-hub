@@ -122,7 +122,7 @@
     <div class="section-title">我們追蹤的帶單員（${OURS.length}）</div>
     <div class="tcards">${OURS.map(card).join('')}</div>
     ${TOP.length ? `<div class="section-title">幣安推薦榜精選（跟單者盈虧為正）（${TOP.length}）</div>
-    <div class="note" style="margin:-4px 0 12px">來源：幣安合約跟單網頁預設「推薦」分頁（portfolioType=RECOMMENDED，依 30 天盈虧由高到低），${esc(capAt)} (UTC+8) 抓取。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧（copierPnl，全部期間）為正或為 0 的帶單員，篩選以當日 09:18–09:29 的公開資料為準；為負者已剔除，不再自動補位。之後若現有精選帶單員的跟單者盈虧轉為負，會在卡片上標示，不會自動刪除。名次為抓取當下。</div>
+    <div class="note" style="margin:-4px 0 12px">來源：幣安合約跟單網頁預設「推薦」分頁（portfolioType=RECOMMENDED，依 30 天盈虧由高到低），${esc(capAt)} (UTC+8) 抓取。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧（copierPnl，全部期間）為正或為 0 的帶單員，篩選以當日 09:18–09:29 的公開資料為準；為負者已剔除，不再自動補位。同日稍後依 Tim 要求再刪除「one more a」（當時帶單僅 2 天、跟單者累計約 +116U）與「1001u致富」（當時帶單僅數天、跟單者累計盈虧為 0）。之後若現有精選帶單員的跟單者盈虧轉為負，會在卡片上標示，不會自動刪除。名次為抓取當下。</div>
     <div class="tcards">${TOP.map(card).join('')}</div>` : ''}
     <div class="section-title">績效對照表</div>
     <div class="card"><div class="tbl-wrap"><table class="hubcmp" id="hubTbl"></table></div>
