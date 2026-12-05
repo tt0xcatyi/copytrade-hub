@@ -1,0 +1,1 @@
+{"note":"2-hourly snapshots (equity + open positions).","snapshots":[{"t":1796433108453,"te":1796433090910,"state":"real","marginBalance":9259.95002394,"ltt":1796431620342,"stale":false,"mk":{"ETHUSDT":1396.47210505,"BTCUSDT":44603.3797976},"ub":{},"pos":[["ETHUSDT","Long",0.618,1411.31,"高",-14.61],["BTCUSDT","Long",0.058,44557.9,"高",-32.03]]}]}
