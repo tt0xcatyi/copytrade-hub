@@ -251,6 +251,10 @@ def main():
     rows = {}
     for t in cfg["traders"]:
         try:
+            if t.get("exchange") == "bitunix":  # Bitunix：沒有持倉／成交，只有每日累計盈虧推算的指標
+                import bitunix
+                rows[t["slug"]] = bitunix.guide_row(t, now)
+                continue
             rows[t["slug"]] = analyse(t["slug"], t.get("name"), now)
         except Exception as e:  # noqa
             print(f"[kangdan] {t['slug']} failed: {type(e).__name__}: {e}", file=sys.stderr)

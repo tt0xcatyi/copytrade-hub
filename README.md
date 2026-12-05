@@ -24,6 +24,23 @@
 3. Commit + push，到 Actions → **Update data** → *Run workflow*（或等下一次每 2 小時排程）。完成後網站自動出現這位帶單員，不必改任何前端程式。
    本機也可：`python3 scripts/fetch_all.py newguy`（只抓指定 slug）。
 
+## Bitunix 帶單員（`exchange: "bitunix"`）
+
+總站也支援 Bitunix 合約跟單帶單員（例：`?t=autan`）。在 `traders.json` 加一筆即可：
+
+```json
+{"slug": "autan", "pid": "919703000", "name": "Autan", "exchange": "bitunix", "privateIds": []}
+```
+
+- `pid` ＝ Bitunix profile 網址最後一段（`https://www.bitunix.com/zh-tw/copy-trading/profile/<uid>`）。
+- 抓取：`scripts/bitunix.py`（免登入公開 API `api.bitunix.com/copy/api/public/v1/...`，與網頁自己呼叫的相同；由 `fetch_all.py` 自動分流）。
+- Bitunix 未登入**只公開**：基本資料、權益／AUM、跟單者盈虧、累計淨入金、7D／30D／90D／全部的 ROI／盈虧／MDD／勝率、每日累計 ROI／盈虧序列、交易偏好。
+  **不公開（需登入，本站不登入也不繞過）**：持倉、歷史倉位、成交、轉帳明細、跟單者名單。頁面會逐項標明「未提供」，持倉看不到不會顯示成空倉。
+- 月報／側欄百分比＝推算（月盈虧 ÷（月初權益＋當月新增淨入金），盈虧由每日累計盈虧推得，月份以 UTC+0 計）。
+- 資金進出：官方只有「累計淨入金」，入金／出金事件由其變化與每日 ROI 分母推算，並每 2 小時存快照做差額偵測（`data/<slug>/snapshots.json`，只增不刪；每日序列另存 `daily_archive.json`，只增不刪）。
+- 避坑指南：沒有持倉與成交就無法檢查槓桿、持有時間、攤平與對沖，卡片逐項標「未提供」，判定通常是「資料不足」，並列出每日累計盈虧推算的線索（歸零、水下天數、單日集中度）。
+- 前端：`assets/bitunix.js`（Bitunix 專用頁面），其餘版型與幣安共用。
+
 ## 評價（每位帶單員頁面的「📝 評價」區塊）
 
 - 檔案：`reviews/<slug>.md`（檔名 = traders.json 的 slug）。沒有檔案就不顯示該區塊，不影響其他功能。

@@ -1,5 +1,5 @@
 {
- "_doc": "新增帶單員：在 traders 陣列加一筆（slug 唯一、只用小寫英數與 -），推上 GitHub 後手動跑一次 workflow 或等下一次排程即可。詳見 README.md。 選填 group: \"top20\"（幣安推薦榜）+ rank（榜上名次）+ listCapturedAt（抓榜時間）；沒有 group 的屬於「我們追蹤的帶單員」。",
+ "_doc": "新增帶單員：在 traders 陣列加一筆（slug 唯一、只用小寫英數與 -），推上 GitHub 後手動跑一次 workflow 或等下一次排程即可。詳見 README.md。 選填 group: \"top20\"（幣安推薦榜）+ rank（榜上名次）+ listCapturedAt（抓榜時間）；沒有 group 的屬於「我們追蹤的帶單員」。 選填 exchange: \"bitunix\"（預設幣安）：Bitunix 帶單員的 pid 填 profile 網址最後一段（.../copy-trading/profile/<uid>），由 scripts/bitunix.py 抓取。",
  "top20List": {
   "source": "Binance Copy Trading 網頁預設「推薦」分頁：bapi home-page/query-list，portfolioType=RECOMMENDED、useAiRecommended=true、timeRange=30D、dataType=PNL（30 天盈虧）由高到低",
   "capturedAt": "2026-12-05 08:41 (UTC+8)",
@@ -67,6 +67,7 @@
   {"slug": "tony", "pid": "5298756035999092224", "name": "Tony梭哈小号", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/tony-stats/"},
   {"slug": "fashao", "pid": "5271501457743196416", "name": "发烧好了呢", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/fashao-stats/"},
   {"slug": "eth-sun", "pid": "5221328836951983617", "name": "Eth孫滿倉", "privateIds": ["5300659356434760449"], "extraHistory": [{"pid": "5309139702588308225", "label": "小號 Btc止损迟到・歷史專案"}], "legacySite": "https://tt0xcatyi.github.io/eth-sun-stats/"},
+  {"slug": "autan", "pid": "919703000", "name": "Autan", "exchange": "bitunix", "privateIds": []},
   {"slug": "nanhaiziya", "pid": "5312379021474109441", "name": "男孩子吖", "privateIds": [], "group": "top20", "rank": 12, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "damorne", "pid": "5219911688676500225", "name": "DAmorné", "privateIds": [], "group": "top20", "rank": 13, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "alpha-hunter-2026", "pid": "5152672783936404993", "name": "Alpha猎手2026", "privateIds": ["5338592008967471873"], "group": "top20", "rank": 14, "listCapturedAt": "2026-12-05 08:41"},

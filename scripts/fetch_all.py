@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import infer_positions  # noqa: E402
+import bitunix  # noqa: E402  (exchange: "bitunix" 帶單員走 scripts/bitunix.py)
 
 DATASETS = {  # dataset key -> included sources (alt* = extra accounts' history, added per trader)
     "all": ["current", "partial", "history"],
@@ -413,6 +414,8 @@ def run_trader(t):
 
 
 def summarize(t, data, err=None):
+    if t.get("exchange") == "bitunix":
+        return bitunix.summarize(t, data, err)
     row = {"slug": t["slug"], "pid": str(t["pid"]), "name": t.get("name"), "legacySite": t.get("legacySite"), "ok": err is None, "error": err,
            "group": t.get("group"), "rank": t.get("rank"), "listCapturedAt": t.get("listCapturedAt")}
     if not data:
@@ -450,7 +453,7 @@ def main():
         if only and slug not in only:
             rows.append(prev.get(slug) or summarize(t, None, "not fetched")); continue
         try:
-            data = run_trader(t)
+            data = bitunix.run_trader(t) if t.get("exchange") == "bitunix" else run_trader(t)
             rows.append(summarize(t, data)); ok += 1
         except Exception as e:  # tolerate per-trader failure: keep previous files
             msg = f"{type(e).__name__}: {e}"

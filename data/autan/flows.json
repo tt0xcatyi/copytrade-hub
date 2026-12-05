@@ -1,0 +1,80 @@
+{
+ "slug": "autan",
+ "exchange": "bitunix",
+ "generatedAt": 1796443740883,
+ "generatedAtText": "2026/12/05 12:09",
+ "equity": 264.6494408016928,
+ "transfers": {
+  "events": [
+   {
+    "kind": "deposit",
+    "label": "注資（淨轉入）",
+    "time": 1793318400000,
+    "day": "2026-10-30",
+    "timeBasis": "day",
+    "amount": 0.48,
+    "eqBefore": 21.15,
+    "pct": 2.2,
+    "source": "每日 ROI 分母推算（pl÷roi）",
+    "conf": "高",
+    "confNote": "金額由兩個公開欄位相除得到，與目前累計淨入金對得上；日期只到『日』（UTC+0），不是轉帳時間。"
+   },
+   {
+    "kind": "deposit",
+    "label": "注資（淨轉入）",
+    "time": 1789776000000,
+    "day": "2026-09-19",
+    "timeBasis": "day",
+    "amount": 27.16,
+    "eqBefore": 0.0,
+    "pct": null,
+    "source": "每日 ROI 分母推算（pl÷roi）",
+    "conf": "高",
+    "confNote": "金額由兩個公開欄位相除得到，與目前累計淨入金對得上；日期只到『日』（UTC+0），不是轉帳時間。",
+    "topUpRisk": true,
+    "note": "注資前一天權益推算只剩 0.00U（淨入金 10U 的 0%）：歸零／近歸零後補錢。"
+   },
+   {
+    "kind": "deposit",
+    "label": "首次入金（帶單起始本金）",
+    "time": 1789430400000,
+    "day": "2026-09-15",
+    "timeBasis": "day",
+    "amount": 10.0,
+    "eqBefore": 0.0,
+    "pct": null,
+    "source": "每日 ROI 分母推算（pl÷roi）",
+    "conf": "高",
+    "confNote": "金額由兩個公開欄位相除得到，與目前累計淨入金對得上；日期只到『日』（UTC+0），不是轉帳時間。"
+   }
+  ],
+  "totals": {
+   "d120": {
+    "depN": 3,
+    "dep": 37.64,
+    "wdN": 0,
+    "wd": 0,
+    "net": 37.64
+   }
+  },
+  "official": false,
+  "note": "Bitunix 的轉帳明細（劃轉歷史）未登入不公開；這裡的入金／出金事件由公開『累計淨入金』與 ROI 分母推算。"
+ },
+ "residual": {
+  "intervals": 2,
+  "flags": [],
+  "suppressed": 0
+ },
+ "crossCheck": {
+  "netTransfer": 37.6354,
+  "dailyBase": 37.6354,
+  "diff": -0.0,
+  "ok": true
+ },
+ "snapshots": 3,
+ "params": {
+  "floorU": 2.0,
+  "pctEq": 0.02,
+  "dust": 0.005
+ }
+}

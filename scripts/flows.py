@@ -278,7 +278,12 @@ def main():
     prev = jload(os.path.join(ROOT, "data", "flows.json"), {}) or {}
     for t in tl:
         try:
-            r = run(t, now_ms)
+            if t.get("exchange") == "bitunix":  # Bitunix：官方只公開『累計淨入金』，走 bitunix.run_flows
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import bitunix
+                r = bitunix.run_flows(t, now_ms)
+            else:
+                r = run(t, now_ms)
             if r:
                 summary[t["slug"]] = r
         except Exception as e:  # noqa  one trader failing must not stop the rest

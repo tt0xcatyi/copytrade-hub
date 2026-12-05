@@ -51,8 +51,33 @@
     return parts.join('');
   }
   const flagsHtml = o => o.flags.length ? `<ul class="gflags">${o.flags.map(f => `<li class="fl-${f.lv}">${f.lv === 2 ? '🔴' : f.lv === 1 ? '🟠' : '🟢'} ${esc(f.t)}</li>`).join('')}</ul>` : '<div class="note">沒有觸發任何自動訊號。</div>';
+  // Bitunix 帶單員：未登入沒有持倉／成交／平倉明細，只能用每日累計盈虧推算；缺的項目明講，不顯示成 0
+  function bitunixCard(slug, o) {
+    const v = verdict(slug), b = o.behavior || {}, u = b.underwater, w = b.wipeout, m = b.mddEquity || {}, P = o.perf || {};
+    const chip = (k, val) => `<div class="gchip"><div class="l">${k}</div><div class="v">${val}</div></div>`;
+    const na = '<span class="muted">Bitunix 未提供</span>';
+    return `<div class="card gcard" id="t-${esc(slug)}">
+      <div class="gh"><div><div class="gn">${esc(o.name)} <span class="xbadge bitunix">Bitunix</span></div><div class="gs">${badge(slug)} <a href="?t=${esc(slug)}">查看完整績效頁 →</a></div></div></div>
+      <div class="gverdict">${v ? `<b>判定：${esc(v.verdict)}</b><br>${esc(v.note)}` : '<b>尚未人工判定</b>：下方是依公開資料自動計算的訊號，供參考。'}</div>
+      <div class="note" style="margin:8px 0">Bitunix 未登入看不到持倉、平倉明細、成交、槓桿與持有時間，所以「虧損單抱多久／攤平次數／多空對沖／槓桿」四項<b>無法檢查</b>；以下為每日累計盈虧推算的線索（日終值）。</div>
+      <div class="gchips">
+        ${chip('已平倉持有時間（虧損單 vs 獲利單）', na)}${chip('加碼／攤平次數', na)}${chip('對沖結構（多空同時）', na)}${chip('槓桿', na)}
+        ${w ? chip('權益歸零（推算）', `<span class="neg">${esc(w.date)}</span>・累計 ${num(w.pl, 2)}U`) : ''}
+        ${u ? chip('累計盈虧在水面下（最長一段）', `${u.days} 天・${esc(u.from.slice(5))}→${esc(u.to.slice(5))}・最深 ${num(u.worstPl, 2)}U（約淨入金 ${num(Math.abs(u.worstPctOfBase || 0), 0)}%）`) : ''}
+        ${b.bestDay ? chip('單日最大獲利', `+${num(b.bestDay.pnl, 2)}U（${esc(b.bestDay.date.slice(5))}・佔累計盈虧 ${b.bestDayShareOfTotal == null ? '—' : num(b.bestDayShareOfTotal, 0)}%）`) : ''}
+        ${chip('權益回撤（推算）ALL／30D／7D', ['ALL', '30D', '7D'].map(k => m[k] ? num(m[k].mddPct, 1) + '%' : '—').join(' ／ '))}
+        ${chip('官方 MDD', P['7D'] ? num(P['7D'].mdd, 2) + '%（各期間皆同）' : '—')}
+        ${chip('官方勝率（全部）', P.ALL ? `${num(P.ALL.winRate, 1)}%（${P.ALL.winOrders}勝/${P.ALL.lossOrders}負）` : '—')}
+        ${chip('帳戶權益', '$' + num(o.equity, 2))}
+        ${chip('目前未實現盈虧', `<span class="${cls(o.unPnl)}">${o.unPnl > 0 ? '+' : ''}${num(o.unPnl, 2)}U</span><span class="muted">（持倉內容看不到）</span>`)}
+        ${o.flows && o.flows.d120 ? chip('近 120 天 注資／出金（推算自累計淨入金）', `+${num(o.flows.d120.dep, 2)}U（${o.flows.d120.depN} 次）／−${num(o.flows.d120.wd, 2)}U（${o.flows.d120.wdN} 次）`) : ''}
+      </div>
+      <div class="gsec">依據（自動計算）</div>${flagsHtml(o)}
+    </div>`;
+  }
   function traderCard(slug) {
     const o = T[slug]; if (!o || !o.ok) return `<div class="card" id="t-${esc(slug)}"><b>${esc(slug)}</b>：資料不足</div>`;
+    if (o.exchange === 'bitunix') return bitunixCard(slug, o);
     const v = verdict(slug);
     return `<div class="card gcard" id="t-${esc(slug)}">
       <div class="gh"><div><div class="gn">${esc(o.name)}</div><div class="gs">${badge(slug)} <a href="?t=${esc(slug)}">查看完整績效頁 →</a></div></div></div>
@@ -101,7 +126,7 @@
     ['回撤 vs 權益', '官方 MDD 很深但現存全勝，代表過程中承受了很深的浮虧才抱到獲利；帶單帳戶權益歸零或被大量提走也是警訊。'],
     ['持倉名目 vs 權益', '推算持倉名目價值是權益的幾倍（有效槓桿），再看浮虧佔權益的比例，可以估算還能扛多久。']
   ];
-  const A = `<div class="card"><div class="gp">「扛單」＝持有浮虧的倉位不砍、等價格回來。它不一定是壞事，但會讓勝率與績效被美化，並把風險延到未來。以下 10 個檢查都只用幣安公開資料，本站每 2 小時自動重算。</div>
+  const A = `<div class="card"><div class="gp">「扛單」＝持有浮虧的倉位不砍、等價格回來。它不一定是壞事，但會讓勝率與績效被美化，並把風險延到未來。以下 10 個檢查都只用交易所公開資料，本站每 2 小時自動重算。<b>Bitunix 帶單員</b>未登入看不到持倉與成交，大部分檢查無法進行，會在他的卡片上逐項標明「未提供」，只做每日累計盈虧推算。</div>
     <div class="gm">${METHOD.map((m, i) => `<div class="gmi"><div class="gmn">${i + 1}</div><div><b>${esc(m[0])}</b><div class="gmt">${esc(m[1])}</div></div></div>`).join('')}</div></div>`;
 
   const others = order.filter(s => s !== 'sky');
@@ -118,7 +143,7 @@
   <div class="gfoot">評價日期：${esc(V.date || '—')}（依當日公開資料撰寫，指標每 2 小時重算，最後計算 ${esc(G.generatedAtText)} UTC+8）· 僅為個人觀點與資料整理，不構成投資建議。</div></div>`;
 
   main.innerHTML = `<div class="page-title">🧭 避坑指南：如何辨識帶單員扛單</div>
-    <div class="page-sub">只用幣安公開資料，教你看出帶單員有沒有「虧損單不砍、長期扛著」，並用同一套標準檢查本站每一位帶單員。每位只評自己，不比較。</div>
+    <div class="page-sub">只用交易所公開資料（幣安為主，另含 Bitunix），教你看出帶單員有沒有「虧損單不砍、長期扛著」，並用同一套標準檢查本站每一位帶單員。每位只評自己，不比較。</div>
     ${toc}
     <div class="section-title" id="a">A　怎麼從公開資料辨識扛單</div>${A}
     <div class="section-title" id="b">B　案例：Sky株式会社</div>${skyCase()}
