@@ -31,11 +31,11 @@
     `<a class="trader-item guide-link ${page === 'guide' ? 'active' : ''}" href="${GUIDE_HREF}"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🧭</span><span class="tn">避坑指南：辨識扛單</span><span class="nb neg">NEW</span></a>` +
     `<a class="trader-item ${cur || page === 'guide' ? '' : 'active'}" href="./"><span class="av" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px">🏠</span><span class="tn">全部帶單員總覽</span></a>` +
     `<span class="sidebar-group-label">我們追蹤的帶單員（${OURS.length}）</span>` + OURS.map(navItem).join('') +
-    (TOP.length ? `<span class="sidebar-group-label">幣安推薦榜 前 ${TOP.length}（${esc(capAt.slice(5))}）</span>` + TOP.map(navItem).join('') : '') +
+    (TOP.length ? `<span class="sidebar-group-label">幣安推薦榜精選（跟單者盈虧為正）（${TOP.length}）</span>` + TOP.map(navItem).join('') : '') +
     `<div class="sidebar-sep"></div>`;
   const sel = document.getElementById('tSel');
   const opt = t => `<option value="${esc(t.slug)}" ${cur && cur.slug === t.slug ? 'selected' : ''}>${t.group === 'top20' ? `#${t.rank} ` : ''}${esc(t.name)}（30D ${pct(P(t, '30D', 'roi'), 0)}）</option>`;
-  sel.innerHTML = `<option value="">🏠 全部帶單員總覽</option><option value="__guide" ${page === 'guide' ? 'selected' : ''}>🧭 避坑指南：辨識扛單</option><optgroup label="我們追蹤的帶單員">${OURS.map(opt).join('')}</optgroup>` + (TOP.length ? `<optgroup label="幣安推薦榜 前 ${TOP.length}">${TOP.map(opt).join('')}</optgroup>` : '');
+  sel.innerHTML = `<option value="">🏠 全部帶單員總覽</option><option value="__guide" ${page === 'guide' ? 'selected' : ''}>🧭 避坑指南：辨識扛單</option><optgroup label="我們追蹤的帶單員">${OURS.map(opt).join('')}</optgroup>` + (TOP.length ? `<optgroup label="幣安推薦榜精選（跟單者盈虧為正）">${TOP.map(opt).join('')}</optgroup>` : '');
   sel.onchange = () => { location.href = sel.value === '__guide' ? GUIDE_HREF : href(sel.value); };
 
   if (page === 'guide') {
@@ -86,11 +86,11 @@
         <div><div class="l">平倉盈虧</div><div class="v ${cls(t.pnl)}">${t.pnl == null ? '—' : sMoney(t.pnl)}</div></div>
         <div><div class="l">平倉筆數</div><div class="v">${t.trades ?? '—'}</div></div>
       </div>
-      <div class="tcard-f">${t.group === 'top20' ? `<span class="chip rkc">🏅 推薦榜 #${t.rank}</span>` : ''}<span class="chip">${posTxt(t)}</span>${(t.coinTop || []).length ? `<span class="chip">偏好 ${t.coinTop.map(c => esc(c[0] === 'OTHER' ? '其他' : c[0]) + ' ' + num(c[1], 0) + '%').join('・')}</span>` : ''}${t.closeLeadCount ? `<span class="chip warn">已關閉專案 ${t.closeLeadCount} 次</span>` : ''}${(t.privates || []).length ? `<span class="chip">私域專案 ${t.privates.length}</span>` : ''}${t.ok ? '' : '<span class="chip err">本次更新失敗，顯示上次資料</span>'}</div>
+      <div class="tcard-f">${t.group === 'top20' ? `<span class="chip rkc">🏅 推薦榜 #${t.rank}</span>` : ''}${t.copierPnlFlag ? `<span class="chip err">⚠️ 跟單者盈虧已轉為負</span>` : ''}<span class="chip">${posTxt(t)}</span>${(t.coinTop || []).length ? `<span class="chip">偏好 ${t.coinTop.map(c => esc(c[0] === 'OTHER' ? '其他' : c[0]) + ' ' + num(c[1], 0) + '%').join('・')}</span>` : ''}${t.closeLeadCount ? `<span class="chip warn">已關閉專案 ${t.closeLeadCount} 次</span>` : ''}${(t.privates || []).length ? `<span class="chip">私域專案 ${t.privates.length}</span>` : ''}${t.ok ? '' : '<span class="chip err">本次更新失敗，顯示上次資料</span>'}</div>
     </a>`;
   const COLS = [
     ['帶單員', t => t.name, t => `<a href="${href(t.slug)}">${esc(t.name)}</a>`],
-    ['分組', t => t.group === 'top20' ? t.rank : 0, t => t.group === 'top20' ? `推薦 #${t.rank}` : '追蹤'],
+    ['分組', t => t.group === 'top20' ? t.rank : 0, t => t.group === 'top20' ? `精選 #${t.rank}` : '追蹤'],
     ['30D ROI', t => P(t, '30D', 'roi'), t => `<span class="${cls(P(t, '30D', 'roi'))}">${pct(P(t, '30D', 'roi'))}</span>`],
     ['90D ROI', t => P(t, '90D', 'roi'), t => `<span class="${cls(P(t, '90D', 'roi'))}">${pct(P(t, '90D', 'roi'))}</span>`],
     ['180D ROI', t => P(t, '180D', 'roi'), t => `<span class="${cls(P(t, '180D', 'roi'))}">${pct(P(t, '180D', 'roi'))}</span>`],
@@ -119,8 +119,8 @@
     <a class="guide-banner" href="${GUIDE_HREF}"><span class="gb-i">🧭</span><span class="gb-t"><b>避坑指南：如何辨識帶單員「扛單」</b><br><span>虧損單不砍、長期扛著，會讓勝率與績效被美化。教你用公開資料看出來，並附 Sky 案例與全部帶單員的逐一檢查。</span></span><span class="gb-go">查看 →</span></a>
     <div class="section-title">我們追蹤的帶單員（${OURS.length}）</div>
     <div class="tcards">${OURS.map(card).join('')}</div>
-    ${TOP.length ? `<div class="section-title">幣安推薦榜 前 ${TOP.length}</div>
-    <div class="note" style="margin:-4px 0 12px">來源：幣安合約跟單網頁預設「推薦」分頁（portfolioType=RECOMMENDED，依 30 天盈虧由高到低），${esc(capAt)} (UTC+8) 抓取；已在上方追蹤名單的帶單員略過，往下遞補。名次為抓取當下，之後榜單會變動。</div>
+    ${TOP.length ? `<div class="section-title">幣安推薦榜精選（跟單者盈虧為正）（${TOP.length}）</div>
+    <div class="note" style="margin:-4px 0 12px">來源：幣安合約跟單網頁預設「推薦」分頁（portfolioType=RECOMMENDED，依 30 天盈虧由高到低），${esc(capAt)} (UTC+8) 抓取。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧（copierPnl，全部期間）為正或為 0 的帶單員，篩選以當日 09:18–09:29 的公開資料為準；為負者已剔除，不再自動補位。之後若現有精選帶單員的跟單者盈虧轉為負，會在卡片上標示，不會自動刪除。名次為抓取當下。</div>
     <div class="tcards">${TOP.map(card).join('')}</div>` : ''}
     <div class="section-title">績效對照表</div>
     <div class="card"><div class="tbl-wrap"><table class="hubcmp" id="hubTbl"></table></div>

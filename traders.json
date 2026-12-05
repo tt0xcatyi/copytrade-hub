@@ -1,6 +1,62 @@
 {
  "_doc": "新增帶單員：在 traders 陣列加一筆（slug 唯一、只用小寫英數與 -），推上 GitHub 後手動跑一次 workflow 或等下一次排程即可。詳見 README.md。 選填 group: \"top20\"（幣安推薦榜）+ rank（榜上名次）+ listCapturedAt（抓榜時間）；沒有 group 的屬於「我們追蹤的帶單員」。",
- "top20List": {"source": "Binance Copy Trading 網頁預設「推薦」分頁：bapi home-page/query-list，portfolioType=RECOMMENDED、useAiRecommended=true、timeRange=30D、dataType=PNL（30 天盈虧）由高到低", "capturedAt": "2026-12-05 08:41 (UTC+8)", "totalInList": 154, "overlapsSkipped": {"1": "liuyuan", "2": "aoying", "3": "btcstar", "7": "sky", "16": "shuangfantian", "23": "tony"}, "note": "榜單會變動；名次為抓取當下。已在總站的帶單員略過，往下遞補到第 26 名湊滿 20 位新帶單員。"},
+ "top20List": {
+  "source": "Binance Copy Trading 網頁預設「推薦」分頁：bapi home-page/query-list，portfolioType=RECOMMENDED、useAiRecommended=true、timeRange=30D、dataType=PNL（30 天盈虧）由高到低",
+  "capturedAt": "2026-12-05 08:41 (UTC+8)",
+  "totalInList": 154,
+  "overlapsSkipped": {
+   "1": "liuyuan",
+   "2": "aoying",
+   "3": "btcstar",
+   "7": "sky",
+   "16": "shuangfantian",
+   "23": "tony"
+  },
+  "note": "榜單會變動；名次為抓取當下。已在總站的帶單員略過，往下遞補。2026-12-05 11:40（UTC+8）起只保留跟單者累計盈虧為正或為 0 的推薦榜帶單員，不再自動補位。",
+  "filter": {
+   "rule": "僅保留跟單者累計盈虧（copierPnl，全部期間）≥ 0 的推薦榜帶單員；為負者已剔除。跟單者盈虧為 0 視為非負，予以保留。我們追蹤的 9 位帶單員不套用此規則。",
+   "appliedAt": "2026-12-05 11:40 (UTC+8)",
+   "dataAsOf": "2026/12/05 09:18–09:29 UTC+8",
+   "removedSlugs": [
+    "yunzhi",
+    "xinrutieshi",
+    "yinianzhuan10bei",
+    "abo-shefaa",
+    "road-to-10m-u",
+    "tianmimi",
+    "0xrubi",
+    "not-ai-bot",
+    "taogou-sniper",
+    "fahad-alqhtany",
+    "duanxian-king",
+    "xiaogenban-ovo"
+   ],
+   "removedCopierPnl": {
+    "yunzhi": -18240.92303887,
+    "xinrutieshi": -36776.5564383,
+    "yinianzhuan10bei": -79361.37066256,
+    "abo-shefaa": -34286.64747714,
+    "road-to-10m-u": -201980.01037976,
+    "tianmimi": -14646.86773862,
+    "0xrubi": -232.7397263,
+    "not-ai-bot": -81.72506191,
+    "taogou-sniper": -106.95712621,
+    "fahad-alqhtany": -810.08803198,
+    "duanxian-king": -117253.79462095,
+    "xiaogenban-ovo": -5947.58655268
+   },
+   "keptSlugs": [
+    "nanhaiziya",
+    "damorne",
+    "alpha-hunter-2026",
+    "imperial-trade",
+    "1001u-zhifu",
+    "xingchen-yiqin",
+    "dayanzi",
+    "one-more-a"
+   ]
+  }
+ },
  "traders": [
   {"slug": "shuangfantian", "pid": "5170016259600335617", "name": "爽翻天", "privateIds": ["5305676723349594113"], "legacySite": "https://tt0xcatyi.github.io/shuangfantian-stats/"},
   {"slug": "btcstar", "pid": "4751838302089254401", "name": "Btc星辰", "privateIds": ["4794150057005208320"], "legacySite": "https://tt0xcatyi.github.io/btcstar-stats/"},
@@ -11,25 +67,13 @@
   {"slug": "tony", "pid": "5298756035999092224", "name": "Tony梭哈小号", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/tony-stats/"},
   {"slug": "fashao", "pid": "5271501457743196416", "name": "发烧好了呢", "privateIds": [], "legacySite": "https://tt0xcatyi.github.io/fashao-stats/"},
   {"slug": "eth-sun", "pid": "5221328836951983617", "name": "Eth孫滿倉", "privateIds": ["5300659356434760449"], "extraHistory": [{"pid": "5309139702588308225", "label": "小號 Btc止损迟到・歷史專案"}], "legacySite": "https://tt0xcatyi.github.io/eth-sun-stats/"},
-  {"slug": "yunzhi", "pid": "5323669014384329216", "name": "云沚", "privateIds": [], "group": "top20", "rank": 4, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "xinrutieshi", "pid": "5123530990147349249", "name": "心如铁石", "privateIds": [], "group": "top20", "rank": 5, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "yinianzhuan10bei", "pid": "5193788577179792640", "name": "一年赚10倍", "privateIds": [], "group": "top20", "rank": 6, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "abo-shefaa", "pid": "5230962068867381760", "name": "abo shefaa", "privateIds": ["5335938752710677249"], "group": "top20", "rank": 8, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "road-to-10m-u", "pid": "5008273081378616064", "name": "1000万u之路目前盈利十五万多u", "privateIds": [], "group": "top20", "rank": 9, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "tianmimi", "pid": "5141621486582775041", "name": "赏你一个甜蜜蜜", "privateIds": [], "group": "top20", "rank": 10, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "0xrubi", "pid": "5221883157531439360", "name": "0xRubi", "privateIds": [], "group": "top20", "rank": 11, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "nanhaiziya", "pid": "5312379021474109441", "name": "男孩子吖", "privateIds": [], "group": "top20", "rank": 12, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "damorne", "pid": "5219911688676500225", "name": "DAmorné", "privateIds": [], "group": "top20", "rank": 13, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "alpha-hunter-2026", "pid": "5152672783936404993", "name": "Alpha猎手2026", "privateIds": ["5338592008967471873"], "group": "top20", "rank": 14, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "imperial-trade", "pid": "5230099962881911809", "name": "IMPERIAL TRADE", "privateIds": [], "group": "top20", "rank": 15, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "1001u-zhifu", "pid": "5335903378303624960", "name": "1001u致富", "privateIds": [], "group": "top20", "rank": 17, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "not-ai-bot", "pid": "4966710519718321920", "name": "真的不是AI机器人", "privateIds": ["4971626348418878976"], "group": "top20", "rank": 18, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "taogou-sniper", "pid": "5317471112066098945", "name": "专业套狗——狙杀狗庄", "privateIds": [], "group": "top20", "rank": 19, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "fahad-alqhtany", "pid": "5317898274229315328", "name": "FAHAD ALQHTANY", "privateIds": [], "group": "top20", "rank": 20, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "xingchen-yiqin", "pid": "4788776444236355328", "name": "星辰社区-意钦", "privateIds": [], "group": "top20", "rank": 21, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "duanxian-king", "pid": "5241753281755337728", "name": "短线的king", "privateIds": [], "group": "top20", "rank": 22, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "dayanzi", "pid": "5307107724779341056", "name": "嘻嘻哈哈大燕子", "privateIds": [], "group": "top20", "rank": 24, "listCapturedAt": "2026-12-05 08:41"},
-  {"slug": "xiaogenban-ovo", "pid": "5312873644167625473", "name": "小跟班ovo", "privateIds": [], "group": "top20", "rank": 25, "listCapturedAt": "2026-12-05 08:41"},
   {"slug": "one-more-a", "pid": "5340086923071419649", "name": "one more a", "privateIds": [], "group": "top20", "rank": 26, "listCapturedAt": "2026-12-05 08:41"}
  ]
 }

@@ -424,6 +424,7 @@ def summarize(t, data, err=None):
         "portfolioType": de.get("portfolioType"), "profitSharingRate": de.get("profitSharingRate"),
         "currentCopyCount": de.get("currentCopyCount"), "maxCopyCount": de.get("maxCopyCount"),
         "aumAmount": de.get("aumAmount"), "marginBalance": de.get("marginBalance"), "copierPnl": de.get("copierPnl"),
+        "copierPnlFlag": t.get("group") == "top20" and f(de.get("copierPnl")) < 0,
         "closeLeadCount": de.get("closeLeadCount"), "positionShow": data.get("positionShow"), "startTime": de.get("startTime"),
         "inferredState": (data.get("inferred") or {}).get("state"), "inferredCount": len((data.get("inferred") or {}).get("positions") or []),
         "perf": {k: {x: (pf.get(k) or {}).get(x) for x in ("roi", "pnl", "mdd", "winRate", "sharpRatio")} for k in RANGES},
@@ -467,6 +468,10 @@ def main():
     js = json.dumps(hub, ensure_ascii=False, separators=(",", ":"))
     write_atomic(hp, js)
     write_atomic(os.path.join(ROOT, "data", "hub.js"), f"window.HUB_DATA = {js};\n")
+    flagged = [r for r in rows if r.get("copierPnlFlag")]
+    if flagged:
+        print("[hub] FLAG top20 copierPnl turned negative (not auto-deleted): " +
+              ", ".join(f"{r['slug']}={r.get('copierPnl')}" for r in flagged), file=sys.stderr)
     print(f"[hub] done ok={ok} failed={failed}")
     if ok == 0:
         sys.exit(1)
