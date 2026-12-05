@@ -12,14 +12,14 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796432690114,
+   "lastFetched": 1796433469063,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796432690114,
+   "lastFetched": 1796433469063,
    "lastApiCount": 108
   }
  },
@@ -2480,7 +2480,7 @@
    "status": "Partially Closed",
    "updateTime": 1796417947592,
    "leverage": "10",
-   "roi": "-1.41022610",
+   "roi": "-1.45834428",
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796424369819

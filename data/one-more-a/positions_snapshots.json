@@ -1,1 +1,1 @@
-{"note":"2-hourly snapshots (equity + open positions).","snapshots":[{"t":1796433324324,"te":1796433309703,"state":"real_flat","marginBalance":5500.0,"ltt":1796398170431,"stale":false,"mk":{},"ub":{},"pos":[]}]}
+{"note":"2-hourly snapshots (equity + open positions).","snapshots":[{"t":1796433324324,"te":1796433309703,"state":"real_flat","marginBalance":5500.0,"ltt":1796398170431,"stale":false,"mk":{},"ub":{},"pos":[]},{"t":1796434187789,"te":1796434173822,"state":"real_flat","marginBalance":5500.0,"ltt":1796398170431,"stale":false,"mk":{},"ub":{},"pos":[]}]}

@@ -5,14 +5,14 @@
    "nickname": "一年赚10倍",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1796432763904,
+   "lastFetched": 1796433538291,
    "lastApiCount": 0
   },
   "5193788577179792640:current": {
    "nickname": "一年赚10倍",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1796432763904,
+   "lastFetched": 1796433538291,
    "lastApiCount": 80
   }
  },
@@ -1852,7 +1852,7 @@
    "status": "Partially Closed",
    "updateTime": 1796423087189,
    "leverage": "15",
-   "roi": "-0.55838547",
+   "roi": "-0.54113938",
    "portfolioId": "5193788577179792640",
    "source": "current",
    "firstArchived": 1796431459611

@@ -5,14 +5,14 @@
    "nickname": "真的不是AI机器人",
    "source": "history",
    "closeLeadCount": 1,
-   "lastFetched": 1796431852891,
+   "lastFetched": 1796433889658,
    "lastApiCount": 0
   },
   "4966710519718321920:current": {
    "nickname": "真的不是AI机器人",
    "source": "current",
    "closeLeadCount": 1,
-   "lastFetched": 1796431852891,
+   "lastFetched": 1796433889658,
    "lastApiCount": 746
   }
  },
@@ -17170,10 +17170,33 @@
    "status": "Partially Closed",
    "updateTime": 1796427769992,
    "leverage": "2",
-   "roi": "-0.02874207",
+   "roi": "-0.03528200",
    "portfolioId": "4966710519718321920",
    "source": "current",
    "firstArchived": 1796431852891
+  },
+  "4966710519718321920:1181377487695577088": {
+   "id": 1796427141998,
+   "positionId": "1181377487695577088",
+   "index": "0",
+   "symbol": "ZECUSDT",
+   "type": "UM",
+   "opened": 1796427141998,
+   "closed": null,
+   "avgCost": 893.28969127,
+   "avgClosePrice": 885.97,
+   "closingPnl": -150.54989788,
+   "maxOpenInterest": 41.169,
+   "closedVolume": 19.141,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1796433137647,
+   "leverage": "2",
+   "roi": "-0.03749422",
+   "portfolioId": "4966710519718321920",
+   "source": "current",
+   "firstArchived": 1796433889658
   }
  }
 }

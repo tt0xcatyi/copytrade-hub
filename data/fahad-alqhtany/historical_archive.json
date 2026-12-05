@@ -5,14 +5,14 @@
    "nickname": "FAHAD ALQHTANY",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796433164281,
+   "lastFetched": 1796433931670,
    "lastApiCount": 0
   },
   "5317898274229315328:current": {
    "nickname": "FAHAD ALQHTANY",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796433164281,
+   "lastFetched": 1796433931670,
    "lastApiCount": 338
   }
  },
@@ -7510,7 +7510,7 @@
    "status": "Partially Closed",
    "updateTime": 1796424433136,
    "leverage": "20",
-   "roi": "-2.43915926",
+   "roi": "-2.34281314",
    "portfolioId": "5317898274229315328",
    "source": "current",
    "firstArchived": 1796431918663
@@ -7533,7 +7533,7 @@
    "status": "Partially Closed",
    "updateTime": 1796429839616,
    "leverage": "20",
-   "roi": "0.08370693",
+   "roi": "0.07057310",
    "portfolioId": "5317898274229315328",
    "source": "current",
    "firstArchived": 1796431918663

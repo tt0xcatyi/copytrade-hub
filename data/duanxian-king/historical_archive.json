@@ -5,15 +5,15 @@
    "nickname": "短线的king",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796432008267,
+   "lastFetched": 1796434149976,
    "lastApiCount": 0
   },
   "5241753281755337728:current": {
    "nickname": "短线的king",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796432008267,
-   "lastApiCount": 717
+   "lastFetched": 1796434149976,
+   "lastApiCount": 718
   }
  },
  "positions": {
@@ -16492,21 +16492,44 @@
    "symbol": "BTCUSDT",
    "type": "UM",
    "opened": 1796431374144,
-   "closed": null,
+   "closed": 1796432109544,
    "avgCost": 44571.12256913,
-   "avgClosePrice": 44437.50549828,
-   "closingPnl": 55.01707785,
+   "avgClosePrice": 44418.85834077,
+   "closingPnl": 140.76086881,
    "maxOpenInterest": 1.121,
-   "closedVolume": 0.582,
+   "closedVolume": 1.121,
    "isolated": "Cross",
    "side": "Short",
-   "status": "Partially Closed",
-   "updateTime": 1796431539370,
+   "status": "All Closed",
+   "updateTime": 1796432109543,
    "leverage": "10",
-   "roi": "0.00115075",
+   "roi": "0.02817232",
    "portfolioId": "5241753281755337728",
    "source": "current",
    "firstArchived": 1796432008267
+  },
+  "5241753281755337728:1181401947309076480": {
+   "id": 1796432973625,
+   "positionId": "1181401947309076480",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796432973625,
+   "closed": 1796433248715,
+   "avgCost": 44651.0,
+   "avgClosePrice": 44475.9,
+   "closingPnl": 6.52792494,
+   "maxOpenInterest": 0.044,
+   "closedVolume": 0.044,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796433248715,
+   "leverage": "10",
+   "roi": "0.03322701",
+   "portfolioId": "5241753281755337728",
+   "source": "current",
+   "firstArchived": 1796434149976
   }
  }
 }
