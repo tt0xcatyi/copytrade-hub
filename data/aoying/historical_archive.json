@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796449828564,
+   "lastFetched": 1796483371213,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796449828564,
-   "lastApiCount": 107
+   "lastFetched": 1796483371213,
+   "lastApiCount": 105
   }
  },
  "positions": {
@@ -2462,29 +2462,6 @@
    "source": "current",
    "firstArchived": 1796424058108
   },
-  "5075281354358777856:1180190299949465600": {
-   "id": 1796144094383,
-   "positionId": "1180190299949465600",
-   "index": "0",
-   "symbol": "ANTUSDT",
-   "type": "UM",
-   "opened": 1796144094383,
-   "closed": null,
-   "avgCost": 110.14547865,
-   "avgClosePrice": 125.93433211,
-   "closingPnl": -73748.38570258,
-   "maxOpenInterest": 8965.56,
-   "closedVolume": 4482.78,
-   "isolated": "Cross",
-   "side": "Short",
-   "status": "Partially Closed",
-   "updateTime": 1796417947592,
-   "leverage": "10",
-   "roi": "-1.52472416",
-   "portfolioId": "5075281354358777856",
-   "source": "current",
-   "firstArchived": 1796424369819
-  },
   "5075281354358777856:1181388826436272128": {
    "id": 1796429845365,
    "positionId": "1181388826436272128",
@@ -2507,6 +2484,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796432690114
+  },
+  "5075281354358777856:1180190299949465600": {
+   "id": 1796144094383,
+   "positionId": "1180190299949465600",
+   "index": "0",
+   "symbol": "ANTUSDT",
+   "type": "UM",
+   "opened": 1796144094383,
+   "closed": 1796480111092,
+   "avgCost": 110.14547865,
+   "avgClosePrice": 127.16897532,
+   "closingPnl": -155667.56064259,
+   "maxOpenInterest": 8965.56,
+   "closedVolume": 8965.56,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796480111092,
+   "leverage": "10",
+   "roi": "-1.57635498",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796424369819
   }
  }
 }

@@ -12,15 +12,15 @@
    "nickname": "Tony梭哈小号",
    "source": "history",
    "closeLeadCount": 20,
-   "lastFetched": 1796449837600,
-   "lastApiCount": 17
+   "lastFetched": 1796483382994,
+   "lastApiCount": 16
   },
   "5298756035999092224:current": {
    "nickname": "Tony梭哈小号",
    "source": "current",
    "closeLeadCount": 20,
-   "lastFetched": 1796449837600,
-   "lastApiCount": 24
+   "lastFetched": 1796483382994,
+   "lastApiCount": 25
   }
  },
  "positions": {
@@ -989,6 +989,29 @@
    "portfolioId": "5298756035999092224",
    "source": "current",
    "firstArchived": 1796424403610
+  },
+  "5298756035999092224:1181543990675099648": {
+   "id": 1796466839402,
+   "positionId": "1181543990675099648",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796466839402,
+   "closed": 1796466960615,
+   "avgCost": 42430.9996008,
+   "avgClosePrice": 43346.3,
+   "closingPnl": 437.07828645,
+   "maxOpenInterest": 0.501,
+   "closedVolume": 0.501,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796466960615,
+   "leverage": "5",
+   "roi": "0.10280358",
+   "portfolioId": "5298756035999092224",
+   "source": "current",
+   "firstArchived": 1796483382994
   }
  }
 }
