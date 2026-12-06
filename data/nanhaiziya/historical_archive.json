@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1796510251937,
+   "lastFetched": 1796523663771,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1796510251937,
-   "lastApiCount": 231
+   "lastFetched": 1796523663771,
+   "lastApiCount": 232
   }
  },
  "positions": {
@@ -5329,6 +5329,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1796483456863
+  },
+  "5312379021474109441:1181482397948567552": {
+   "id": 1796452154552,
+   "positionId": "1181482397948567552",
+   "index": "0",
+   "symbol": "NVDAUSDT",
+   "type": "UM",
+   "opened": 1796452154552,
+   "closed": 1796521057786,
+   "avgCost": 133.96740207,
+   "avgClosePrice": 134.43133892,
+   "closingPnl": 36.59196839,
+   "maxOpenInterest": 102.62,
+   "closedVolume": 102.62,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796521057786,
+   "leverage": "20",
+   "roi": "0.05323345",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1796523663771
   }
  }
 }
