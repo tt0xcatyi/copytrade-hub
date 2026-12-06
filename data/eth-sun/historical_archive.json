@@ -19,15 +19,15 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1796535444035,
+   "lastFetched": 1796554436050,
    "lastApiCount": 1
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1796535444035,
-   "lastApiCount": 99
+   "lastFetched": 1796554436050,
+   "lastApiCount": 100
   },
   "5309139702588308225:history": {
    "nickname": "Btc止损迟到",
@@ -3349,6 +3349,29 @@
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1796535444035
+  },
+  "5221328836951983617:1181807774793117696": {
+   "id": 1796529730437,
+   "positionId": "1181807774793117696",
+   "index": "0",
+   "symbol": "HYPEUSDT",
+   "type": "UM",
+   "opened": 1796529730437,
+   "closed": null,
+   "avgCost": 60.26968957,
+   "avgClosePrice": 60.625,
+   "closingPnl": 18.37718906,
+   "maxOpenInterest": 120.38,
+   "closedVolume": 59.38,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1796542959093,
+   "leverage": "15",
+   "roi": "0.29159183",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1796554436050
   }
  }
 }
