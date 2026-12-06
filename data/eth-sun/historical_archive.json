@@ -19,15 +19,15 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1796573111565,
+   "lastFetched": 1796594286249,
    "lastApiCount": 1
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1796573111565,
-   "lastApiCount": 101
+   "lastFetched": 1796594286249,
+   "lastApiCount": 102
   },
   "5309139702588308225:history": {
    "nickname": "Btc止损迟到",
@@ -3350,29 +3350,6 @@
    "source": "current",
    "firstArchived": 1796535444035
   },
-  "5221328836951983617:1181493469195448320": {
-   "id": 1796454794143,
-   "positionId": "1181493469195448320",
-   "index": "0",
-   "symbol": "SKHYNIXUSDT",
-   "type": "UM",
-   "opened": 1796454794143,
-   "closed": null,
-   "avgCost": 964.40270471,
-   "avgClosePrice": 997.56,
-   "closingPnl": 65.32178851,
-   "maxOpenInterest": 4.03,
-   "closedVolume": 2.0,
-   "isolated": "Cross",
-   "side": "Long",
-   "status": "Partially Closed",
-   "updateTime": 1796567980495,
-   "leverage": "13",
-   "roi": "0.38443569",
-   "portfolioId": "5221328836951983617",
-   "source": "current",
-   "firstArchived": 1796569855359
-  },
   "5221328836951983617:1181807774793117696": {
    "id": 1796529730437,
    "positionId": "1181807774793117696",
@@ -3415,6 +3392,29 @@
    "updateTime": 1796572660332,
    "leverage": "20",
    "roi": "0.51857071",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1796569855359
+  },
+  "5221328836951983617:1181493469195448320": {
+   "id": 1796454794143,
+   "positionId": "1181493469195448320",
+   "index": "0",
+   "symbol": "SKHYNIXUSDT",
+   "type": "UM",
+   "opened": 1796454794143,
+   "closed": null,
+   "avgCost": 976.97193658,
+   "avgClosePrice": 997.56,
+   "closingPnl": 64.61077065,
+   "maxOpenInterest": 6.83,
+   "closedVolume": 2.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1796572912670,
+   "leverage": "13",
+   "roi": "0.06938184",
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1796569855359
