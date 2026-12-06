@@ -12,15 +12,15 @@
    "nickname": "Tony梭哈小号",
    "source": "history",
    "closeLeadCount": 20,
-   "lastFetched": 1796554393102,
+   "lastFetched": 1796569804279,
    "lastApiCount": 16
   },
   "5298756035999092224:current": {
    "nickname": "Tony梭哈小号",
    "source": "current",
    "closeLeadCount": 20,
-   "lastFetched": 1796554393102,
-   "lastApiCount": 25
+   "lastFetched": 1796569804279,
+   "lastApiCount": 26
   }
  },
  "positions": {
@@ -1012,6 +1012,29 @@
    "portfolioId": "5298756035999092224",
    "source": "current",
    "firstArchived": 1796483382994
+  },
+  "5298756035999092224:1181914700287299584": {
+   "id": 1796555223461,
+   "positionId": "1181914700287299584",
+   "index": "0",
+   "symbol": "ANTUSDT",
+   "type": "UM",
+   "opened": 1796555223461,
+   "closed": 1796559301421,
+   "avgCost": 128.2,
+   "avgClosePrice": 126.9,
+   "closingPnl": 24.505,
+   "maxOpenInterest": 18.85,
+   "closedVolume": 18.85,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796559301421,
+   "leverage": "1",
+   "roi": "0.01014040",
+   "portfolioId": "5298756035999092224",
+   "source": "current",
+   "firstArchived": 1796569804279
   }
  }
 }
