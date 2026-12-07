@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796596694909,
+   "lastFetched": 1796616186503,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796596694909,
-   "lastApiCount": 105
+   "lastFetched": 1796616186503,
+   "lastApiCount": 107
   }
  },
  "positions": {
@@ -2530,6 +2530,52 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796510175361
+  },
+  "5075281354358777856:1181794389515141120": {
+   "id": 1796526539138,
+   "positionId": "1181794389515141120",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1796526539138,
+   "closed": 1796605729093,
+   "avgCost": 1385.95483805,
+   "avgClosePrice": 1422.61082186,
+   "closingPnl": 82613.676597,
+   "maxOpenInterest": 2306.969,
+   "closedVolume": 2306.969,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796605729093,
+   "leverage": "5",
+   "roi": "0.12919066",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796616186503
+  },
+  "5075281354358777856:1181818073692864512": {
+   "id": 1796532185886,
+   "positionId": "1181818073692864512",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796532185886,
+   "closed": 1796605731592,
+   "avgCost": 43972.28072934,
+   "avgClosePrice": 45944.59125041,
+   "closingPnl": 95772.71952836,
+   "maxOpenInterest": 49.168,
+   "closedVolume": 49.168,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796605731592,
+   "leverage": "5",
+   "roi": "0.22148804",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796616186503
   }
  }
 }
