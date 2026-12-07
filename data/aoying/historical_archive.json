@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796637674767,
+   "lastFetched": 1796659465815,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796637674767,
-   "lastApiCount": 107
+   "lastFetched": 1796659465815,
+   "lastApiCount": 108
   }
  },
  "positions": {
@@ -2576,6 +2576,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796616186503
+  },
+  "5075281354358777856:1182216508170403840": {
+   "id": 1796627180068,
+   "positionId": "1182216508170403840",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796627180068,
+   "closed": 1796657926254,
+   "avgCost": 48516.867103,
+   "avgClosePrice": 47880.5933543,
+   "closingPnl": 72301.72078241,
+   "maxOpenInterest": 118.257,
+   "closedVolume": 118.257,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796657926253,
+   "leverage": "10",
+   "roi": "0.12601696",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796659465815
   }
  }
 }

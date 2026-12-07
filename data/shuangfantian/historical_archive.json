@@ -19,15 +19,15 @@
    "nickname": "爽翻天",
    "source": "history",
    "closeLeadCount": 16,
-   "lastFetched": 1796637609024,
+   "lastFetched": 1796659403630,
    "lastApiCount": 0
   },
   "5170016259600335617:current": {
    "nickname": "爽翻天",
    "source": "current",
    "closeLeadCount": 16,
-   "lastFetched": 1796637609024,
-   "lastApiCount": 175
+   "lastFetched": 1796659403630,
+   "lastApiCount": 177
   }
  },
  "positions": {
@@ -3997,7 +3997,7 @@
    "closed": null,
    "avgCost": 43190.7124431,
    "avgClosePrice": 44538.36733577,
-   "closingPnl": 619.00243,
+   "closingPnl": 619.20372162,
    "maxOpenInterest": 0.604,
    "closedVolume": 0.548,
    "isolated": "Cross",
@@ -4005,7 +4005,7 @@
    "status": "Partially Closed",
    "updateTime": 1796476143730,
    "leverage": "10",
-   "roi": "0.45619469",
+   "roi": "0.44482194",
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1796483300921
@@ -4055,6 +4055,52 @@
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1796616114625
+  },
+  "5170016259600335617:1181297109575815168": {
+   "id": 1796407978361,
+   "positionId": "1181297109575815168",
+   "index": "0",
+   "symbol": "ANTUSDT",
+   "type": "UM",
+   "opened": 1796407978361,
+   "closed": 1796653801699,
+   "avgCost": 120.67868684,
+   "avgClosePrice": 119.32666116,
+   "closingPnl": 140.00592235,
+   "maxOpenInterest": 109.05,
+   "closedVolume": 109.05,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796653801699,
+   "leverage": "5",
+   "roi": "0.05319369",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1796659403630
+  },
+  "5170016259600335617:1182292421354344448": {
+   "id": 1796645279181,
+   "positionId": "1182292421354344448",
+   "index": "0",
+   "symbol": "NVDAUSDT",
+   "type": "UM",
+   "opened": 1796645279181,
+   "closed": 1796657058997,
+   "avgCost": 129.89441504,
+   "avgClosePrice": 130.79500644,
+   "closingPnl": 75.12584513,
+   "maxOpenInterest": 85.39,
+   "closedVolume": 85.39,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796657058997,
+   "leverage": "5",
+   "roi": "0.03386584",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1796659403630
   }
  }
 }
