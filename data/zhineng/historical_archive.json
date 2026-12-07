@@ -19,15 +19,15 @@
    "nickname": "智能操作星1号",
    "source": "history",
    "closeLeadCount": 1,
-   "lastFetched": 1796616155616,
+   "lastFetched": 1796623043931,
    "lastApiCount": 0
   },
   "4892870556182209281:current": {
    "nickname": "智能操作星1号",
    "source": "current",
    "closeLeadCount": 1,
-   "lastFetched": 1796616155616,
-   "lastApiCount": 23
+   "lastFetched": 1796623043931,
+   "lastApiCount": 24
   }
  },
  "positions": {
@@ -559,6 +559,29 @@
    "portfolioId": "4892870556182209281",
    "source": "current",
    "firstArchived": 1796391645065
+  },
+  "4892870556182209281:1181328218786054144": {
+   "id": 1796415395375,
+   "positionId": "1181328218786054144",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1796415395375,
+   "closed": 1796621168441,
+   "avgCost": 1412.64885971,
+   "avgClosePrice": 1489.03,
+   "closingPnl": 349.99953823,
+   "maxOpenInterest": 4.683,
+   "closedVolume": 4.683,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796621168441,
+   "leverage": "20",
+   "roi": "1.05813014",
+   "portfolioId": "4892870556182209281",
+   "source": "current",
+   "firstArchived": 1796623043931
   }
  }
 }

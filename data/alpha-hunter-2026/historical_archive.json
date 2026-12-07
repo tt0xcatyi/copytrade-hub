@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796616323646,
+   "lastFetched": 1796623197127,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796616323646,
-   "lastApiCount": 199
+   "lastFetched": 1796623197127,
+   "lastApiCount": 201
   }
  },
  "positions": {
@@ -4892,6 +4892,52 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1796483495260
+  },
+  "5152672783936404993:1182122781250174976": {
+   "id": 1796604833829,
+   "positionId": "1182122781250174976",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796604833829,
+   "closed": 1796619670299,
+   "avgCost": 46900.0,
+   "avgClosePrice": 47412.6,
+   "closingPnl": -10.913726,
+   "maxOpenInterest": 0.02,
+   "closedVolume": 0.02,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796619670299,
+   "leverage": "20",
+   "roi": "-0.23270204",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796623197127
+  },
+  "5152672783936404993:1182185058468904960": {
+   "id": 1796619681875,
+   "positionId": "1182185058468904960",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796619681875,
+   "closed": 1796619778400,
+   "avgCost": 47376.5,
+   "avgClosePrice": 47391.8,
+   "closingPnl": -3.36883574,
+   "maxOpenInterest": 0.105,
+   "closedVolume": 0.105,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796619778400,
+   "leverage": "20",
+   "roi": "-0.01354433",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796623197127
   }
  }
 }
