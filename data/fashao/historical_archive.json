@@ -12,15 +12,15 @@
    "nickname": "发烧好了呢",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796745872719,
+   "lastFetched": 1796760050483,
    "lastApiCount": 9
   },
   "5271501457743196416:current": {
    "nickname": "发烧好了呢",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796745872719,
-   "lastApiCount": 32
+   "lastFetched": 1796760050483,
+   "lastApiCount": 33
   }
  },
  "positions": {
@@ -966,6 +966,29 @@
    "portfolioId": "5271501457743196416",
    "source": "current",
    "firstArchived": 1796724327062
+  },
+  "5271501457743196416:1182602992246636544": {
+   "id": 1796719325052,
+   "positionId": "1182602992246636544",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796719325052,
+   "closed": 1796748574835,
+   "avgCost": 47390.8950125,
+   "avgClosePrice": 46511.9615875,
+   "closingPnl": 6640.27752044,
+   "maxOpenInterest": 8.0,
+   "closedVolume": 8.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796748574835,
+   "leverage": "75",
+   "roi": "1.31359835",
+   "portfolioId": "5271501457743196416",
+   "source": "current",
+   "firstArchived": 1796760050483
   }
  }
 }
