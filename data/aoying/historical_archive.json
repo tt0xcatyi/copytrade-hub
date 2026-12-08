@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796680666433,
+   "lastFetched": 1796702469709,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796680666433,
-   "lastApiCount": 108
+   "lastFetched": 1796702469709,
+   "lastApiCount": 109
   }
  },
  "positions": {
@@ -2599,6 +2599,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796659465815
+  },
+  "5075281354358777856:1182127526958956544": {
+   "id": 1796605965294,
+   "positionId": "1182127526958956544",
+   "index": "0",
+   "symbol": "XAUUSDT",
+   "type": "UM",
+   "opened": 1796605965294,
+   "closed": 1796697245590,
+   "avgCost": 3774.69787148,
+   "avgClosePrice": 3791.26763962,
+   "closingPnl": -28143.41668968,
+   "maxOpenInterest": 1650.943,
+   "closedVolume": 1650.943,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796697245590,
+   "leverage": "10",
+   "roi": "-0.04516089",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796702469709
   }
  }
 }
