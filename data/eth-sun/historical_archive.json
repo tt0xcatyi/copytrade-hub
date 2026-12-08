@@ -19,14 +19,14 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1796712038221,
+   "lastFetched": 1796724362804,
    "lastApiCount": 1
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1796712038221,
+   "lastFetched": 1796724362804,
    "lastApiCount": 102
   },
   "5309139702588308225:history": {
@@ -3414,7 +3414,7 @@
    "status": "Partially Closed",
    "updateTime": 1796694779529,
    "leverage": "13",
-   "roi": "0.04171606",
+   "roi": "-0.05542294",
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1796569855359

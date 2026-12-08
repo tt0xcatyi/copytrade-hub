@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796712116198,
+   "lastFetched": 1796724439037,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796712116198,
-   "lastApiCount": 200
+   "lastFetched": 1796724439037,
+   "lastApiCount": 199
   }
  },
  "positions": {
@@ -4961,6 +4961,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1796659603651
+  },
+  "5152672783936404993:1182509622830841856": {
+   "id": 1796697064049,
+   "positionId": "1182509622830841856",
+   "index": "0",
+   "symbol": "EDENUSDT",
+   "type": "UM",
+   "opened": 1796697064049,
+   "closed": null,
+   "avgCost": 0.04260819,
+   "avgClosePrice": 0.06441124,
+   "closingPnl": 254.77681535,
+   "maxOpenInterest": 46956.0,
+   "closedVolume": 11739.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1796724023330,
+   "leverage": "1",
+   "roi": "0.48628492",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796724439037
   }
  }
 }
