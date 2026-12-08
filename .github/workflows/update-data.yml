@@ -27,10 +27,16 @@ jobs:
         run: python3 scripts/flows.py || echo "flows failed; keeping previous flows data"
       - name: Build 避坑指南 metrics (scripts/kangdan.py; local data only)
         run: python3 scripts/kangdan.py || echo "kangdan failed; keeping previous guide data"
+      - name: Build normalized v2 metrics (scripts/metrics.py; local data only)
+        run: python3 scripts/metrics.py
+      - name: Run unit tests and CI guards
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/ci_guard.py
       - name: Validate data files
         run: |
           for f in data/hub.js data/guide.js data/*/data.js; do node --check "$f"; done
-          for f in data/flows.json data/*/flows.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"; done
+          for f in data/flows.json data/*/flows.json data/metrics_hub.json data/*/metrics.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"; done
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

@@ -1,0 +1,99 @@
+{
+  "generatedFromCommit": "9a3624b",
+  "traders": {
+    "shuangfantian": {
+      "historical_archive.json": 177,
+      "orders_archive.json": 531,
+      "transfers.json": 5,
+      "positions_snapshots.json": 25
+    },
+    "btcstar": {
+      "historical_archive.json": 24,
+      "orders_archive.json": 62,
+      "transfers.json": 2,
+      "positions_snapshots.json": 25
+    },
+    "liuyuan": {
+      "historical_archive.json": 14,
+      "orders_archive.json": 161,
+      "transfers.json": 45,
+      "positions_snapshots.json": 25
+    },
+    "zhineng": {
+      "historical_archive.json": 24,
+      "orders_archive.json": 69,
+      "transfers.json": 5,
+      "positions_snapshots.json": 25
+    },
+    "sky": {
+      "historical_archive.json": 63,
+      "orders_archive.json": 389,
+      "transfers.json": 500,
+      "positions_snapshots.json": 25
+    },
+    "aoying": {
+      "historical_archive.json": 113,
+      "orders_archive.json": 2031,
+      "transfers.json": 18,
+      "positions_snapshots.json": 25
+    },
+    "tony": {
+      "historical_archive.json": 46,
+      "orders_archive.json": 132,
+      "transfers.json": 1,
+      "positions_snapshots.json": 25
+    },
+    "fashao": {
+      "historical_archive.json": 39,
+      "orders_archive.json": 135,
+      "transfers.json": 13,
+      "positions_snapshots.json": 21
+    },
+    "eth-sun": {
+      "historical_archive.json": 147,
+      "orders_archive.json": 369,
+      "transfers.json": 5,
+      "positions_snapshots.json": 25
+    },
+    "autan": {
+      "daily_archive.json": 85,
+      "snapshots.json": 21
+    },
+    "nanhaiziya": {
+      "historical_archive.json": 235,
+      "orders_archive.json": 1212,
+      "transfers.json": 9,
+      "positions_snapshots.json": 20
+    },
+    "damorne": {
+      "historical_archive.json": 307,
+      "orders_archive.json": 387,
+      "transfers.json": 15,
+      "positions_snapshots.json": 21
+    },
+    "alpha-hunter-2026": {
+      "historical_archive.json": 215,
+      "orders_archive.json": 756,
+      "transfers.json": 22,
+      "positions_snapshots.json": 21
+    },
+    "imperial-trade": {
+      "historical_archive.json": 537,
+      "orders_archive.json": 970,
+      "transfers.json": 12,
+      "positions_snapshots.json": 7
+    },
+    "xingchen-yiqin": {
+      "historical_archive.json": 142,
+      "orders_archive.json": 874,
+      "transfers.json": 22,
+      "positions_snapshots.json": 21
+    },
+    "dayanzi": {
+      "historical_archive.json": 35,
+      "orders_archive.json": 140,
+      "transfers.json": 11,
+      "positions_snapshots.json": 21
+    }
+  }
+}

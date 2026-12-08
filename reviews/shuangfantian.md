@@ -1,17 +1,20 @@
 ---
-date: 2026-12-05
-summary: 高頻、超高勝率的短線帳號，報酬極高但帶單員建議「不設止損、虧了不要跳車」，屬抱單型風險。
+date: 2026-12-08
+summary: 高頻高勝率的短線合約帳號（帶單 {{profile.activeDays}}），已完全平倉勝率 {{trades.closedWinRate}}；簡介主張不設停損且有多次關閉專案紀錄，屬抱單型風險。
 ---
-## 優點
-- 官方 90D ROI +624%、180D +4,511%（500U 起算的小分母）；平倉勝率 96.5%（172 筆），虧損僅 6 筆合計約 −1,141U。
-- 標的以 ZEC、SNDK、ETH、SKHYNIX 為主，持倉中位數約 3.7 小時，交易頻繁、樣本較多。
-- 跟單者累計盈虧約 +88 萬 U，Sharpe 約 3.9。
+## 特徵與觀察
+- 帶單 {{profile.activeDays}}，官方 30D ROI {{perf.30D.roi}}、90D ROI {{perf.90D.roi}}（分母為區間固定基準）；自算 90D TWR〔推算〕 {{twr.90D}}。
+- 本站歸檔已完全平倉 {{trades.closedCount}} 筆，勝率 {{trades.closedWinRate}}、累計已實現 {{trades.closedPnl}}，交易頻率高且樣本數較充足。
+- 跟單者累計盈虧 {{profile.copierPnl}}（跟單資金 {{profile.copyAum}}），目前帶單本金 {{profile.marginBalance}}。
 
 ## 風險
-- 簡介明言「建議定比跟單不設止損，稍微虧損不要跳車」，高勝率來自抱單，一旦行情不回頭虧損會很大；最大單筆虧損約 −913U。
-- 官方 180D MDD 47.7%、30D MDD 34.1%；槓桿 5–50x。
-- 已關閉 16 次專案（closeLeadCount），倉位隱藏；帶單本金約 1 萬 U。
+- 帶單員簡介主張不設止損、虧損勿中途退出；高勝率結構伴隨單邊行情扛單風險。
+- 官方 90D MDD {{perf.90D.mdd}}、自算日頻 MaxDD〔推算〕 {{twr.maxDD}}；歷史槓桿中位數 {{trades.levMedian}}、最高 {{trades.levMax}}。
+- 歷史已關閉專案次數為 {{profile.closeLeadCount}} 次；即時持倉狀態為「{{profile.positionVisibility}}」，公開介面僅能以成交紀錄推算。
 
-## 適合誰／跟單建議
-- 只適合能接受深浮虧的人；建議小比例、槓桿上限 5–10x，並自己設停損（不要照建議不設止損）。
-- 最低跟單 1000U，分潤 15%；私域專案分潤 13%（90D MDD 35.5%）。
+## 扛單檢查
+- 歸檔平倉持有時間偏短，較少見長期留場的部分平倉倉位；主要訊號來自簡介之不止損原則與偏高的專案重開次數（{{profile.closeLeadCount}} 次）。
+
+## 適用情境與風險說明
+- 此策略呈現高勝率但尾部回撤幅度大的特性，分潤 {{profile.profitSharingRate}}、目前跟單人數 {{profile.copyCount}}。
+- 觀察與評估此類風格時，需留意單邊趨勢下的保證金承受度與重開專案造成的歷史斷層；本頁僅為公開資料整理，不構成投資建議。
