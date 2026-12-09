@@ -50,6 +50,10 @@ export async function loadGuideBundle() {
   return { guide, verdicts };
 }
 
+export async function loadTraderMetricsOnly(slug) {
+  return fetchJson(`../data/${encodeURIComponent(slug)}/metrics.json`);
+}
+
 export async function loadTraderBundle(slug) {
   const s = encodeURIComponent(slug);
   const [metrics, raw, flows, guide, verdicts, reviewMd] = await Promise.all([

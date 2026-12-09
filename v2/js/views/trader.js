@@ -7,7 +7,7 @@ import {
 import {
   destroyCharts, renderEquityChart, renderUnderwaterChart,
   renderBarChart, renderRollingChart,
-} from '../charts.js';
+} from '../charts.js?v=20261209';
 
 const TABS = [
   { id: 'overview', label: '概覽', icon: 'overview' },
@@ -33,7 +33,7 @@ function parseTabHash(rawHash) {
 
 function sliceSeries(series, rangeKey) {
   if (!series || !series.length) return [];
-  const map = { '30D': 30, '90D': 90, '180D': 180, '365D': 365, ALL: null };
+  const map = { '7D': 7, '30D': 30, '90D': 90, '180D': 180, '365D': 365, ALL: null };
   const lim = map[rangeKey];
   return lim && series.length > lim ? series.slice(-lim) : series;
 }
@@ -120,6 +120,8 @@ export function renderTrader(root, bundle, { navigate }) {
     const subSeries = sliceSeries(metrics.series, rangeKey);
     const rangeStart = subSeries[0]?.d || '—';
     const rangeEnd = subSeries[subSeries.length - 1]?.d || '—';
+    const periodPnlSum = subSeries.reduce((acc, s) => acc + (s.dPnL || 0), 0);
+    const periodFlowCount = subSeries.filter((s) => Math.abs(s.flow || 0) > 0.01).length;
 
     container.innerHTML = `
       ${!tw.available ? `
@@ -170,7 +172,7 @@ export function renderTrader(root, bundle, { navigate }) {
         <div class="panel-head">
           <div>
             <h2 class="panel-title">${ICONS.chart()} 資金曲線與出入金事件標記</h2>
-            <div class="panel-meta">區間：${esc(rangeStart)} → ${esc(rangeEnd)}（${subSeries.length} 日，日頻 UTC+0；三角形＝注資、菱形＝出金）</div>
+            <div class="panel-meta">區間：${esc(rangeStart)} → ${esc(rangeEnd)}（${subSeries.length} 日，區間盈虧 ${fmtUsd(periodPnlSum, 0)}，出入金事件 ${periodFlowCount} 日；三角形＝注資、菱形＝出金）</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <div class="seg-group" id="curveModeSeg">
@@ -178,7 +180,7 @@ export function renderTrader(root, bundle, { navigate }) {
               <button class="seg-btn ${curveMode === 'twr' ? 'active' : ''}" data-mode="twr" ${tw.available ? '' : 'disabled title="TWR 驗證未通過，無法繪製淨值指數"'} type="button">推算淨值指數 (TWR%)</button>
             </div>
             <div class="seg-group" id="rangeSeg">
-              ${['30D', '90D', '180D', '365D', 'ALL'].map((r) => `
+              ${['7D', '30D', '90D', '180D', '365D', 'ALL'].map((r) => `
                 <button class="seg-btn ${rangeKey === r ? 'active' : ''}" data-range="${r}" type="button">${r === 'ALL' ? '全部' : r}</button>`).join('')}
             </div>
           </div>
@@ -234,7 +236,7 @@ export function renderTrader(root, bundle, { navigate }) {
       </div>
     `;
 
-    renderEquityChart(container.querySelector('#eqChart'), subSeries, { mode: curveMode });
+    renderEquityChart(container.querySelector('#eqChart'), subSeries, { mode: curveMode, rebase: rangeKey !== 'ALL' });
     if (tw.available) renderUnderwaterChart(container.querySelector('#uwChart'), subSeries);
 
     container.querySelectorAll('#curveModeSeg [data-mode]').forEach((b) => {
@@ -909,7 +911,10 @@ export function renderTrader(root, bundle, { navigate }) {
       <div class="panel">
         <div class="panel-head">
           <h2 class="panel-title">${ICONS.replay()} 回放參數設定</h2>
-          ${basisBadge('inferred', `基於 ${validSeries.length} 日 TWR 序列`)}
+          <div style="display:flex;gap:8px;align-items:center">
+            ${basisBadge('inferred', `基於 ${validSeries.length} 日 TWR 序列`)}
+            <a href="?page=backtest&t=${encodeURIComponent(p.slug)}" style="font-size:12px">前往完整跟單回測（自訂日期／多帶單員組合）→</a>
+          </div>
         </div>
         <div class="form-grid" id="replayForm">
           <div class="field">

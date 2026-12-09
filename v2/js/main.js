@@ -1,12 +1,13 @@
-import { ICONS } from './icons.js';
-import { esc } from './format.js';
-import { loadMetricsHub, loadGlobalFlows, loadGuideBundle, loadTraderBundle } from './data.js';
-import { destroyCharts } from './charts.js';
-import { renderOverview } from './views/overview.js';
-import { renderTrader } from './views/trader.js';
-import { renderGuide } from './views/guide.js';
-import { renderMethod } from './views/method.js';
-import { renderStatus } from './views/status.js';
+import { ICONS } from './icons.js?v=20261209';
+import { esc } from './format.js?v=20261209';
+import { loadMetricsHub, loadGlobalFlows, loadGuideBundle, loadTraderBundle } from './data.js?v=20261209';
+import { destroyCharts } from './charts.js?v=20261209';
+import { renderOverview } from './views/overview.js?v=20261209';
+import { renderTrader } from './views/trader.js?v=20261209';
+import { renderGuide } from './views/guide.js?v=20261209';
+import { renderMethod } from './views/method.js?v=20261209';
+import { renderStatus } from './views/status.js?v=20261209';
+import { renderBacktest } from './views/backtest.js?v=20261209';
 
 let hubData = null;
 let searchQuery = '';
@@ -68,6 +69,7 @@ function renderSidebar() {
 
   nav.innerHTML = `
     <a class="nav-link ${!slug && !page ? 'active' : ''}" href="./"><span class="nav-icon">${ICONS.overview()}</span><span class="nav-name">總覽對照表</span></a>
+    <a class="nav-link ${page === 'backtest' ? 'active' : ''}" href="?page=backtest"><span class="nav-icon">${ICONS.replay()}</span><span class="nav-name">跟單回測</span></a>
     <a class="nav-link ${page === 'guide' ? 'active' : ''}" href="?page=guide"><span class="nav-icon">${ICONS.shield()}</span><span class="nav-name">避坑指南</span></a>
     <a class="nav-link ${page === 'method' ? 'active' : ''}" href="?page=method"><span class="nav-icon">${ICONS.book()}</span><span class="nav-name">方法論與口徑</span></a>
     <a class="nav-link ${page === 'status' ? 'active' : ''}" href="?page=status"><span class="nav-icon">${ICONS.activity()}</span><span class="nav-name">資料狀態</span></a>
@@ -107,6 +109,12 @@ async function renderRoute() {
   updateLegacyLink();
 
   const { page, slug } = parseRoute();
+
+  if (page === 'backtest') {
+    document.title = '跟單回測實驗室 · 跟單帶單員統計總站';
+    await renderBacktest(main, { hub: hubData, initialSlug: slug, navigate });
+    return;
+  }
 
   if (page === 'method') {
     document.title = '方法論與指標口徑 · 跟單帶單員統計總站';

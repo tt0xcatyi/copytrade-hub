@@ -34,10 +34,22 @@ function register(canvas, cfg) {
   return ch;
 }
 
-export function renderEquityChart(canvas, series, { mode = 'cumPnL' } = {}) {
+export function renderEquityChart(canvas, series, { mode = 'cumPnL', rebase = false } = {}) {
   const p = palette();
   const labels = series.map((s) => s.d);
-  const vals = series.map((s) => (mode === 'twr' ? (s.idx != null ? (s.idx - 1) * 100 : null) : s.cumPnL));
+  let baseIdx = 1.0;
+  if (mode === 'twr' && rebase) {
+    const firstValid = series.find((s) => s.idx != null && s.idx > 0);
+    if (firstValid) {
+      // Base on index immediately prior to window's first day so day 1's own return is visible
+      baseIdx = firstValid.r != null && 1 + firstValid.r > 1e-6 ? firstValid.idx / (1 + firstValid.r) : firstValid.idx;
+    }
+  }
+  const vals = series.map((s) =>
+    mode === 'twr'
+      ? (s.idx != null && baseIdx > 0 ? ((s.idx / baseIdx) - 1) * 100 : null)
+      : s.cumPnL
+  );
 
   // Mark days with net external deposit / withdrawal events
   const depPts = series.map((s, i) => (s.flow > 0.01 ? vals[i] : null));
@@ -45,13 +57,13 @@ export function renderEquityChart(canvas, series, { mode = 'cumPnL' } = {}) {
 
   const datasets = [
     {
-      label: mode === 'twr' ? '推算累計 TWR (%)' : '官方累計盈虧 (USD)',
+      label: mode === 'twr' ? (rebase ? '區間推算 TWR (%)' : '累計推算 TWR (%)') : '官方累計盈虧 (USD)',
       data: vals,
       borderColor: p.brand,
       backgroundColor: p.brandFill,
       fill: true,
       borderWidth: 1.8,
-      pointRadius: 0,
+      pointRadius: series.length <= 14 ? 3 : 0,
       pointHoverRadius: 4,
       tension: 0.12,
     },
@@ -273,6 +285,86 @@ export function renderRollingChart(canvas, rolling) {
       scales: {
         x: { grid: { display: false }, ticks: { color: p.tick, maxTicksLimit: 8, font: { size: 11 } } },
         y: { grid: { color: p.grid }, ticks: { color: p.tick, font: { size: 11 }, callback: (v) => `${v}%` } },
+      },
+    },
+  });
+}
+
+export function renderBacktestEquityChart(canvas, labels, netSeries, grossSeries, initialCapital, { showGross = true, stopIdx = -1 } = {}) {
+  const p = palette();
+  const datasets = [
+    {
+      label: '你的模擬帳戶淨權益 (扣分潤與滑點, USD)',
+      data: netSeries,
+      borderColor: p.brand,
+      backgroundColor: p.brandFill,
+      fill: true,
+      borderWidth: 2,
+      pointRadius: labels.length <= 14 ? 3 : 0,
+      pointHoverRadius: 4,
+      tension: 0.12,
+    },
+    {
+      label: '起始本金基準線',
+      data: labels.map(() => initialCapital),
+      borderColor: p.tick,
+      borderWidth: 1,
+      borderDash: [4, 4],
+      pointRadius: 0,
+      fill: false,
+    },
+  ];
+  if (showGross && grossSeries && grossSeries.length === labels.length) {
+    datasets.push({
+      label: '未扣分潤／滑點毛權益 (USD)',
+      data: grossSeries,
+      borderColor: p.pos,
+      borderWidth: 1.3,
+      borderDash: [3, 3],
+      pointRadius: 0,
+      fill: false,
+      tension: 0.12,
+    });
+  }
+  if (stopIdx >= 0 && stopIdx < labels.length) {
+    const stopPts = labels.map((_, i) => (i === stopIdx ? netSeries[i] : null));
+    datasets.push({
+      label: '觸發自訂回撤停損線',
+      data: stopPts,
+      borderColor: p.neg,
+      backgroundColor: p.neg,
+      showLine: false,
+      pointRadius: 6,
+      pointStyle: 'crossRot',
+      borderWidth: 2,
+    });
+  }
+  return register(canvas, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { color: p.tick, boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          backgroundColor: p.surface,
+          titleColor: p.text,
+          bodyColor: p.text,
+          borderColor: p.border,
+          borderWidth: 1,
+          callbacks: {
+            label: (ctx) => `${ctx.dataset.label}: $${Number(ctx.parsed.y).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+          },
+        },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: p.tick, maxTicksLimit: 9, font: { size: 11 } } },
+        y: {
+          grid: { color: p.grid },
+          ticks: { color: p.tick, font: { size: 11 }, callback: (v) => `$${Number(v).toLocaleString('en-US')}` },
+        },
       },
     },
   });

@@ -567,7 +567,7 @@ def compute_twr_metrics(series, twr_info):
         return {
             "available": False,
             "reason": reason,
-            "twr": {k: na_metric(reason) for k in ("30D", "90D", "180D", "365D", "ALL")},
+            "twr": {k: na_metric(reason) for k in ("7D", "30D", "90D", "180D", "365D", "ALL")},
             "annualizedVol": na_metric(reason),
             "sharpe": na_metric(reason),
             "sortino": na_metric(reason),
@@ -604,6 +604,7 @@ def compute_twr_metrics(series, twr_info):
         }
 
     twr_ranges = {
+        "7D": range_twr(7),
         "30D": range_twr(30),
         "90D": range_twr(90),
         "180D": range_twr(180),
