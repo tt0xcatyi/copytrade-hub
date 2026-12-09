@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1796767441629,
+   "lastFetched": 1796789234840,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1796767441629,
-   "lastApiCount": 236
+   "lastFetched": 1796789234840,
+   "lastApiCount": 237
   }
  },
  "positions": {
@@ -5444,6 +5444,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1796712080162
+  },
+  "5312379021474109441:1182825032994906112": {
+   "id": 1796772263692,
+   "positionId": "1182825032994906112",
+   "index": "0",
+   "symbol": "SKHYNIXUSDT",
+   "type": "UM",
+   "opened": 1796772263692,
+   "closed": 1796776520777,
+   "avgCost": 947.62255486,
+   "avgClosePrice": 940.96661442,
+   "closingPnl": 37.64522034,
+   "maxOpenInterest": 6.38,
+   "closedVolume": 6.38,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796776520777,
+   "leverage": "20",
+   "roi": "0.12453280",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1796789234840
   }
  }
 }
