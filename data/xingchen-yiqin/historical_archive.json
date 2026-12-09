@@ -5,15 +5,15 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796810560843,
+   "lastFetched": 1796832566545,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796810560843,
-   "lastApiCount": 133
+   "lastFetched": 1796832566545,
+   "lastApiCount": 134
   }
  },
  "positions": {
@@ -3282,6 +3282,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1796431932187
+  },
+  "4788776444236355328:1182997660001792000": {
+   "id": 1796813421178,
+   "positionId": "1182997660001792000",
+   "index": "0",
+   "symbol": "EDENUSDT",
+   "type": "UM",
+   "opened": 1796813421178,
+   "closed": 1796821660385,
+   "avgCost": 0.12228043,
+   "avgClosePrice": 0.11623622,
+   "closingPnl": 179.72406332,
+   "maxOpenInterest": 29950.0,
+   "closedVolume": 29950.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796821660385,
+   "leverage": "5",
+   "roi": "0.24537056",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1796832566545
   }
  }
 }

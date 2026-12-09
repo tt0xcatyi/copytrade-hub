@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796810520678,
+   "lastFetched": 1796832525143,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796810520678,
-   "lastApiCount": 203
+   "lastFetched": 1796832525143,
+   "lastApiCount": 204
   }
  },
  "positions": {
@@ -5054,29 +5054,6 @@
    "source": "current",
    "firstArchived": 1796791364508
   },
-  "5152672783936404993:1182898171052834816": {
-   "id": 1796789701164,
-   "positionId": "1182898171052834816",
-   "index": "0",
-   "symbol": "ETHUSDT",
-   "type": "UM",
-   "opened": 1796789701164,
-   "closed": null,
-   "avgCost": 1420.0,
-   "avgClosePrice": 1441.94,
-   "closingPnl": 10.93682198,
-   "maxOpenInterest": 1.056,
-   "closedVolume": 0.528,
-   "isolated": "Cross",
-   "side": "Long",
-   "status": "Partially Closed",
-   "updateTime": 1796805228570,
-   "leverage": "20",
-   "roi": "0.26727336",
-   "portfolioId": "5152672783936404993",
-   "source": "current",
-   "firstArchived": 1796810520678
-  },
   "5152672783936404993:1182982944832110592": {
    "id": 1796809912808,
    "positionId": "1182982944832110592",
@@ -5099,6 +5076,52 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1796810520678
+  },
+  "5152672783936404993:1182898171052834816": {
+   "id": 1796789701164,
+   "positionId": "1182898171052834816",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1796789701164,
+   "closed": 1796814855388,
+   "avgCost": 1420.0,
+   "avgClosePrice": 1444.615,
+   "closingPnl": 24.96385742,
+   "maxOpenInterest": 1.056,
+   "closedVolume": 1.056,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796814855388,
+   "leverage": "20",
+   "roi": "0.33295797",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796810520678
+  },
+  "5152672783936404993:1182941751389732864": {
+   "id": 1796800091526,
+   "positionId": "1182941751389732864",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796800091526,
+   "closed": 1796827910511,
+   "avgCost": 48000.0,
+   "avgClosePrice": 50500.0,
+   "closingPnl": -103.84297417,
+   "maxOpenInterest": 0.041,
+   "closedVolume": 0.041,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1796827910511,
+   "leverage": "20",
+   "roi": "-1.05531477",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1796832525143
   }
  }
 }
