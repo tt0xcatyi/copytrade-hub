@@ -12,14 +12,14 @@
    "nickname": "发烧好了呢",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796832399754,
+   "lastFetched": 1796846125684,
    "lastApiCount": 9
   },
   "5271501457743196416:current": {
    "nickname": "发烧好了呢",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796832399754,
+   "lastFetched": 1796846125684,
    "lastApiCount": 37
   }
  },
@@ -1077,7 +1077,7 @@
    "status": "Partially Closed",
    "updateTime": 1796823024210,
    "leverage": "10",
-   "roi": "0.27238576",
+   "roi": "0.26760907",
    "portfolioId": "5271501457743196416",
    "source": "current",
    "firstArchived": 1796832399754

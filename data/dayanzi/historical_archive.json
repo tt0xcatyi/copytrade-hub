@@ -5,15 +5,15 @@
    "nickname": "嘻嘻哈哈大燕子",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1796832579074,
+   "lastFetched": 1796846284769,
    "lastApiCount": 1
   },
   "5307107724779341056:current": {
    "nickname": "嘻嘻哈哈大燕子",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1796832579074,
-   "lastApiCount": 35
+   "lastFetched": 1796846284769,
+   "lastApiCount": 37
   }
  },
  "positions": {
@@ -844,6 +844,52 @@
    "portfolioId": "5307107724779341056",
    "source": "current",
    "firstArchived": 1796746040368
+  },
+  "5307107724779341056:1183122406222131200": {
+   "id": 1796843162994,
+   "positionId": "1183122406222131200",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1796843162994,
+   "closed": 1796845149896,
+   "avgCost": 1483.65,
+   "avgClosePrice": 1490.0,
+   "closingPnl": 79.48269941,
+   "maxOpenInterest": 14.968,
+   "closedVolume": 14.968,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796845149896,
+   "leverage": "10",
+   "roi": "0.03579129",
+   "portfolioId": "5307107724779341056",
+   "source": "current",
+   "firstArchived": 1796846284769
+  },
+  "5307107724779341056:1183122293860921344": {
+   "id": 1796843136205,
+   "positionId": "1183122293860921344",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1796843136205,
+   "closed": 1796845152825,
+   "avgCost": 49896.3,
+   "avgClosePrice": 50000.0,
+   "closingPnl": 41.86037,
+   "maxOpenInterest": 0.5,
+   "closedVolume": 0.5,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796845152824,
+   "leverage": "9",
+   "roi": "0.01510105",
+   "portfolioId": "5307107724779341056",
+   "source": "current",
+   "firstArchived": 1796846284769
   }
  }
 }
