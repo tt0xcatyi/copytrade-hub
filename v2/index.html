@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟單帶單員研究統計總站 · v2</title>
+<meta name="description" content="機構研究口徑的幣安與 Bitunix 跟單帶單員公開資料統計：TWR 驗證重建、水下回撤、槓桿集中度、扛單辨識與歷史回放">
+<link rel="stylesheet" href="css/v2.css">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('cth_v2_theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+<script defer src="vendor/chart.umd.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn mobile-only" id="menuBtn" aria-label="開啟導覽選單" type="button"></button>
+    <a class="brand" href="./" id="brandLink">
+      <span class="brand-mark" id="brandIcon"></span>
+      <span class="brand-text">
+        <span class="brand-title">跟單帶單員統計總站</span>
+        <span class="brand-sub">機構研究口徑 · v2 平行預覽版</span>
+      </span>
+    </a>
+  </div>
+  <div class="topbar-right">
+    <a class="status-pill" href="?page=status" id="freshnessPill" title="檢視各帶單員資料新鮮度與抓取狀態">
+      <span class="status-dot" id="freshnessDot"></span>
+      <span id="freshnessText">載入中…</span>
+    </a>
+    <a class="ext-btn" id="extExchangeBtn" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+    <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切換淺色／深色主題" title="切換淺色／深色主題"></button>
+    <a class="v1-link" id="legacyLink" href="../" title="切回舊版介面 (v1)">舊版 v1</a>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="帶單員與研究頁面導覽">
+    <div class="sidebar-search-wrap">
+      <span class="search-icon" id="searchIcon"></span>
+      <input type="search" id="traderSearch" class="sidebar-search" placeholder="搜尋帶單員名稱或代碼…" autocomplete="off" aria-label="搜尋帶單員">
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+  </aside>
+
+  <div class="main-wrap">
+    <main class="main" id="main" tabindex="-1">
+      <div class="loading-box">正在載入正規化研究資料…</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-disclaimer" id="footerDisclaimer">本頁所有數字與判斷僅為公開資料整理，不構成投資建議。日頻資料無法觀察日內回撤與強平風險。</span>
+        <span class="footer-meta" id="footerMeta">資料更新時間：—</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+</body>
+</html>

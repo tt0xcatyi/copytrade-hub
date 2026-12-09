@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>跟單帶單員績效總站</title>
 <meta name="description" content="幣安與 Bitunix 帶單員跟單績效統計總站：一站切換所有帶單員，月度報告與跟單試算">
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('ui') === '2') {
+    qs.delete('ui');
+    var q = qs.toString();
+    location.replace('v2/' + (q ? '?' + q : '') + (location.hash || ''));
+  }
+})();
+</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/hub.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -22,6 +32,7 @@
     <span class="hbadge" id="rangeBadge">—</span>
   </div>
   <div class="hright">
+    <a class="bn-btn" href="v2/" title="切換至 v2 機構研究報告新版（平行預覽）">預覽新版 v2 →</a>
     <span class="pill" id="updatedPill"><span class="dot"></span>最後更新：—</span>
     <a class="bn-btn" id="bnBtn" target="_blank" rel="noopener" href="https://www.binance.com/zh-TC/copy-trading" style="display:none">幣安帶單頁 ↗</a>
   </div>

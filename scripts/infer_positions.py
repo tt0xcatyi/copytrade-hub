@@ -11,6 +11,7 @@ Method: per (symbol, positionSide) replay fills with average-cost accounting fro
 position is known to be flat (an All Closed time or the open time of a Partially Closed row) inside the window.
 Validated against Eth孫滿倉's copy positions on 2026-12-02/03 (entries within ~0.1%).
 """
+from datetime import datetime, timezone
 import json
 import os
 import time
@@ -18,7 +19,54 @@ import urllib.request
 
 MARK_URLS = ["https://www.binance.com/fapi/v1/premiumIndex", "https://fapi.binance.com/fapi/v1/premiumIndex"]
 ORDER_URL = "https://www.binance.com/bapi/futures/v1/friendly/future/copy-trade/lead-portfolio/order-history"
-SNAP_KEEP = 2000  # ~5 months of 2-hourly snapshots
+SNAP_KEEP = 2000  # hot file cap; older snapshots are offloaded merge-only into snapshots_archive/<YYYY-MM>.json (never deleted)
+
+
+def _archive_overflow_snapshots(data_dir, overflow):
+    """Merge-only archival of snapshots exceeding SNAP_KEEP into data/<slug>/snapshots_archive/<YYYY-MM>.json."""
+    if not overflow:
+        return
+    arch_dir = os.path.join(data_dir, "snapshots_archive")
+    os.makedirs(arch_dir, exist_ok=True)
+    by_month = {}
+    for s in overflow:
+        ts = s.get("t") or s.get("te") or 0
+        ym = datetime.fromtimestamp(ts / 1000, timezone.utc).strftime("%Y-%m") if ts else "unknown"
+        by_month.setdefault(ym, []).append(s)
+    for ym, rows in by_month.items():
+        path = os.path.join(arch_dir, f"{ym}.json")
+        existing = {"note": "Merge-only monthly archive of historical position snapshots. Rows are never removed.", "snapshots": []}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        by_t = {s.get("t"): s for s in existing.get("snapshots") or [] if s.get("t") is not None}
+        for s in rows:
+            t_key = s.get("t")
+            if t_key is not None:
+                by_t[t_key] = s
+        existing["snapshots"] = sorted(by_t.values(), key=lambda x: x.get("t") or 0)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(existing, fh, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, path)
+
+
+def append_snapshot(data_dir, note, snap_obj):
+    """Append a snapshot without ever losing history; overflow moves merge-only into snapshots_archive/."""
+    sp = os.path.join(data_dir, "positions_snapshots.json")
+    snaps = {"note": note, "snapshots": []}
+    if os.path.exists(sp):
+        with open(sp, encoding="utf-8") as fh:
+            snaps = json.load(fh)
+    snaps.setdefault("snapshots", []).append(snap_obj)
+    if len(snaps["snapshots"]) > SNAP_KEEP:
+        overflow = snaps["snapshots"][:-SNAP_KEEP]
+        _archive_overflow_snapshots(data_dir, overflow)
+        snaps["snapshots"] = snaps["snapshots"][-SNAP_KEEP:]
+    with open(sp + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(snaps, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(sp + ".tmp", sp)
+    return snaps
 
 
 def _post(url, body, headers):
@@ -233,21 +281,16 @@ def infer(slug, pid, data_dir, headers, pos_rows, detail, now_ms, eq_ms=None):
     inferred = {"generatedAt": now_ms, "windowStart": W, "ordersArchived": len(arch["orders"]), "ordersAddedThisRun": added,
                 "apiOrderTotal": total, "ordersStale": stale, "state": state, "positions": out, "summary": summary,
                 "lastTradeTime": detail.get("lastTradeTime")}
-    # snapshot archive (merge-only, capped) so changes can be tracked over time
-    sp = os.path.join(data_dir, "positions_snapshots.json")
-    snaps = {"note": "2-hourly snapshots of inferred positions (推算持倉).", "snapshots": []}
-    if os.path.exists(sp):
-        with open(sp, encoding="utf-8") as fh:
-            snaps = json.load(fh)
-    snaps["snapshots"].append({"t": now_ms, "te": eq_ms or now_ms, "state": state, "marginBalance": mb, "ltt": detail.get("lastTradeTime"),
-                               "stale": bool(stale),
-                               "mk": {r["symbol"]: r["mark"] for r in out if r.get("mark")},
-                               "ub": {f'{r["symbol"]}|{r["side"]}': r.get("maxOpenInterest") for r in out if not r.get("qty") and r.get("maxOpenInterest")},
-                               "pos": [[r["symbol"], r["side"], r.get("qty"), round(r["entry"], 8) if r.get("entry") else None, r["confidence"], r.get("upnl")] for r in out]})
-    snaps["snapshots"] = snaps["snapshots"][-SNAP_KEEP:]
-    with open(sp + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump(snaps, fh, ensure_ascii=False, separators=(",", ":"))
-    os.replace(sp + ".tmp", sp)
+    # snapshot archive (merge-only; overflow offloaded to snapshots_archive/<YYYY-MM>.json, never deleted)
+    snaps = append_snapshot(
+        data_dir,
+        "2-hourly snapshots of inferred positions (推算持倉).",
+        {"t": now_ms, "te": eq_ms or now_ms, "state": state, "marginBalance": mb, "ltt": detail.get("lastTradeTime"),
+         "stale": bool(stale),
+         "mk": {r["symbol"]: r["mark"] for r in out if r.get("mark")},
+         "ub": {f'{r["symbol"]}|{r["side"]}': r.get("maxOpenInterest") for r in out if not r.get("qty") and r.get("maxOpenInterest")},
+         "pos": [[r["symbol"], r["side"], r.get("qty"), round(r["entry"], 8) if r.get("entry") else None, r["confidence"], r.get("upnl")] for r in out]},
+    )
     # changes vs previous snapshot
     if len(snaps["snapshots"]) >= 2:
         prev = {(p[0], p[1]) for p in snaps["snapshots"][-2]["pos"]}
@@ -285,15 +328,10 @@ def snapshot_real(slug, pid, data_dir, headers, detail, opens, now_ms, eq_ms=Non
         except (TypeError, ValueError, KeyError):
             continue
     mb = float(detail.get("marginBalance") or 0)
-    sp = os.path.join(data_dir, "positions_snapshots.json")
-    snaps = {"note": "2-hourly snapshots (equity + open positions).", "snapshots": []}
-    if os.path.exists(sp):
-        with open(sp, encoding="utf-8") as fh:
-            snaps = json.load(fh)
-    snaps["snapshots"].append({"t": now_ms, "te": eq_ms or now_ms, "state": "real" if pos else "real_flat", "marginBalance": mb,
-                               "ltt": detail.get("lastTradeTime"), "stale": bool(stale), "mk": mk, "ub": {}, "pos": pos})
-    snaps["snapshots"] = snaps["snapshots"][-SNAP_KEEP:]
-    with open(sp + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump(snaps, fh, ensure_ascii=False, separators=(",", ":"))
-    os.replace(sp + ".tmp", sp)
+    append_snapshot(
+        data_dir,
+        "2-hourly snapshots (equity + open positions).",
+        {"t": now_ms, "te": eq_ms or now_ms, "state": "real" if pos else "real_flat", "marginBalance": mb,
+         "ltt": detail.get("lastTradeTime"), "stale": bool(stale), "mk": mk, "ub": {}, "pos": pos},
+    )
     print(f"[{slug}] snapshot(real) equity={mb:.0f} positions={len(pos)} orders_stale={bool(stale)}")

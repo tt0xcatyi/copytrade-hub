@@ -3,6 +3,10 @@
 一個網站整合所有幣安跟單帶單員的績效統計，可直接切換每一位帶單員。
 
 - 網站：https://tt0xcatyi.github.io/copytrade-hub/
+- **v2 機構研究報告新版（平行預覽）**：`v2/` 或 `/?ui=2`（完整保留舊版於根目錄，驗收確認後即可切換主入口）。
+  - 路由完整相容：`?t=<slug>`、`#overview`、`#risk`、`#trades`、`#positions`、`#flows`、`#kangdan`、`#copiers`、`#replay`（相容舊 `#sim`）、`#review`、`#disclosure`、`#m-YYYY-MM`、`?page=guide`、`?page=method`、`?page=status`。
+  - 採用原生 ES Modules（無 bundler）＋本地化 Chart.js `4.4.1`（`v2/vendor/chart.umd.min.js`）＋淺色／深色主題切換，直接讀取正規化 `data/metrics_hub.json` 與 `data/<slug>/metrics.json`。
+  - 新增 `scripts/metrics.py`（日頻 Modified Dietz TWR 重建與驗證閘門、Sharpe/Sortino/Calmar、水下回撤事件、滾動 30D、獲利與持倉集中度 HHI、尾端風險、Wilson 95% 勝率區間、歷史回放），並以 `tests/test_metrics.py` 與 `scripts/ci_guard.py` 把關歸檔只增不刪與評價規範。
 - 首頁 = 全部帶單員總覽（卡片 + 可排序對照表：ROI、MDD、勝率、盈虧、跟單人數、分潤…）
 - 單一帶單員：`?t=<slug>`，例如 `https://tt0xcatyi.github.io/copytrade-hub/?t=btcstar`（也接受 `#btcstar`，會自動轉成 `?t=`）。
   頁內路由沿用原模板：`#overview`、`#sim`（跟單試算）、`#m-2026-11`（月報）。可直接加書籤。
@@ -48,18 +52,20 @@
 
 ```markdown
 ---
-date: 2026-12-05
-summary: 一句話總評
+date: 2026-12-08
+summary: 一句話總評（可用 {{profile.activeDays}} 等佔位符動態插值）
 ---
-## 優點
+## 特徵與觀察
 - ...
 ## 風險
 - ...
-## 適合誰／跟單建議
+## 扛單檢查
+- ...
+## 適用情境與風險說明
 - ...
 ```
 
-- 規則：只評這位帶單員自己，不和其他帶單員比較、不排名、不提其他帳號。頁面會自動加上「評價日期」與「不構成投資建議」。
+- 規則：只評這位帶單員自己，不和其他帶單員比較、不排名、不提其他帳號，且不得包含部位大小、槓桿上限或止損建議。動態數據以 `{{...}}` 由 `metrics.json -> reviewVars` 即時插值，由 `scripts/ci_guard.py` 自動驗證。頁面會自動加上「評價日期」與「不構成投資建議」。
 - 新增帶單員時，順手加一個 `reviews/<slug>.md` 即可，無需改程式；數據變化大時更新內容與 `date`。
 
 ## 推算持倉（帶單員隱藏倉位時）
