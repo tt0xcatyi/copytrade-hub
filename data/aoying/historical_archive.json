@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1796940099089,
+   "lastFetched": 1796958100302,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1796940099089,
-   "lastApiCount": 108
+   "lastFetched": 1796958100302,
+   "lastApiCount": 109
   }
  },
  "positions": {
@@ -2622,6 +2622,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796702469709
+  },
+  "5075281354358777856:1182692338138972160": {
+   "id": 1796740626773,
+   "positionId": "1182692338138972160",
+   "index": "0",
+   "symbol": "NVDAUSDT",
+   "type": "UM",
+   "opened": 1796740626773,
+   "closed": 1796953899947,
+   "avgCost": 132.74851679,
+   "avgClosePrice": 123.46908299,
+   "closingPnl": -274686.55032974,
+   "maxOpenInterest": 29013.28,
+   "closedVolume": 29013.28,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796953899947,
+   "leverage": "3",
+   "roi": "-0.21395978",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1796958100302
   }
  }
 }
