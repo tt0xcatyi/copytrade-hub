@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1796961922893,
+   "lastFetched": 1797020945202,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1796961922893,
-   "lastApiCount": 204
+   "lastFetched": 1797020945202,
+   "lastApiCount": 205
   }
  },
  "positions": {
@@ -5122,6 +5122,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1796832525143
+  },
+  "5152672783936404993:1183664096660176896": {
+   "id": 1796972312059,
+   "positionId": "1183664096660176896",
+   "index": "0",
+   "symbol": "TRUSTUSDT",
+   "type": "UM",
+   "opened": 1796972312059,
+   "closed": 1796980539996,
+   "avgCost": 0.07215729,
+   "avgClosePrice": 0.07846252,
+   "closingPnl": 59.95435244,
+   "maxOpenInterest": 9701.0,
+   "closedVolume": 9701.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1796980539995,
+   "leverage": "5",
+   "roi": "0.42824668",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1797020945202
   }
  }
 }
