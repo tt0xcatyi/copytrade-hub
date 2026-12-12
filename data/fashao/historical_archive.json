@@ -12,14 +12,14 @@
    "nickname": "发烧好了呢",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797020829461,
+   "lastFetched": 1797048346648,
    "lastApiCount": 9
   },
   "5271501457743196416:current": {
    "nickname": "发烧好了呢",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797020829461,
+   "lastFetched": 1797048346648,
    "lastApiCount": 46
   }
  },
@@ -1276,7 +1276,7 @@
    "closed": null,
    "avgCost": 46770.89527173,
    "avgClosePrice": 46873.6,
-   "closingPnl": -119.14735626,
+   "closingPnl": -118.73849063,
    "maxOpenInterest": 8.0,
    "closedVolume": 1.0,
    "isolated": "Cross",
@@ -1284,7 +1284,7 @@
    "status": "Partially Closed",
    "updateTime": 1797003978439,
    "leverage": "75",
-   "roi": "-0.41288040",
+   "roi": "0.99640866",
    "portfolioId": "5271501457743196416",
    "source": "current",
    "firstArchived": 1797020829461

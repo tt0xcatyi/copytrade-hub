@@ -19,14 +19,14 @@
    "nickname": "鎏渊",
    "source": "history",
    "closeLeadCount": 6,
-   "lastFetched": 1797020764541,
+   "lastFetched": 1797048284586,
    "lastApiCount": 0
   },
   "5108371059752839168:current": {
    "nickname": "鎏渊",
    "source": "current",
    "closeLeadCount": 6,
-   "lastFetched": 1797020764541,
+   "lastFetched": 1797048284586,
    "lastApiCount": 15
   }
  },
@@ -248,7 +248,7 @@
    "closed": null,
    "avgCost": 1090.40540541,
    "avgClosePrice": 1203.24911969,
-   "closingPnl": 25539.39841624,
+   "closingPnl": 25611.10584339,
    "maxOpenInterest": 1100.0,
    "closedVolume": 850.0,
    "isolated": "Cross",
@@ -256,7 +256,7 @@
    "status": "Partially Closed",
    "updateTime": 1796092053819,
    "leverage": "19",
-   "roi": "3.22342483",
+   "roi": "2.89964783",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -294,7 +294,7 @@
    "closed": null,
    "avgCost": 1756.53846154,
    "avgClosePrice": 1512.11977587,
-   "closingPnl": 465009.24162765,
+   "closingPnl": 465017.26413158,
    "maxOpenInterest": 850.0,
    "closedVolume": 1250.0,
    "isolated": "Cross",
@@ -302,7 +302,7 @@
    "status": "Partially Closed",
    "updateTime": 1796827153061,
    "leverage": "44",
-   "roi": "7.82948281",
+   "roi": "7.61561660",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -317,7 +317,7 @@
    "closed": null,
    "avgCost": 71940.17449664,
    "avgClosePrice": 64669.61811849,
-   "closingPnl": 1351519.71737915,
+   "closingPnl": 1351518.14016827,
    "maxOpenInterest": 85.0,
    "closedVolume": 119.0,
    "isolated": "Cross",
@@ -325,7 +325,7 @@
    "status": "Partially Closed",
    "updateTime": 1796836301191,
    "leverage": "49",
-   "roi": "9.62129073",
+   "roi": "9.45747319",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -371,7 +371,7 @@
    "status": "Partially Closed",
    "updateTime": 1796943622050,
    "leverage": "14",
-   "roi": "-0.16575444",
+   "roi": "0.03597878",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
