@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797048426351,
+   "lastFetched": 1797069452617,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797048426351,
-   "lastApiCount": 252
+   "lastFetched": 1797069452617,
+   "lastApiCount": 253
   }
  },
  "positions": {
@@ -5812,6 +5812,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797020909713
+  },
+  "5312379021474109441:1183979983322341376": {
+   "id": 1797047625308,
+   "positionId": "1183979983322341376",
+   "index": "0",
+   "symbol": "ZECUSDT",
+   "type": "UM",
+   "opened": 1797047625308,
+   "closed": 1797053339585,
+   "avgCost": 728.05536859,
+   "avgClosePrice": 739.76637249,
+   "closingPnl": 73.26111882,
+   "maxOpenInterest": 6.674,
+   "closedVolume": 6.674,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797053339585,
+   "leverage": "20",
+   "roi": "0.30154555",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797069452617
   }
  }
 }
