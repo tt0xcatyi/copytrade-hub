@@ -5,15 +5,15 @@
    "nickname": "嘻嘻哈哈大燕子",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797264189300,
+   "lastFetched": 1797285581214,
    "lastApiCount": 1
   },
   "5307107724779341056:current": {
    "nickname": "嘻嘻哈哈大燕子",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797264189300,
-   "lastApiCount": 40
+   "lastFetched": 1797285581214,
+   "lastApiCount": 41
   }
  },
  "positions": {
@@ -959,6 +959,29 @@
    "portfolioId": "5307107724779341056",
    "source": "current",
    "firstArchived": 1797020995435
+  },
+  "5307107724779341056:1184881887708770304": {
+   "id": 1797262656070,
+   "positionId": "1184881887708770304",
+   "index": "0",
+   "symbol": "SNDKUSDT",
+   "type": "UM",
+   "opened": 1797262656070,
+   "closed": 1797264506767,
+   "avgCost": 90.40333333,
+   "avgClosePrice": 90.5,
+   "closingPnl": 4.35,
+   "maxOpenInterest": 45.0,
+   "closedVolume": 45.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797264506767,
+   "leverage": "10",
+   "roi": "0.01069282",
+   "portfolioId": "5307107724779341056",
+   "source": "current",
+   "firstArchived": 1797285581214
   }
  }
 }
