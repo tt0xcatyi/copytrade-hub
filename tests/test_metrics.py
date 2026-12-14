@@ -154,11 +154,26 @@ class TestLiveInvariantsAndHistoricalFacts(unittest.TestCase):
                     self.assertNotIn("retPct", mo)
 
     def test_aoying_historical_negative_path_degrades(self):
-        """aoying has an immutable historical intraday negative equity path and must degrade."""
-        m = self._run_one("aoying")
-        self.assertEqual(m["quality"]["twrStatus"], "failed")
-        self.assertFalse(m["twrMetrics"]["available"])
-        self.assertLess(m["quality"]["diagnostics"]["minEquity"], 0)
+        """A negative reconstructed equity path must fail the TWR gate.
+
+        Live aoying minEquity changes on every fetch, so this uses the fixed
+        fixture tests/fixtures/negative_equity_path.json (expected minEquity -2100)
+        instead of data/aoying.
+        """
+        path = os.path.join(ROOT, "tests", "fixtures", "negative_equity_path.json")
+        with open(path, encoding="utf-8") as fh:
+            fixture = json.load(fh)
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "transfers.json"), "w", encoding="utf-8") as fh:
+                json.dump(fixture["transfers"], fh)
+            series, info = metrics.build_binance_series(
+                {"pid": fixture["pid"]}, fixture["data"], tmp
+            )
+        tw = metrics.compute_twr_metrics(series, info)
+        self.assertEqual(info["twrStatus"], "failed")
+        self.assertFalse(tw["available"])
+        self.assertEqual(info["diagnostics"]["minEquity"], fixture["expectedMinEquity"])
+        self.assertLess(info["diagnostics"]["minEquity"], 0)
 
     def test_sky_historical_transfers_truncation_degrades(self):
         """sky already has >=500 archived transfers and must stay flagged truncated and degraded."""
