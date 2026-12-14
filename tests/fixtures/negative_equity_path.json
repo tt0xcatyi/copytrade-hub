@@ -1,0 +1,38 @@
+{
+  "note": "Fixed Binance daily reconstruction. Backward equity is E[i] = E[i+1] - dPnL[i] - flow[i], and minEquity is min(E[1:]). Day 2026-10-01 invests 1000 with cumPnL 0; day 2026-10-02 deposits 2000 while cumPnL rises to 500; ending margin balance is 400. That yields end-of-day equities -2100 then 400, so minEquity is -2100 and the TWR gate must fail.",
+  "expectedMinEquity": -2100.0,
+  "pid": "fixture-neg",
+  "data": {
+    "generatedAt": 1790964000000,
+    "lead": {
+      "detail": {
+        "startTime": 1790812800000,
+        "marginBalance": "400.0"
+      },
+      "charts": {
+        "PNL_365D": [
+          [1790812800000, 0.0],
+          [1790899200000, 500.0]
+        ]
+      }
+    }
+  },
+  "transfers": {
+    "rows": {
+      "k1": {
+        "acct": "fixture-neg",
+        "time": 1790812860000,
+        "transType": "LEAD_INVEST",
+        "coin": "USDT",
+        "amount": "1000.0"
+      },
+      "k2": {
+        "acct": "fixture-neg",
+        "time": 1790942400000,
+        "transType": "LEAD_DEPOSIT",
+        "coin": "USDT",
+        "amount": "2000.0"
+      }
+    }
+  }
+}
