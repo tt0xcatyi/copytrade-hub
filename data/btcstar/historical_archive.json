@@ -19,15 +19,15 @@
    "nickname": "Btc星辰",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797242353168,
+   "lastFetched": 1797263926740,
    "lastApiCount": 0
   },
   "4751838302089254401:current": {
    "nickname": "Btc星辰",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797242353168,
-   "lastApiCount": 24
+   "lastFetched": 1797263926740,
+   "lastApiCount": 25
   }
  },
  "positions": {
@@ -582,6 +582,29 @@
    "portfolioId": "4751838302089254401",
    "source": "current",
    "firstArchived": 1796623017102
+  },
+  "4751838302089254401:1184869045584375808": {
+   "id": 1797259594269,
+   "positionId": "1184869045584375808",
+   "index": "0",
+   "symbol": "MUUSDT",
+   "type": "UM",
+   "opened": 1797259594269,
+   "closed": 1797263283250,
+   "avgCost": 801.07,
+   "avgClosePrice": 789.59,
+   "closingPnl": 1148.0,
+   "maxOpenInterest": 100.0,
+   "closedVolume": 100.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797263283250,
+   "leverage": "10",
+   "roi": "0.14330832",
+   "portfolioId": "4751838302089254401",
+   "source": "current",
+   "firstArchived": 1797263926740
   }
  }
 }
