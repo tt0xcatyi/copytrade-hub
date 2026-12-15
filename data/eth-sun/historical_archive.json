@@ -19,14 +19,14 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1797285445200,
+   "lastFetched": 1797307257009,
    "lastApiCount": 0
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1797285445200,
+   "lastFetched": 1797307257009,
    "lastApiCount": 107
   },
   "5309139702588308225:history": {
@@ -3488,29 +3488,6 @@
    "source": "current",
    "firstArchived": 1796875538455
   },
-  "5221328836951983617:1183187279625498624": {
-   "id": 1796858630019,
-   "positionId": "1183187279625498624",
-   "index": "0",
-   "symbol": "ETHUSDT",
-   "type": "UM",
-   "opened": 1796858630019,
-   "closed": null,
-   "avgCost": 1469.71611743,
-   "avgClosePrice": 1485.72,
-   "closingPnl": 3.88143427,
-   "maxOpenInterest": 9.39,
-   "closedVolume": 2.311,
-   "isolated": "Cross",
-   "side": "Long",
-   "status": "Partially Closed",
-   "updateTime": 1797250489052,
-   "leverage": "20",
-   "roi": "-0.46818889",
-   "portfolioId": "5221328836951983617",
-   "source": "current",
-   "firstArchived": 1797177942371
-  },
   "5221328836951983617:1183189669435060224": {
    "id": 1796859199794,
    "positionId": "1183189669435060224",
@@ -3521,7 +3498,7 @@
    "closed": null,
    "avgCost": 927.44709736,
    "avgClosePrice": 931.7703,
-   "closingPnl": -2.00371524,
+   "closingPnl": -13.47806854,
    "maxOpenInterest": 27.32,
    "closedVolume": 4.0,
    "isolated": "Cross",
@@ -3529,10 +3506,33 @@
    "status": "Partially Closed",
    "updateTime": 1797259973121,
    "leverage": "20",
-   "roi": "-0.61490122",
+   "roi": "-1.46770245",
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1797264048940
+  },
+  "5221328836951983617:1183187279625498624": {
+   "id": 1796858630019,
+   "positionId": "1183187279625498624",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1796858630019,
+   "closed": null,
+   "avgCost": 1438.0062939,
+   "avgClosePrice": 1485.72,
+   "closingPnl": 0.75929009,
+   "maxOpenInterest": 18.39,
+   "closedVolume": 2.311,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1797287799219,
+   "leverage": "20",
+   "roi": "-0.64958860",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1797177942371
   }
  }
 }
