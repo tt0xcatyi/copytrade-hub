@@ -5,15 +5,15 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1797319243866,
+   "lastFetched": 1797329237376,
    "lastApiCount": 6
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1797319243866,
-   "lastApiCount": 299
+   "lastFetched": 1797329237376,
+   "lastApiCount": 300
   }
  },
  "positions": {
@@ -7077,6 +7077,29 @@
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1796431693273
+  },
+  "5219911688676500225:1185116790438498304": {
+   "id": 1797318661245,
+   "positionId": "1185116790438498304",
+   "index": "0",
+   "symbol": "OUSDT",
+   "type": "UM",
+   "opened": 1797318661245,
+   "closed": 1797328603017,
+   "avgCost": 1.1750119,
+   "avgClosePrice": 1.143575,
+   "closingPnl": 2.58059006,
+   "maxOpenInterest": 84.0,
+   "closedVolume": 84.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797328603017,
+   "leverage": "4",
+   "roi": "0.10458212",
+   "portfolioId": "5219911688676500225",
+   "source": "current",
+   "firstArchived": 1797329237376
   }
  }
 }
