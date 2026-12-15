@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797307305988,
+   "lastFetched": 1797319220703,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797307305988,
-   "lastApiCount": 267
+   "lastFetched": 1797319220703,
+   "lastApiCount": 268
   }
  },
  "positions": {
@@ -6157,6 +6157,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797285491405
+  },
+  "5312379021474109441:1185071168820469760": {
+   "id": 1797307784204,
+   "positionId": "1185071168820469760",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1797307784204,
+   "closed": 1797311670581,
+   "avgCost": 44749.4,
+   "avgClosePrice": 44806.3,
+   "closingPnl": 0.95764985,
+   "maxOpenInterest": 0.079,
+   "closedVolume": 0.079,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797311670580,
+   "leverage": "20",
+   "roi": "0.00541779",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797319220703
   }
  }
 }
