@@ -5,15 +5,15 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1797329237376,
+   "lastFetched": 1797350764104,
    "lastApiCount": 6
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1797329237376,
-   "lastApiCount": 300
+   "lastFetched": 1797350764104,
+   "lastApiCount": 302
   }
  },
  "positions": {
@@ -7100,6 +7100,52 @@
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1797329237376
+  },
+  "5219911688676500225:1185097109564559360": {
+   "id": 1797313968959,
+   "positionId": "1185097109564559360",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797313968959,
+   "closed": 1797341403934,
+   "avgCost": 31.47,
+   "avgClosePrice": 32.41,
+   "closingPnl": 14.68230081,
+   "maxOpenInterest": 15.81,
+   "closedVolume": 15.81,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797341403934,
+   "leverage": "3",
+   "roi": "0.08852924",
+   "portfolioId": "5219911688676500225",
+   "source": "current",
+   "firstArchived": 1797350764104
+  },
+  "5219911688676500225:1185212195520122880": {
+   "id": 1797341407589,
+   "positionId": "1185212195520122880",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797341407589,
+   "closed": 1797345067686,
+   "avgCost": 32.01691469,
+   "avgClosePrice": 33.01,
+   "closingPnl": 15.30266148,
+   "maxOpenInterest": 15.59,
+   "closedVolume": 15.59,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797345067685,
+   "leverage": "3",
+   "roi": "0.09197348",
+   "portfolioId": "5219911688676500225",
+   "source": "current",
+   "firstArchived": 1797350764104
   }
  }
 }
