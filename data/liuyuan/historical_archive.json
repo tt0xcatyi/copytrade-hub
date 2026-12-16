@@ -19,14 +19,14 @@
    "nickname": "鎏渊",
    "source": "history",
    "closeLeadCount": 6,
-   "lastFetched": 1797458123312,
+   "lastFetched": 1797461562006,
    "lastApiCount": 0
   },
   "5108371059752839168:current": {
    "nickname": "鎏渊",
    "source": "current",
    "closeLeadCount": 6,
-   "lastFetched": 1797458123312,
+   "lastFetched": 1797461562006,
    "lastApiCount": 15
   }
  },
@@ -302,7 +302,7 @@
    "status": "Partially Closed",
    "updateTime": 1796943622050,
    "leverage": "14",
-   "roi": "0.90485681",
+   "roi": "0.91713390",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -325,7 +325,7 @@
    "status": "Partially Closed",
    "updateTime": 1797237044674,
    "leverage": "19",
-   "roi": "3.94178923",
+   "roi": "3.80292984",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -348,7 +348,7 @@
    "status": "Partially Closed",
    "updateTime": 1797380767936,
    "leverage": "44",
-   "roi": "8.43325337",
+   "roi": "8.43446094",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
@@ -371,7 +371,7 @@
    "status": "Partially Closed",
    "updateTime": 1797380787245,
    "leverage": "49",
-   "roi": "10.06592764",
+   "roi": "10.10342739",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
