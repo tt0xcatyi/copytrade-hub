@@ -19,14 +19,14 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1797501591925,
+   "lastFetched": 1797509968047,
    "lastApiCount": 0
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1797501591925,
+   "lastFetched": 1797509968047,
    "lastApiCount": 107
   },
   "5309139702588308225:history": {
@@ -3506,7 +3506,7 @@
    "status": "Partially Closed",
    "updateTime": 1797259973121,
    "leverage": "20",
-   "roi": "-0.09108296",
+   "roi": "-0.01931018",
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1797264048940
@@ -3520,16 +3520,16 @@
    "opened": 1796858630019,
    "closed": null,
    "avgCost": 1438.0062939,
-   "avgClosePrice": 1485.72,
-   "closingPnl": -6.72204979,
+   "avgClosePrice": 1452.37975423,
+   "closingPnl": 40.63186523,
    "maxOpenInterest": 18.39,
-   "closedVolume": 2.311,
+   "closedVolume": 8.748,
    "isolated": "Cross",
    "side": "Long",
    "status": "Partially Closed",
-   "updateTime": 1797287799219,
+   "updateTime": 1797506437727,
    "leverage": "20",
-   "roi": "-0.31732654",
+   "roi": "0.11153270",
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1797177942371
