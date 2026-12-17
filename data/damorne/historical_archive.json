@@ -5,15 +5,15 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1797523408788,
+   "lastFetched": 1797533572659,
    "lastApiCount": 6
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1797523408788,
-   "lastApiCount": 314
+   "lastFetched": 1797533572659,
+   "lastApiCount": 315
   }
  },
  "positions": {
@@ -7422,6 +7422,29 @@
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1797523408788
+  },
+  "5219911688676500225:1185962429338619904": {
+   "id": 1797520277270,
+   "positionId": "1185962429338619904",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797520277270,
+   "closed": 1797530400494,
+   "avgCost": 42.7,
+   "avgClosePrice": 44.17,
+   "closingPnl": 16.9403929,
+   "maxOpenInterest": 11.65,
+   "closedVolume": 11.65,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797530400494,
+   "leverage": "3",
+   "roi": "0.10216236",
+   "portfolioId": "5219911688676500225",
+   "source": "current",
+   "firstArchived": 1797533572659
   }
  }
 }
