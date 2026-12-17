@@ -19,15 +19,15 @@
    "nickname": "Btc星辰",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797461551046,
+   "lastFetched": 1797479939937,
    "lastApiCount": 0
   },
   "4751838302089254401:current": {
    "nickname": "Btc星辰",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797461551046,
-   "lastApiCount": 25
+   "lastFetched": 1797479939937,
+   "lastApiCount": 26
   }
  },
  "positions": {
@@ -605,6 +605,29 @@
    "portfolioId": "4751838302089254401",
    "source": "current",
    "firstArchived": 1797263926740
+  },
+  "4751838302089254401:1185610548724215808": {
+   "id": 1797436382394,
+   "positionId": "1185610548724215808",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1797436382394,
+   "closed": 1797473729939,
+   "avgCost": 1317.0,
+   "avgClosePrice": 1389.39,
+   "closingPnl": 9108.20804999,
+   "maxOpenInterest": 126.804,
+   "closedVolume": 126.804,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797473729939,
+   "leverage": "8",
+   "roi": "0.43631907",
+   "portfolioId": "4751838302089254401",
+   "source": "current",
+   "firstArchived": 1797479939937
   }
  }
 }
