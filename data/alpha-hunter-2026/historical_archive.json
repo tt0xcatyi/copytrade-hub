@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797566818812,
+   "lastFetched": 1797588071363,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797566818812,
-   "lastApiCount": 209
+   "lastFetched": 1797588071363,
+   "lastApiCount": 210
   }
  },
  "positions": {
@@ -5237,6 +5237,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1797329255219
+  },
+  "5152672783936404993:1186049933842595840": {
+   "id": 1797541139970,
+   "positionId": "1186049933842595840",
+   "index": "0",
+   "symbol": "BLESSUSDT",
+   "type": "UM",
+   "opened": 1797541139970,
+   "closed": 1797580305110,
+   "avgCost": 0.00974627,
+   "avgClosePrice": 0.01189138,
+   "closingPnl": 98.59347466,
+   "maxOpenInterest": 46182.0,
+   "closedVolume": 46182.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797580305110,
+   "leverage": "5",
+   "roi": "1.09523439",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1797588071363
   }
  }
 }
