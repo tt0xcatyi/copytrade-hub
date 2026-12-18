@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1797614469160,
+   "lastFetched": 1797629614062,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1797614469160,
-   "lastApiCount": 109
+   "lastFetched": 1797629614062,
+   "lastApiCount": 110
   }
  },
  "positions": {
@@ -2645,6 +2645,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1796958100302
+  },
+  "5075281354358777856:1183779551136284672": {
+   "id": 1796999838551,
+   "positionId": "1183779551136284672",
+   "index": "0",
+   "symbol": "ANTUSDT",
+   "type": "UM",
+   "opened": 1796999838551,
+   "closed": 1797618965317,
+   "avgCost": 115.87479547,
+   "avgClosePrice": 145.33357253,
+   "closingPnl": -740550.09685182,
+   "maxOpenInterest": 24688.37,
+   "closedVolume": 24688.37,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797618965316,
+   "leverage": "3",
+   "roi": "-0.77659448",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1797629614062
   }
  }
 }
