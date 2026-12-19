@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797703567652,
+   "lastFetched": 1797717736961,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797703567652,
-   "lastApiCount": 210
+   "lastFetched": 1797717736961,
+   "lastApiCount": 211
   }
  },
  "positions": {
@@ -5260,6 +5260,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1797588071363
+  },
+  "5152672783936404993:1186732766005313536": {
+   "id": 1797703939844,
+   "positionId": "1186732766005313536",
+   "index": "0",
+   "symbol": "MMTUSDT",
+   "type": "UM",
+   "opened": 1797703939844,
+   "closed": 1797715820487,
+   "avgCost": 0.17794583,
+   "avgClosePrice": 0.16972386,
+   "closingPnl": 56.34136776,
+   "maxOpenInterest": 5057.0,
+   "closedVolume": 7020.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797715820486,
+   "leverage": "5",
+   "roi": "0.22551346",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1797717736961
   }
  }
 }
