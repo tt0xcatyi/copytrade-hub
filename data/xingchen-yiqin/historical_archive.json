@@ -5,15 +5,15 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797782509091,
+   "lastFetched": 1797796187434,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797782509091,
-   "lastApiCount": 139
+   "lastFetched": 1797796187434,
+   "lastApiCount": 140
   }
  },
  "positions": {
@@ -3420,6 +3420,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1797048507681
+  },
+  "4788776444236355328:1187091815984427008": {
+   "id": 1797789544030,
+   "positionId": "1187091815984427008",
+   "index": "0",
+   "symbol": "BTWUSDT",
+   "type": "UM",
+   "opened": 1797789544030,
+   "closed": 1797793172587,
+   "avgCost": 1.96768267,
+   "avgClosePrice": 1.8249485,
+   "closingPnl": 756.19940833,
+   "maxOpenInterest": 5338.0,
+   "closedVolume": 5338.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797793172587,
+   "leverage": "10",
+   "roi": "0.71995060",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1797796187434
   }
  }
 }
