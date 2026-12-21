@@ -19,15 +19,15 @@
    "nickname": "智能操作星1号",
    "source": "history",
    "closeLeadCount": 1,
-   "lastFetched": 1797852585124,
+   "lastFetched": 1797868882957,
    "lastApiCount": 0
   },
   "4892870556182209281:current": {
    "nickname": "智能操作星1号",
    "source": "current",
    "closeLeadCount": 1,
-   "lastFetched": 1797852585124,
-   "lastApiCount": 26
+   "lastFetched": 1797868882957,
+   "lastApiCount": 27
   }
  },
  "positions": {
@@ -628,6 +628,29 @@
    "portfolioId": "4892870556182209281",
    "source": "current",
    "firstArchived": 1797479967774
+  },
+  "4892870556182209281:1186258138821771264": {
+   "id": 1797590779905,
+   "positionId": "1186258138821771264",
+   "index": "0",
+   "symbol": "ANTUSDT",
+   "type": "UM",
+   "opened": 1797590779905,
+   "closed": 1797863869307,
+   "avgCost": 150.76646696,
+   "avgClosePrice": 143.94,
+   "closingPnl": 73.53407405,
+   "maxOpenInterest": 11.35,
+   "closedVolume": 11.35,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797863869307,
+   "leverage": "20",
+   "roi": "0.85944483",
+   "portfolioId": "4892870556182209281",
+   "source": "current",
+   "firstArchived": 1797868882957
   }
  }
 }
