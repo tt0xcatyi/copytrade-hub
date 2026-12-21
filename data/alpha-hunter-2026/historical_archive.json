@@ -5,14 +5,14 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797886110917,
+   "lastFetched": 1797890320179,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797886110917,
+   "lastFetched": 1797890320179,
    "lastApiCount": 215
   }
  },
@@ -5371,7 +5371,7 @@
    "status": "Partially Closed",
    "updateTime": 1797869057409,
    "leverage": "5",
-   "roi": "-0.29846623",
+   "roi": "-0.21190322",
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1797886110917
