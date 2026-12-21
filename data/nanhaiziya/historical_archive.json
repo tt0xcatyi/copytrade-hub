@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797807877580,
+   "lastFetched": 1797824999703,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797807877580,
-   "lastApiCount": 292
+   "lastFetched": 1797824999703,
+   "lastApiCount": 294
   }
  },
  "positions": {
@@ -6732,6 +6732,52 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797703527387
+  },
+  "5312379021474109441:1187071513415245824": {
+   "id": 1797784703520,
+   "positionId": "1187071513415245824",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1797784703520,
+   "closed": 1797817038102,
+   "avgCost": 1539.67,
+   "avgClosePrice": 1515.4875,
+   "closingPnl": 157.45630652,
+   "maxOpenInterest": 6.936,
+   "closedVolume": 6.936,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797817038102,
+   "leverage": "20",
+   "roi": "0.29488543",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797824999703
+  },
+  "5312379021474109441:1187209104328351744": {
+   "id": 1797817507750,
+   "positionId": "1187209104328351744",
+   "index": "0",
+   "symbol": "SKHYNIXUSDT",
+   "type": "UM",
+   "opened": 1797817507750,
+   "closed": 1797818587814,
+   "avgCost": 910.22766447,
+   "avgClosePrice": 912.9,
+   "closingPnl": 11.8139535,
+   "maxOpenInterest": 6.08,
+   "closedVolume": 6.08,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797818587814,
+   "leverage": "20",
+   "roi": "0.04269447",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797824999703
   }
  }
 }
