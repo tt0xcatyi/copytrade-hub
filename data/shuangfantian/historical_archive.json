@@ -19,15 +19,15 @@
    "nickname": "爽翻天",
    "source": "history",
    "closeLeadCount": 16,
-   "lastFetched": 1797937097288,
+   "lastFetched": 1797955172904,
    "lastApiCount": 0
   },
   "5170016259600335617:current": {
    "nickname": "爽翻天",
    "source": "current",
    "closeLeadCount": 16,
-   "lastFetched": 1797937097288,
-   "lastApiCount": 203
+   "lastFetched": 1797955172904,
+   "lastApiCount": 205
   }
  },
  "positions": {
@@ -4722,6 +4722,52 @@
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1797911727860
+  },
+  "5170016259600335617:1187743645801271296": {
+   "id": 1797944952368,
+   "positionId": "1187743645801271296",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797944952368,
+   "closed": 1797945048366,
+   "avgCost": 37.39,
+   "avgClosePrice": 37.33,
+   "closingPnl": 5.17995039,
+   "maxOpenInterest": 103.78,
+   "closedVolume": 103.78,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797945048366,
+   "leverage": "5",
+   "roi": "0.00667461",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1797955172904
+  },
+  "5170016259600335617:1187641265520791552": {
+   "id": 1797920543007,
+   "positionId": "1187641265520791552",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797920543007,
+   "closed": null,
+   "avgCost": 37.41748751,
+   "avgClosePrice": 37.02155384,
+   "closingPnl": -612.639342,
+   "maxOpenInterest": 1149.24,
+   "closedVolume": 903.31,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1797954010355,
+   "leverage": "5",
+   "roi": "-0.06919265",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1797955172904
   }
  }
 }
