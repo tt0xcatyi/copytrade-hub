@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797965081150,
+   "lastFetched": 1797977160538,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797965081150,
-   "lastApiCount": 309
+   "lastFetched": 1797977160538,
+   "lastApiCount": 308
   }
  },
  "positions": {
@@ -7032,29 +7032,6 @@
    "source": "current",
    "firstArchived": 1797908524594
   },
-  "5312379021474109441:1187320473325264896": {
-   "id": 1797844060188,
-   "positionId": "1187320473325264896",
-   "index": "0",
-   "symbol": "ETHUSDT",
-   "type": "UM",
-   "opened": 1797844060188,
-   "closed": null,
-   "avgCost": 1495.68,
-   "avgClosePrice": 1459.98,
-   "closingPnl": -116.66521062,
-   "maxOpenInterest": 6.106,
-   "closedVolume": 3.053,
-   "isolated": "Cross",
-   "side": "Long",
-   "status": "Partially Closed",
-   "updateTime": 1797921093316,
-   "leverage": "20",
-   "roi": "-0.41306207",
-   "portfolioId": "5312379021474109441",
-   "source": "current",
-   "firstArchived": 1797933987215
-  },
   "5312379021474109441:1187287563889139712": {
    "id": 1797836213967,
    "positionId": "1187287563889139712",
@@ -7096,7 +7073,7 @@
    "status": "Partially Closed",
    "updateTime": 1797923410766,
    "leverage": "20",
-   "roi": "-0.40833951",
+   "roi": "-0.09336179",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
@@ -7119,7 +7096,30 @@
    "status": "Partially Closed",
    "updateTime": 1797923557177,
    "leverage": "20",
-   "roi": "-1.23650501",
+   "roi": "-0.92065892",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797933987215
+  },
+  "5312379021474109441:1187320473325264896": {
+   "id": 1797844060188,
+   "positionId": "1187320473325264896",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1797844060188,
+   "closed": 1797975205051,
+   "avgCost": 1495.68,
+   "avgClosePrice": 1502.38,
+   "closingPnl": 30.87898271,
+   "maxOpenInterest": 6.106,
+   "closedVolume": 6.106,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797975205051,
+   "leverage": "20",
+   "roi": "0.06762347",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
