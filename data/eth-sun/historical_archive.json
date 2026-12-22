@@ -19,15 +19,15 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1797911836139,
+   "lastFetched": 1797933934822,
    "lastApiCount": 0
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1797911836139,
-   "lastApiCount": 121
+   "lastFetched": 1797933934822,
+   "lastApiCount": 123
   },
   "5309139702588308225:history": {
    "nickname": "Btc止损迟到",
@@ -3855,6 +3855,52 @@
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1797911836139
+  },
+  "5221328836951983617:1187659762730708992": {
+   "id": 1797924953086,
+   "positionId": "1187659762730708992",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1797924953086,
+   "closed": 1797930141932,
+   "avgCost": 1454.29,
+   "avgClosePrice": 1473.25,
+   "closingPnl": 140.12819853,
+   "maxOpenInterest": 7.793,
+   "closedVolume": 7.793,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797930141931,
+   "leverage": "20",
+   "roi": "0.24728617",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1797933934822
+  },
+  "5221328836951983617:1187274092828864512": {
+   "id": 1797833002216,
+   "positionId": "1187274092828864512",
+   "index": "0",
+   "symbol": "SKHYNIXUSDT",
+   "type": "UM",
+   "opened": 1797833002216,
+   "closed": null,
+   "avgCost": 902.80773493,
+   "avgClosePrice": 880.78,
+   "closingPnl": -101.34200919,
+   "maxOpenInterest": 16.41,
+   "closedVolume": 2.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "Partially Closed",
+   "updateTime": 1797930386396,
+   "leverage": "13",
+   "roi": "-0.34420379",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1797933934822
   }
  }
 }
