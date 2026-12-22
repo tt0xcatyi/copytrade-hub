@@ -5,14 +5,14 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1797955349352,
+   "lastFetched": 1797965081150,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1797955349352,
+   "lastFetched": 1797965081150,
    "lastApiCount": 309
   }
  },
@@ -7050,7 +7050,7 @@
    "status": "Partially Closed",
    "updateTime": 1797921093316,
    "leverage": "20",
-   "roi": "-0.39161653",
+   "roi": "-0.41306207",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
@@ -7073,7 +7073,7 @@
    "status": "Partially Closed",
    "updateTime": 1797921097948,
    "leverage": "20",
-   "roi": "-0.31226823",
+   "roi": "-0.36519695",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
@@ -7096,7 +7096,7 @@
    "status": "Partially Closed",
    "updateTime": 1797923410766,
    "leverage": "20",
-   "roi": "-0.41656567",
+   "roi": "-0.40833951",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
@@ -7119,7 +7119,7 @@
    "status": "Partially Closed",
    "updateTime": 1797923557177,
    "leverage": "20",
-   "roi": "-1.51255760",
+   "roi": "-1.23650501",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1797933987215
