@@ -19,15 +19,15 @@
    "nickname": "爽翻天",
    "source": "history",
    "closeLeadCount": 16,
-   "lastFetched": 1797908359752,
+   "lastFetched": 1797911727860,
    "lastApiCount": 0
   },
   "5170016259600335617:current": {
    "nickname": "爽翻天",
    "source": "current",
    "closeLeadCount": 16,
-   "lastFetched": 1797908359752,
-   "lastApiCount": 202
+   "lastFetched": 1797911727860,
+   "lastApiCount": 203
   }
  },
  "positions": {
@@ -4699,6 +4699,29 @@
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1797908359752
+  },
+  "5170016259600335617:1187581069771558912": {
+   "id": 1797906191222,
+   "positionId": "1187581069771558912",
+   "index": "0",
+   "symbol": "BTCUSDT",
+   "type": "UM",
+   "opened": 1797906191222,
+   "closed": 1797909369256,
+   "avgCost": 45269.95494881,
+   "avgClosePrice": 45731.00955631,
+   "closingPnl": 127.88991371,
+   "maxOpenInterest": 0.293,
+   "closedVolume": 0.293,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797909369256,
+   "leverage": "5",
+   "roi": "0.04820905",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1797911727860
   }
  }
 }

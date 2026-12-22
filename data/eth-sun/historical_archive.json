@@ -19,15 +19,15 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1797908478020,
+   "lastFetched": 1797911836139,
    "lastApiCount": 0
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1797908478020,
-   "lastApiCount": 120
+   "lastFetched": 1797911836139,
+   "lastApiCount": 121
   },
   "5309139702588308225:history": {
    "nickname": "Btc止损迟到",
@@ -3832,6 +3832,29 @@
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1797847060924
+  },
+  "5221328836951983617:1187218864242864128": {
+   "id": 1797819834695,
+   "positionId": "1187218864242864128",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1797819834695,
+   "closed": 1797909128220,
+   "avgCost": 1499.53093252,
+   "avgClosePrice": 1513.1,
+   "closingPnl": 33.15307124,
+   "maxOpenInterest": 2.638,
+   "closedVolume": 2.638,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1797909128220,
+   "leverage": "20",
+   "roi": "0.16761911",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1797911836139
   }
  }
 }
