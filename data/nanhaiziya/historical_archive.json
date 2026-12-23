@@ -5,14 +5,14 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1798045363292,
+   "lastFetched": 1798063644538,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1798045363292,
+   "lastFetched": 1798063644538,
    "lastApiCount": 312
   }
  },
@@ -7147,29 +7147,6 @@
    "source": "current",
    "firstArchived": 1798041842243
   },
-  "5312379021474109441:1187593386137870336": {
-   "id": 1797909127673,
-   "positionId": "1187593386137870336",
-   "index": "0",
-   "symbol": "SOXLUSDT",
-   "type": "UM",
-   "opened": 1797909127673,
-   "closed": null,
-   "avgCost": 38.7853929,
-   "avgClosePrice": 37.52401773,
-   "closingPnl": -3674.65326633,
-   "maxOpenInterest": 1219.52,
-   "closedVolume": 1869.34,
-   "isolated": "Cross",
-   "side": "Long",
-   "status": "Partially Closed",
-   "updateTime": 1798039508404,
-   "leverage": "20",
-   "roi": "-0.63043979",
-   "portfolioId": "5312379021474109441",
-   "source": "current",
-   "firstArchived": 1797933987215
-  },
   "5312379021474109441:1188148111103090688": {
    "id": 1798041384411,
    "positionId": "1188148111103090688",
@@ -7192,6 +7169,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1798045363292
+  },
+  "5312379021474109441:1187593386137870336": {
+   "id": 1797909127673,
+   "positionId": "1187593386137870336",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1797909127673,
+   "closed": 1798053861588,
+   "avgCost": 38.7853929,
+   "avgClosePrice": 37.93574115,
+   "closingPnl": -2659.38452198,
+   "maxOpenInterest": 1219.52,
+   "closedVolume": 3020.86,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1798053861588,
+   "leverage": "20",
+   "roi": "-0.45395451",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1797933987215
   }
  }
 }
