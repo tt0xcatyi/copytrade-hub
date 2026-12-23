@@ -12,15 +12,15 @@
    "nickname": "发烧好了呢",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797984596923,
+   "lastFetched": 1797998215550,
    "lastApiCount": 9
   },
   "5271501457743196416:current": {
    "nickname": "发烧好了呢",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797984596923,
-   "lastApiCount": 71
+   "lastFetched": 1797998215550,
+   "lastApiCount": 72
   }
  },
  "positions": {
@@ -1863,6 +1863,29 @@
    "portfolioId": "5271501457743196416",
    "source": "current",
    "firstArchived": 1797780760103
+  },
+  "5271501457743196416:1187386383261286400": {
+   "id": 1797859774341,
+   "positionId": "1187386383261286400",
+   "index": "0",
+   "symbol": "METAUSDT",
+   "type": "UM",
+   "opened": 1797859774341,
+   "closed": 1797988946090,
+   "avgCost": 729.30793352,
+   "avgClosePrice": 734.74203424,
+   "closingPnl": -2820.08362627,
+   "maxOpenInterest": 477.77,
+   "closedVolume": 477.77,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1797988946089,
+   "leverage": "15",
+   "roi": "-0.12140132",
+   "portfolioId": "5271501457743196416",
+   "source": "current",
+   "firstArchived": 1797998215550
   }
  }
 }
