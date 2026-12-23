@@ -5,14 +5,14 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1797998388850,
+   "lastFetched": 1798014015438,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1797998388850,
+   "lastFetched": 1798014015438,
    "lastApiCount": 137
   }
  },
@@ -3466,6 +3466,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1797869108586
+  },
+  "4788776444236355328:1187968111299948544": {
+   "id": 1797998469114,
+   "positionId": "1187968111299948544",
+   "index": "0",
+   "symbol": "SKYAIUSDT",
+   "type": "UM",
+   "opened": 1797998469114,
+   "closed": 1798003956351,
+   "avgCost": 0.1252199,
+   "avgClosePrice": 0.11575465,
+   "closingPnl": 325.77667145,
+   "maxOpenInterest": 34676.0,
+   "closedVolume": 34676.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798003956351,
+   "leverage": "10",
+   "roi": "0.75027011",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1798014015438
   }
  }
 }
