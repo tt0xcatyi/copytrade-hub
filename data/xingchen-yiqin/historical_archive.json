@@ -5,14 +5,14 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798020214405,
+   "lastFetched": 1798041919685,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798020214405,
+   "lastFetched": 1798041919685,
    "lastApiCount": 137
   }
  },
@@ -3489,6 +3489,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1798014015438
+  },
+  "4788776444236355328:1188036068738756608": {
+   "id": 1798014671430,
+   "positionId": "1188036068738756608",
+   "index": "0",
+   "symbol": "DIAUSDT",
+   "type": "UM",
+   "opened": 1798014671430,
+   "closed": 1798032243552,
+   "avgCost": 0.2102,
+   "avgClosePrice": 0.1879184,
+   "closingPnl": -76.20143998,
+   "maxOpenInterest": 4800.0,
+   "closedVolume": 4800.0,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1798032243552,
+   "leverage": "5",
+   "roi": "-0.37762369",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1798041919685
   }
  }
 }
