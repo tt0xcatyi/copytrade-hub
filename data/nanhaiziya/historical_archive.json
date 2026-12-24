@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1798128118973,
+   "lastFetched": 1798141757756,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1798128118973,
-   "lastApiCount": 317
+   "lastFetched": 1798141757756,
+   "lastApiCount": 318
   }
  },
  "positions": {
@@ -7307,6 +7307,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1798128118973
+  },
+  "5312379021474109441:1188541497270198272": {
+   "id": 1798135174982,
+   "positionId": "1188541497270198272",
+   "index": "0",
+   "symbol": "SOXLUSDT",
+   "type": "UM",
+   "opened": 1798135174982,
+   "closed": 1798135687882,
+   "avgCost": 38.80006678,
+   "avgClosePrice": 38.58,
+   "closingPnl": 72.77892205,
+   "maxOpenInterest": 384.84,
+   "closedVolume": 384.84,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798135687882,
+   "leverage": "20",
+   "roi": "0.09748166",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1798141757756
   }
  }
 }
