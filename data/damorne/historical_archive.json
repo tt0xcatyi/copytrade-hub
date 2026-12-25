@@ -5,14 +5,14 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1798227390041,
+   "lastFetched": 1798235952852,
    "lastApiCount": 5
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1798227390041,
+   "lastFetched": 1798235952852,
    "lastApiCount": 317
   }
  },
@@ -7487,7 +7487,7 @@
    "status": "Partially Closed",
    "updateTime": 1797994552227,
    "leverage": "3",
-   "roi": "-0.82540788",
+   "roi": "-0.82875425",
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1797998329759
