@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798173026654,
+   "lastFetched": 1798193279084,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798173026654,
-   "lastApiCount": 206
+   "lastFetched": 1798193279084,
+   "lastApiCount": 207
   }
  },
  "positions": {
@@ -5398,6 +5398,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1798013972563
+  },
+  "5152672783936404993:1188685954052800512": {
+   "id": 1798169616163,
+   "positionId": "1188685954052800512",
+   "index": "0",
+   "symbol": "SKYAIUSDT",
+   "type": "UM",
+   "opened": 1798169616163,
+   "closed": null,
+   "avgCost": 0.07630634,
+   "avgClosePrice": 0.08250713,
+   "closingPnl": 19.98197485,
+   "maxOpenInterest": 35420.0,
+   "closedVolume": 2541.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "Partially Closed",
+   "updateTime": 1798176765142,
+   "leverage": "5",
+   "roi": "0.02487441",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1798193279084
   }
  }
 }
