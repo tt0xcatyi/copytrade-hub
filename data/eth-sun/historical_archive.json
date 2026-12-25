@@ -19,14 +19,14 @@
    "nickname": "Eth孙满仓",
    "source": "history",
    "closeLeadCount": 10,
-   "lastFetched": 1798203689132,
+   "lastFetched": 1798214310916,
    "lastApiCount": 0
   },
   "5221328836951983617:current": {
    "nickname": "Eth孙满仓",
    "source": "current",
    "closeLeadCount": 10,
-   "lastFetched": 1798203689132,
+   "lastFetched": 1798214310916,
    "lastApiCount": 127
   },
   "5309139702588308225:history": {
@@ -3925,29 +3925,6 @@
    "source": "current",
    "firstArchived": 1797998254129
   },
-  "5221328836951983617:1187735533482586112": {
-   "id": 1797943018241,
-   "positionId": "1187735533482586112",
-   "index": "0",
-   "symbol": "SKHYNIXUSDT",
-   "type": "UM",
-   "opened": 1797943018241,
-   "closed": null,
-   "avgCost": 874.04835165,
-   "avgClosePrice": 886.04,
-   "closingPnl": -39.98889373,
-   "maxOpenInterest": 17.02,
-   "closedVolume": 4.0,
-   "isolated": "Cross",
-   "side": "Short",
-   "status": "Partially Closed",
-   "updateTime": 1797992565999,
-   "leverage": "15",
-   "roi": "-0.04803301",
-   "portfolioId": "5221328836951983617",
-   "source": "current",
-   "firstArchived": 1797998254129
-  },
   "5221328836951983617:1187943031435079680": {
    "id": 1797992489608,
    "positionId": "1187943031435079680",
@@ -3993,6 +3970,29 @@
    "portfolioId": "5221328836951983617",
    "source": "current",
    "firstArchived": 1798141707686
+  },
+  "5221328836951983617:1187735533482586112": {
+   "id": 1797943018241,
+   "positionId": "1187735533482586112",
+   "index": "0",
+   "symbol": "SKHYNIXUSDT",
+   "type": "UM",
+   "opened": 1797943018241,
+   "closed": null,
+   "avgCost": 874.04835165,
+   "avgClosePrice": 876.24555556,
+   "closingPnl": -10.35626936,
+   "maxOpenInterest": 17.02,
+   "closedVolume": 9.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "Partially Closed",
+   "updateTime": 1798210037215,
+   "leverage": "15",
+   "roi": "0.05087490",
+   "portfolioId": "5221328836951983617",
+   "source": "current",
+   "firstArchived": 1797998254129
   }
  }
 }
