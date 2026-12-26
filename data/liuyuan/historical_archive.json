@@ -19,14 +19,14 @@
    "nickname": "鎏渊",
    "source": "history",
    "closeLeadCount": 6,
-   "lastFetched": 1798300520215,
+   "lastFetched": 1798310251583,
    "lastApiCount": 0
   },
   "5108371059752839168:current": {
    "nickname": "鎏渊",
    "source": "current",
    "closeLeadCount": 6,
-   "lastFetched": 1798300520215,
+   "lastFetched": 1798310251583,
    "lastApiCount": 16
   }
  },
@@ -340,7 +340,7 @@
    "closed": null,
    "avgCost": 1666.05084746,
    "avgClosePrice": 1522.99138728,
-   "closingPnl": 451871.39788254,
+   "closingPnl": 451916.13352276,
    "maxOpenInterest": 1700.0,
    "closedVolume": 1450.0,
    "isolated": "Cross",
@@ -348,7 +348,7 @@
    "status": "Partially Closed",
    "updateTime": 1798188625753,
    "leverage": "44",
-   "roi": "3.46863033",
+   "roi": "3.35313453",
    "portfolioId": "5108371059752839168",
    "source": "current",
    "firstArchived": 1796347724553
