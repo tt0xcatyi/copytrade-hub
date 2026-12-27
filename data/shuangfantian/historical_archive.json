@@ -19,15 +19,15 @@
    "nickname": "爽翻天",
    "source": "history",
    "closeLeadCount": 16,
-   "lastFetched": 1798408857950,
+   "lastFetched": 1798414037004,
    "lastApiCount": 0
   },
   "5170016259600335617:current": {
    "nickname": "爽翻天",
    "source": "current",
    "closeLeadCount": 16,
-   "lastFetched": 1798408857950,
-   "lastApiCount": 201
+   "lastFetched": 1798414037004,
+   "lastApiCount": 202
   }
  },
  "positions": {
@@ -4837,6 +4837,29 @@
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1798214183057
+  },
+  "5170016259600335617:1189471098483658752": {
+   "id": 1798356809182,
+   "positionId": "1189471098483658752",
+   "index": "0",
+   "symbol": "ETHUSDT",
+   "type": "UM",
+   "opened": 1798356809182,
+   "closed": 1798413099346,
+   "avgCost": 1601.23297758,
+   "avgClosePrice": 1575.9946202,
+   "closingPnl": 141.41607222,
+   "maxOpenInterest": 5.753,
+   "closedVolume": 5.753,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798413099346,
+   "leverage": "5",
+   "roi": "0.07675733",
+   "portfolioId": "5170016259600335617",
+   "source": "current",
+   "firstArchived": 1798414037004
   }
  }
 }
