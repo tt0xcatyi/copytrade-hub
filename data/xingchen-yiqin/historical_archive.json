@@ -5,15 +5,15 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798452427498,
+   "lastFetched": 1798471974422,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798452427498,
-   "lastApiCount": 120
+   "lastFetched": 1798471974422,
+   "lastApiCount": 121
   }
  },
  "positions": {
@@ -3535,6 +3535,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1798452427498
+  },
+  "4788776444236355328:1189951935370129408": {
+   "id": 1798471449630,
+   "positionId": "1189951935370129408",
+   "index": "0",
+   "symbol": "MAGMAUSDT",
+   "type": "UM",
+   "opened": 1798471449630,
+   "closed": 1798471508433,
+   "avgCost": 0.75400063,
+   "avgClosePrice": 0.72746144,
+   "closingPnl": 46.29716166,
+   "maxOpenInterest": 1764.0,
+   "closedVolume": 1764.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798471508432,
+   "leverage": "5",
+   "roi": "0.17404200",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1798471974422
   }
  }
 }
