@@ -19,14 +19,14 @@
    "nickname": "爽翻天",
    "source": "history",
    "closeLeadCount": 16,
-   "lastFetched": 1798471707646,
+   "lastFetched": 1798473864127,
    "lastApiCount": 0
   },
   "5170016259600335617:current": {
    "nickname": "爽翻天",
    "source": "current",
    "closeLeadCount": 16,
-   "lastFetched": 1798471707646,
+   "lastFetched": 1798473864127,
    "lastApiCount": 202
   }
  },
@@ -4871,7 +4871,7 @@
    "closed": null,
    "avgCost": 48585.74879154,
    "avgClosePrice": 48718.45,
-   "closingPnl": 61.67028092,
+   "closingPnl": 61.49198249,
    "maxOpenInterest": 0.571,
    "closedVolume": 0.57,
    "isolated": "Cross",
@@ -4879,7 +4879,7 @@
    "status": "Partially Closed",
    "updateTime": 1798466363119,
    "leverage": "5",
-   "roi": "0.01111316",
+   "roi": "0.00818505",
    "portfolioId": "5170016259600335617",
    "source": "current",
    "firstArchived": 1798471707646
