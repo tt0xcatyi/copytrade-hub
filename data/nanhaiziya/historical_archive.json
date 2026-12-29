@@ -5,14 +5,14 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1798535124159,
+   "lastFetched": 1798538484741,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1798535124159,
+   "lastFetched": 1798538484741,
    "lastApiCount": 335
   }
  },
@@ -7648,7 +7648,7 @@
    "status": "Partially Closed",
    "updateTime": 1798516747241,
    "leverage": "20",
-   "roi": "-0.00219139",
+   "roi": "-0.05948277",
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1798517130569
