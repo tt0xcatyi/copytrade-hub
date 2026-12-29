@@ -12,15 +12,15 @@
    "nickname": "发烧好了呢",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798538401664,
+   "lastFetched": 1798559988536,
    "lastApiCount": 8
   },
   "5271501457743196416:current": {
    "nickname": "发烧好了呢",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798538401664,
-   "lastApiCount": 80
+   "lastFetched": 1798559988536,
+   "lastApiCount": 82
   }
  },
  "positions": {
@@ -2070,6 +2070,52 @@
    "portfolioId": "5271501457743196416",
    "source": "current",
    "firstArchived": 1798452268834
+  },
+  "5271501457743196416:1189870257316872192": {
+   "id": 1798451976064,
+   "positionId": "1189870257316872192",
+   "index": "0",
+   "symbol": "SPCXUSDT",
+   "type": "UM",
+   "opened": 1798451976064,
+   "closed": 1798557281056,
+   "avgCost": 153.29885694,
+   "avgClosePrice": 156.24771596,
+   "closingPnl": -5418.48993504,
+   "maxOpenInterest": 1777.77,
+   "closedVolume": 1777.77,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798557281056,
+   "leverage": "25",
+   "roi": "-0.49705424",
+   "portfolioId": "5271501457743196416",
+   "source": "current",
+   "firstArchived": 1798559988536
+  },
+  "5271501457743196416:1189849944550064128": {
+   "id": 1798447133123,
+   "positionId": "1189849944550064128",
+   "index": "0",
+   "symbol": "METAUSDT",
+   "type": "UM",
+   "opened": 1798447133123,
+   "closed": 1798558568037,
+   "avgCost": 728.22015883,
+   "avgClosePrice": 728.18859624,
+   "closingPnl": -164.1366103,
+   "maxOpenInterest": 377.77,
+   "closedVolume": 377.77,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798558568037,
+   "leverage": "15",
+   "roi": "-0.00894966",
+   "portfolioId": "5271501457743196416",
+   "source": "current",
+   "firstArchived": 1798559988536
   }
  }
 }
