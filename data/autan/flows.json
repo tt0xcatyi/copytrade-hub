@@ -1,9 +1,9 @@
 {
  "slug": "autan",
  "exchange": "bitunix",
- "generatedAt": 1798560153450,
- "generatedAtText": "2026/12/30 00:02",
- "equity": 225.89908961504523,
+ "generatedAt": 1798566347046,
+ "generatedAtText": "2026/12/30 01:45",
+ "equity": 226.94782961504524,
  "transfers": {
   "events": [
    {
@@ -61,17 +61,17 @@
   "note": "Bitunix 的轉帳明細（劃轉歷史）未登入不公開；這裡的入金／出金事件由公開『累計淨入金』與 ROI 分母推算。"
  },
  "residual": {
-  "intervals": 160,
+  "intervals": 161,
   "flags": [],
   "suppressed": 0
  },
  "crossCheck": {
   "netTransfer": 37.6354,
-  "dailyBase": 37.6353,
-  "diff": 0.0001,
+  "dailyBase": 37.6354,
+  "diff": -0.0,
   "ok": true
  },
- "snapshots": 161,
+ "snapshots": 162,
  "params": {
   "floorU": 2.0,
   "pctEq": 0.02,
