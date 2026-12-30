@@ -5,15 +5,15 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1798646419472,
+   "lastFetched": 1798662945616,
    "lastApiCount": 2
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1798646419472,
-   "lastApiCount": 317
+   "lastFetched": 1798662945616,
+   "lastApiCount": 318
   }
  },
  "positions": {
@@ -7487,10 +7487,33 @@
    "status": "Partially Closed",
    "updateTime": 1797994552227,
    "leverage": "3",
-   "roi": "-0.70739784",
+   "roi": "-0.66437325",
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1797998329759
+  },
+  "5219911688676500225:1190315634319167488": {
+   "id": 1798558162216,
+   "positionId": "1190315634319167488",
+   "index": "0",
+   "symbol": "MAGMAUSDT",
+   "type": "UM",
+   "opened": 1798558162216,
+   "closed": null,
+   "avgCost": 5.36512138,
+   "avgClosePrice": 3.96091,
+   "closingPnl": 119.36823354,
+   "maxOpenInterest": 167.0,
+   "closedVolume": 76.0,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "Partially Closed",
+   "updateTime": 1798660315798,
+   "leverage": "5",
+   "roi": "1.47394479",
+   "portfolioId": "5219911688676500225",
+   "source": "current",
+   "firstArchived": 1798662945616
   }
  }
 }
