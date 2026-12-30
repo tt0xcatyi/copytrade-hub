@@ -12,15 +12,15 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1798637852182,
+   "lastFetched": 1798646271207,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1798637852182,
-   "lastApiCount": 91
+   "lastFetched": 1798646271207,
+   "lastApiCount": 92
   }
  },
  "positions": {
@@ -2760,6 +2760,29 @@
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1798624940111
+  },
+  "5075281354358777856:1190522037011578880": {
+   "id": 1798607372453,
+   "positionId": "1190522037011578880",
+   "index": "0",
+   "symbol": "ZECUSDT",
+   "type": "UM",
+   "opened": 1798607372453,
+   "closed": 1798645390364,
+   "avgCost": 924.43577402,
+   "avgClosePrice": 943.21926345,
+   "closingPnl": 58813.60330144,
+   "maxOpenInterest": 3204.365,
+   "closedVolume": 3204.365,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1798645390364,
+   "leverage": "2",
+   "roi": "0.03970901",
+   "portfolioId": "5075281354358777856",
+   "source": "current",
+   "firstArchived": 1798646271207
   }
  }
 }
