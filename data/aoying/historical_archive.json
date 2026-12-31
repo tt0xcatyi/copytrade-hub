@@ -12,14 +12,14 @@
    "nickname": "熬鹰资本",
    "source": "history",
    "closeLeadCount": 9,
-   "lastFetched": 1798718082042,
+   "lastFetched": 1798732827672,
    "lastApiCount": 0
   },
   "5075281354358777856:current": {
    "nickname": "熬鹰资本",
    "source": "current",
    "closeLeadCount": 9,
-   "lastFetched": 1798718082042,
+   "lastFetched": 1798732827672,
    "lastApiCount": 94
   }
  },
@@ -2817,7 +2817,7 @@
    "closed": null,
    "avgCost": 48385.84685338,
    "avgClosePrice": 50794.03797872,
-   "closingPnl": -147873.72845999,
+   "closingPnl": -146958.79311759,
    "maxOpenInterest": 245.867,
    "closedVolume": 61.466,
    "isolated": "Cross",
@@ -2825,7 +2825,7 @@
    "status": "Partially Closed",
    "updateTime": 1798676774889,
    "leverage": "10",
-   "roi": "-0.53977666",
+   "roi": "-0.31531126",
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1798682901605
@@ -2840,7 +2840,7 @@
    "closed": null,
    "avgCost": 1565.81436371,
    "avgClosePrice": 1616.37523074,
-   "closingPnl": -62192.54400585,
+   "closingPnl": -62054.48526612,
    "maxOpenInterest": 4568.678,
    "closedVolume": 1233.543,
    "isolated": "Cross",
@@ -2848,7 +2848,7 @@
    "status": "Partially Closed",
    "updateTime": 1798676779445,
    "leverage": "10",
-   "roi": "-0.43855488",
+   "roi": "-0.28547002",
    "portfolioId": "5075281354358777856",
    "source": "current",
    "firstArchived": 1798682901605

@@ -5,15 +5,15 @@
    "nickname": "星辰社区-意钦",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798718275969,
+   "lastFetched": 1798733030869,
    "lastApiCount": 0
   },
   "4788776444236355328:current": {
    "nickname": "星辰社区-意钦",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798718275969,
-   "lastApiCount": 120
+   "lastFetched": 1798733030869,
+   "lastApiCount": 121
   }
  },
  "positions": {
@@ -3581,6 +3581,29 @@
    "portfolioId": "4788776444236355328",
    "source": "current",
    "firstArchived": 1798646472740
+  },
+  "4788776444236355328:1190880243616215040": {
+   "id": 1798692775563,
+   "positionId": "1190880243616215040",
+   "index": "0",
+   "symbol": "ZECUSDT",
+   "type": "UM",
+   "opened": 1798692775563,
+   "closed": 1798728708830,
+   "avgCost": 1035.14936601,
+   "avgClosePrice": 1021.58,
+   "closingPnl": 265.98716783,
+   "maxOpenInterest": 19.748,
+   "closedVolume": 19.748,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798728708829,
+   "leverage": "50",
+   "roi": "0.65058575",
+   "portfolioId": "4788776444236355328",
+   "source": "current",
+   "firstArchived": 1798733030869
   }
  }
 }

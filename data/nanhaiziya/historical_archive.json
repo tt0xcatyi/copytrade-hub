@@ -5,15 +5,15 @@
    "nickname": "男孩子吖",
    "source": "history",
    "closeLeadCount": 2,
-   "lastFetched": 1798718204023,
+   "lastFetched": 1798732951334,
    "lastApiCount": 0
   },
   "5312379021474109441:current": {
    "nickname": "男孩子吖",
    "source": "current",
    "closeLeadCount": 2,
-   "lastFetched": 1798718204023,
-   "lastApiCount": 353
+   "lastFetched": 1798732951334,
+   "lastApiCount": 354
   }
  },
  "positions": {
@@ -8135,6 +8135,29 @@
    "portfolioId": "5312379021474109441",
    "source": "current",
    "firstArchived": 1798711608114
+  },
+  "5312379021474109441:1191013763128090624": {
+   "id": 1798724609095,
+   "positionId": "1191013763128090624",
+   "index": "0",
+   "symbol": "XAUUSDT",
+   "type": "UM",
+   "opened": 1798724609095,
+   "closed": 1798725725581,
+   "avgCost": 3570.67415602,
+   "avgClosePrice": 3580.0,
+   "closingPnl": -512.07268138,
+   "maxOpenInterest": 42.021,
+   "closedVolume": 42.021,
+   "isolated": "Cross",
+   "side": "Short",
+   "status": "All Closed",
+   "updateTime": 1798725725580,
+   "leverage": "20",
+   "roi": "-0.06825665",
+   "portfolioId": "5312379021474109441",
+   "source": "current",
+   "firstArchived": 1798732951334
   }
  }
 }
