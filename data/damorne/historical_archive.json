@@ -5,14 +5,14 @@
    "nickname": "DAmorné",
    "source": "history",
    "closeLeadCount": 28,
-   "lastFetched": 1798683051612,
+   "lastFetched": 1798689791634,
    "lastApiCount": 2
   },
   "5219911688676500225:current": {
    "nickname": "DAmorné",
    "source": "current",
    "closeLeadCount": 28,
-   "lastFetched": 1798683051612,
+   "lastFetched": 1798689791634,
    "lastApiCount": 318
   }
  },
@@ -7487,7 +7487,7 @@
    "status": "Partially Closed",
    "updateTime": 1797994552227,
    "leverage": "3",
-   "roi": "-0.64398254",
+   "roi": "-0.66447537",
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1797998329759
@@ -7502,7 +7502,7 @@
    "closed": null,
    "avgCost": 5.36512138,
    "avgClosePrice": 3.96091,
-   "closingPnl": 120.07974781,
+   "closingPnl": 120.60842824,
    "maxOpenInterest": 167.0,
    "closedVolume": 76.0,
    "isolated": "Cross",
@@ -7510,7 +7510,7 @@
    "status": "Partially Closed",
    "updateTime": 1798660315798,
    "leverage": "5",
-   "roi": "1.28209388",
+   "roi": "1.15566523",
    "portfolioId": "5219911688676500225",
    "source": "current",
    "firstArchived": 1798662945616
