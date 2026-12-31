@@ -5,15 +5,15 @@
    "nickname": "Alpha猎手2026",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798689805279,
+   "lastFetched": 1798711645187,
    "lastApiCount": 0
   },
   "5152672783936404993:current": {
    "nickname": "Alpha猎手2026",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798689805279,
-   "lastApiCount": 198
+   "lastFetched": 1798711645187,
+   "lastApiCount": 199
   }
  },
  "positions": {
@@ -5513,6 +5513,29 @@
    "portfolioId": "5152672783936404993",
    "source": "current",
    "firstArchived": 1798581663347
+  },
+  "5152672783936404993:1190537389761642496": {
+   "id": 1798611032834,
+   "positionId": "1190537389761642496",
+   "index": "0",
+   "symbol": "XRPUSDT",
+   "type": "UM",
+   "opened": 1798611032834,
+   "closed": 1798709981852,
+   "avgCost": 0.7571,
+   "avgClosePrice": 0.759,
+   "closingPnl": 1.7455146,
+   "maxOpenInterest": 1980.9,
+   "closedVolume": 1980.9,
+   "isolated": "Cross",
+   "side": "Long",
+   "status": "All Closed",
+   "updateTime": 1798709981852,
+   "leverage": "20",
+   "roi": "0.02327757",
+   "portfolioId": "5152672783936404993",
+   "source": "current",
+   "firstArchived": 1798711645187
   }
  }
 }
