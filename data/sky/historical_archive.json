@@ -19,14 +19,14 @@
    "nickname": "Sky株式会社",
    "source": "history",
    "closeLeadCount": 0,
-   "lastFetched": 1798884031293,
+   "lastFetched": 1798894678171,
    "lastApiCount": 0
   },
   "4532994172262753536:current": {
    "nickname": "Sky株式会社",
    "source": "current",
    "closeLeadCount": 0,
-   "lastFetched": 1798884031293,
+   "lastFetched": 1798894678171,
    "lastApiCount": 34
   }
  },
@@ -969,7 +969,7 @@
    "status": "Partially Closed",
    "updateTime": 1794472801079,
    "leverage": "2",
-   "roi": "-0.67693909",
+   "roi": "-0.68017248",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -992,7 +992,7 @@
    "status": "Partially Closed",
    "updateTime": 1794666388196,
    "leverage": "2",
-   "roi": "-0.87107751",
+   "roi": "-0.86130784",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1130,7 +1130,7 @@
    "status": "Partially Closed",
    "updateTime": 1797822442024,
    "leverage": "1",
-   "roi": "0.00144367",
+   "roi": "0.00103331",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1145,7 +1145,7 @@
    "closed": null,
    "avgCost": 74.96161058,
    "avgClosePrice": 63.58374384,
-   "closingPnl": 564.20652544,
+   "closingPnl": 564.2064987,
    "maxOpenInterest": 58.26,
    "closedVolume": 46.69,
    "isolated": "Cross",
@@ -1153,7 +1153,7 @@
    "status": "Partially Closed",
    "updateTime": 1798586550594,
    "leverage": "2",
-   "roi": "0.29599218",
+   "roi": "0.29363599",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1176,7 +1176,7 @@
    "status": "Partially Closed",
    "updateTime": 1798723333264,
    "leverage": "2",
-   "roi": "0.14007895",
+   "roi": "0.13716149",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1199,7 +1199,7 @@
    "status": "Partially Closed",
    "updateTime": 1798737245268,
    "leverage": "2",
-   "roi": "0.15411565",
+   "roi": "0.15364049",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1222,7 +1222,7 @@
    "status": "Partially Closed",
    "updateTime": 1798738611860,
    "leverage": "2",
-   "roi": "0.13797459",
+   "roi": "0.13753410",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1245,7 +1245,7 @@
    "status": "Partially Closed",
    "updateTime": 1798838281780,
    "leverage": "2",
-   "roi": "0.27692563",
+   "roi": "0.27241650",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796668607560
@@ -1268,7 +1268,7 @@
    "status": "Partially Closed",
    "updateTime": 1798838332167,
    "leverage": "3",
-   "roi": "-0.41826482",
+   "roi": "-0.40997532",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1291,7 +1291,7 @@
    "status": "Partially Closed",
    "updateTime": 1798838343564,
    "leverage": "2",
-   "roi": "0.69083092",
+   "roi": "0.68969718",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1314,7 +1314,7 @@
    "status": "Partially Closed",
    "updateTime": 1798849488128,
    "leverage": "3",
-   "roi": "-0.04292347",
+   "roi": "-0.03911604",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796616168996
@@ -1337,7 +1337,7 @@
    "status": "Partially Closed",
    "updateTime": 1798852564596,
    "leverage": "3",
-   "roi": "0.72647554",
+   "roi": "0.72407962",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1360,7 +1360,7 @@
    "status": "Partially Closed",
    "updateTime": 1798853074312,
    "leverage": "2",
-   "roi": "0.39455790",
+   "roi": "0.39387039",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1375,7 +1375,7 @@
    "closed": null,
    "avgCost": 85.84569304,
    "avgClosePrice": 90.8131385,
-   "closingPnl": 1628.38309598,
+   "closingPnl": 1564.89873457,
    "maxOpenInterest": 550.95,
    "closedVolume": 514.8,
    "isolated": "Cross",
@@ -1383,7 +1383,7 @@
    "status": "Partially Closed",
    "updateTime": 1798860564443,
    "leverage": "2",
-   "roi": "0.11148732",
+   "roi": "0.13890806",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1406,7 +1406,7 @@
    "status": "Partially Closed",
    "updateTime": 1798861926193,
    "leverage": "3",
-   "roi": "1.05648384",
+   "roi": "1.05435372",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1429,7 +1429,7 @@
    "status": "Partially Closed",
    "updateTime": 1798863229296,
    "leverage": "2",
-   "roi": "-0.08124156",
+   "roi": "-0.07868699",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1452,7 +1452,7 @@
    "status": "Partially Closed",
    "updateTime": 1798867651464,
    "leverage": "2",
-   "roi": "0.74343071",
+   "roi": "0.74364915",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796301535568
@@ -1475,7 +1475,7 @@
    "status": "Partially Closed",
    "updateTime": 1798868726592,
    "leverage": "2",
-   "roi": "0.32783552",
+   "roi": "0.32467108",
    "portfolioId": "4532994172262753536",
    "source": "current",
    "firstArchived": 1796668607560
